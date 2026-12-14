@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * THE CURATED REPORT — VANILLA JS RENDERER & INTERACTIONS
+ * THE CURATED REPORT — VANILLA JS RENDERER & SMART SEARCH
  * ============================================================================
  * Pure static client-side rendering. Zero frameworks, zero backend APIs.
  * Supports root pages, `/categories/<slug>.html`, and `/reviews/<slug>.html`.
@@ -73,16 +73,44 @@
     return CATEGORIES.filter((cat) => getCategoryCount(cat.id) > 0);
   }
 
+  /**
+   * Smart keyword matcher across product name, category, and all detail fields.
+   */
+  function getSearchableText(product) {
+    const specText = (product.specifications || [])
+      .map((s) => `${s.label} ${s.value}`)
+      .join(" ");
+    return [
+      product.name,
+      product.category,
+      product.badge,
+      product.highlightTag,
+      product.bestFor,
+      product.shortIntro,
+      product.verdict,
+      ...(product.detailedDescription || []),
+      ...(product.keyFeatures || []),
+      ...(product.mainBenefits || []),
+      ...(product.pros || []),
+      ...(product.cons || []),
+      specText,
+      product.whoShouldConsider,
+      product.buyingConsiderations
+    ]
+      .join(" ")
+      .toLowerCase();
+  }
+
   function matchesSearch(product, query) {
-    const q = query.trim().toLowerCase();
-    if (!q) return true;
-    const nameMatch = (product.name || "").toLowerCase().includes(q);
-    const catMatch = (product.category || "").toLowerCase().includes(q);
-    return nameMatch || catMatch;
+    const clean = (query || "").trim().toLowerCase();
+    if (!clean) return true;
+    const tokens = clean.split(/\s+/).filter(Boolean);
+    const haystack = getSearchableText(product);
+    return tokens.every((token) => haystack.includes(token));
   }
 
   /**
-   * Reusable Editorial Product Card (Zero ratings, zero prices, zero discounts)
+   * Reusable Editorial Product Card
    */
   function renderProductCard(product, options = {}) {
     const showHighlights = options.showHighlights !== false;
@@ -143,6 +171,53 @@
   }
 
   /**
+   * Visual Category Card (with image, name, product count & link)
+   */
+  function renderVisualCategoryCard(cat) {
+    const count = getCategoryCount(cat.id);
+    const firstProd = PRODUCTS.find((p) => p.categoryId === cat.id);
+    const imgSrc = cat.image || (firstProd ? firstProd.image : "");
+    const imgAlt = cat.imageAlt || `${cat.name} product collection`;
+
+    return `
+      <a href="${categoryUrl(cat.id)}" class="visual-category-card fade-in">
+        <div class="visual-category-media">
+          <img src="${escapeHtml(assetUrl(imgSrc))}" alt="${escapeHtml(imgAlt)}" loading="lazy" />
+          <span class="visual-category-count">${count} ${count === 1 ? "Product" : "Products"}</span>
+        </div>
+        <div class="visual-category-body">
+          <h3 class="visual-category-title">${escapeHtml(cat.name)}</h3>
+          <p class="visual-category-desc">${escapeHtml(cat.description)}</p>
+          <span class="visual-category-cta">
+            Browse ${escapeHtml(cat.shortName)}
+            ${window.icon("arrowRight", "icon-sm")}
+          </span>
+        </div>
+      </a>
+    `;
+  }
+
+  /**
+   * Empty search state with "No products found" and popular categories below
+   */
+  function renderNoProductsState(query, resetBtnId) {
+    const nonEmptyCategories = getNonEmptyCategories();
+    return `
+      <div class="empty-state" style="margin-bottom: 28px;">
+        <h3>No products found</h3>
+        <p>${query ? `No products matched "${escapeHtml(query)}". ` : ""}Explore our popular categories below to browse all available items.</p>
+        ${resetBtnId ? `<button type="button" id="${escapeHtml(resetBtnId)}" class="btn btn-primary">Reset Search</button>` : ""}
+      </div>
+      <div style="margin-bottom: 14px;">
+        <h3 style="font-size: 1.35rem; margin-bottom: 14px;">Popular Categories</h3>
+        <div class="visual-categories-grid">
+          ${nonEmptyCategories.map((c) => renderVisualCategoryCard(c)).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  /**
    * Compact Related Product Card (Image, Name, Read Review Button)
    */
   function renderRelatedCard(product) {
@@ -167,7 +242,116 @@
   }
 
   /**
-   * Shared Header, Search & Mobile Menu Initialization
+   * Live Suggestion Dropdown Controller (used by Navbar Search + Hero Search)
+   */
+  function attachLiveSearchDropdown(containerEl, inputEl, onSubmitQuery) {
+    if (!containerEl || !inputEl) return;
+
+    let dropdown = containerEl.querySelector(".search-dropdown");
+    if (!dropdown) {
+      dropdown = document.createElement("div");
+      dropdown.className = "search-dropdown";
+      dropdown.setAttribute("role", "listbox");
+      containerEl.appendChild(dropdown);
+    }
+
+    let activeIndex = -1;
+
+    function closeDropdown() {
+      dropdown.classList.remove("open");
+      activeIndex = -1;
+    }
+
+    function renderDropdown(query) {
+      const clean = query.trim();
+      if (!clean) {
+        dropdown.innerHTML = "";
+        closeDropdown();
+        return;
+      }
+
+      const matches = PRODUCTS.filter((p) => matchesSearch(p, clean)).slice(0, 6);
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="search-suggestion-empty">No products found for "${escapeHtml(clean)}"</div>`;
+        dropdown.classList.add("open");
+        activeIndex = -1;
+        return;
+      }
+
+      dropdown.innerHTML = matches
+        .map(
+          (p) => `
+          <a href="${reviewUrl(p)}" class="search-suggestion" role="option">
+            <img src="${escapeHtml(assetUrl(p.image))}" alt="${escapeHtml(p.name)}" class="search-suggestion-thumb" />
+            <span class="search-suggestion-info">
+              <span class="search-suggestion-name">${escapeHtml(p.name)}</span>
+              <span class="search-suggestion-cat">${escapeHtml(p.category)}</span>
+            </span>
+          </a>
+        `
+        )
+        .join("");
+
+      dropdown.classList.add("open");
+      activeIndex = -1;
+    }
+
+    inputEl.addEventListener("input", () => {
+      renderDropdown(inputEl.value);
+    });
+
+    inputEl.addEventListener("focus", () => {
+      if (inputEl.value.trim()) {
+        renderDropdown(inputEl.value);
+      }
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+      const items = dropdown.querySelectorAll(".search-suggestion");
+      if (e.key === "Escape") {
+        closeDropdown();
+        return;
+      }
+      if (!dropdown.classList.contains("open") || items.length === 0) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % items.length;
+        items.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIndex));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + items.length) % items.length;
+        items.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIndex));
+      } else if (e.key === "Enter" && activeIndex >= 0 && items[activeIndex]) {
+        e.preventDefault();
+        window.location.href = items[activeIndex].getAttribute("href");
+      } else if (e.key === "Enter" && typeof onSubmitQuery === "function") {
+        e.preventDefault();
+        closeDropdown();
+        onSubmitQuery(inputEl.value.trim());
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!containerEl.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    if (typeof onSubmitQuery === "function") {
+      const form = inputEl.closest("form");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          closeDropdown();
+          onSubmitQuery(inputEl.value.trim());
+        });
+      }
+    }
+  }
+
+  /**
+   * Shared Header, Navbar Live Search & Mobile Menu Initialization
    */
   function initSharedUI() {
     const menuBtn = document.getElementById("mobile-menu-btn");
@@ -181,10 +365,8 @@
     }
 
     document.querySelectorAll(".js-header-search-form").forEach((form) => {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = form.querySelector("input");
-        const query = input ? input.value.trim() : "";
+      const input = form.querySelector("input");
+      attachLiveSearchDropdown(form, input, (query) => {
         if (!query) {
           window.location.href = pageUrl("reviews.html");
           return;
@@ -195,17 +377,20 @@
   }
 
   /**
-   * HOME PAGE RENDERER (Includes Live Search by Name & Category)
+   * HOME PAGE RENDERER
    */
   function initHomePage() {
     const heroMount = document.getElementById("home-hero-mount");
-    const catMount = document.getElementById("home-categories-mount");
+    const visualCatMount = document.getElementById("home-visual-categories-mount");
     const featuredMount = document.getElementById("home-featured-mount");
     const latestMount = document.getElementById("home-latest-mount");
     const comparisonMount = document.getElementById("home-comparison-mount");
     const picksMount = document.getElementById("home-picks-mount");
 
-    const homeSearchInput = document.getElementById("home-live-search-input");
+    const heroSearchForm = document.getElementById("home-hero-search-form");
+    const heroSearchInput = document.getElementById("home-hero-search-input");
+    const heroSearchChips = document.querySelectorAll(".js-hero-search-chip");
+    const homeSearchSection = document.getElementById("home-search-results-section");
     const homeSearchClear = document.getElementById("home-live-search-clear");
     const homeSearchMeta = document.getElementById("home-search-meta");
     const homeSearchResults = document.getElementById("home-search-results");
@@ -244,22 +429,9 @@
       }
     }
 
-    if (catMount) {
+    if (visualCatMount) {
       const nonEmptyCategories = getNonEmptyCategories();
-      catMount.innerHTML = nonEmptyCategories
-        .map((cat) => {
-          const count = getCategoryCount(cat.id);
-          return `
-          <a href="${categoryUrl(cat.id)}" class="category-tile">
-            <span class="category-icon-wrap">
-              ${window.icon(cat.icon, "icon-lg")}
-            </span>
-            <span class="category-tile-name">${escapeHtml(cat.shortName)}</span>
-            <span class="category-tile-count">${count} ${count === 1 ? "product" : "products"}</span>
-          </a>
-        `;
-        })
-        .join("");
+      visualCatMount.innerHTML = nonEmptyCategories.map((cat) => renderVisualCategoryCard(cat)).join("");
     }
 
     if (featuredMount) {
@@ -307,35 +479,35 @@
       ).join("");
     }
 
-    // Live Home Page Search Bar (by product name & category)
-    if (homeSearchInput && homeSearchResults && homeDefaultCatalog) {
-      const runHomeSearch = () => {
-        const q = homeSearchInput.value.trim();
+    // Home Hero Smart Search Bar (live dropdown + Enter/Search button results grid)
+    if (heroSearchForm && heroSearchInput && homeSearchResults && homeDefaultCatalog && homeSearchSection) {
+      const showHomeSearchGrid = (query, shouldScroll) => {
+        const q = (query || "").trim();
         if (!q) {
-          homeSearchResults.style.display = "none";
+          homeSearchSection.style.display = "none";
           homeSearchResults.innerHTML = "";
           if (homeSearchMeta) homeSearchMeta.textContent = "";
-          if (homeSearchClear) homeSearchClear.style.display = "none";
           homeDefaultCatalog.style.display = "";
           return;
         }
 
-        if (homeSearchClear) homeSearchClear.style.display = "inline-flex";
         homeDefaultCatalog.style.display = "none";
-        homeSearchResults.style.display = "block";
+        homeSearchSection.style.display = "block";
 
         const matches = PRODUCTS.filter((p) => matchesSearch(p, q));
         if (homeSearchMeta) {
-          homeSearchMeta.textContent = `Found ${matches.length} ${matches.length === 1 ? "product" : "products"} matching "${q}" by name or category.`;
+          homeSearchMeta.textContent = `Showing ${matches.length} ${matches.length === 1 ? "result" : "results"} for "${q}".`;
         }
 
         if (matches.length === 0) {
-          homeSearchResults.innerHTML = `
-            <div class="empty-state">
-              <h3>No matching products found</h3>
-              <p>Try searching by product name (like "Garland", "Curtain", "Snowflake") or category ("Christmas Lights", "Christmas Decor", "Beauty", "Kids & Gifts").</p>
-            </div>
-          `;
+          homeSearchResults.innerHTML = renderNoProductsState(q, "home-empty-reset-btn");
+          const emptyReset = document.getElementById("home-empty-reset-btn");
+          if (emptyReset) {
+            emptyReset.addEventListener("click", () => {
+              heroSearchInput.value = "";
+              showHomeSearchGrid("", false);
+            });
+          }
         } else {
           homeSearchResults.innerHTML = `
             <div class="products-grid products-grid-3">
@@ -343,14 +515,29 @@
             </div>
           `;
         }
+
+        if (shouldScroll && typeof homeSearchSection.scrollIntoView === "function") {
+          homeSearchSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       };
 
-      homeSearchInput.addEventListener("input", runHomeSearch);
+      attachLiveSearchDropdown(heroSearchForm, heroSearchInput, (submittedQuery) => {
+        showHomeSearchGrid(submittedQuery, true);
+      });
+
+      heroSearchChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const term = chip.getAttribute("data-query") || chip.textContent || "";
+          heroSearchInput.value = term;
+          showHomeSearchGrid(term, true);
+        });
+      });
+
       if (homeSearchClear) {
         homeSearchClear.addEventListener("click", () => {
-          homeSearchInput.value = "";
-          runHomeSearch();
-          homeSearchInput.focus();
+          heroSearchInput.value = "";
+          showHomeSearchGrid("", false);
+          heroSearchInput.focus();
         });
       }
     }
@@ -363,6 +550,7 @@
     const pillsMount = document.getElementById("reviews-category-pills");
     const gridMount = document.getElementById("reviews-grid-mount");
     const searchInput = document.getElementById("reviews-search-input");
+    const searchForm = searchInput ? searchInput.closest("form") || searchInput.parentElement : null;
     const sortSelect = document.getElementById("reviews-sort-select");
     const resultsMeta = document.getElementById("reviews-results-meta");
 
@@ -433,13 +621,7 @@
 
       if (filtered.length === 0) {
         gridMount.className = "";
-        gridMount.innerHTML = `
-          <div class="empty-state">
-            <h3>No matching products</h3>
-            <p>Try clearing your search term or selecting a different product category.</p>
-            <button type="button" id="reset-filters-btn" class="btn btn-primary">Reset Filters</button>
-          </div>
-        `;
+        gridMount.innerHTML = renderNoProductsState(q, "reset-filters-btn");
         const resetBtn = document.getElementById("reset-filters-btn");
         if (resetBtn) {
           resetBtn.addEventListener("click", () => {
@@ -458,6 +640,10 @@
     }
 
     if (searchInput) {
+      attachLiveSearchDropdown(searchForm, searchInput, (submittedQuery) => {
+        searchQuery = submittedQuery;
+        renderGrid();
+      });
       searchInput.addEventListener("input", () => {
         searchQuery = searchInput.value;
         renderGrid();
@@ -807,9 +993,6 @@
     `;
   }
 
-  /**
-   * Related products selector: prefers same category, then matching holiday/decor/gift items, always 3 items
-   */
   function getRelatedProducts(product) {
     const sameCat = PRODUCTS.filter((p) => p.slug !== product.slug && p.categoryId === product.categoryId);
     const otherCat = PRODUCTS.filter((p) => p.slug !== product.slug && p.categoryId !== product.categoryId);

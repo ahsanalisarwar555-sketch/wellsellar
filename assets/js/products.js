@@ -28,6 +28,8 @@ window.CATEGORIES = [
     name: "Christmas Lights",
     shortName: "Christmas Lights",
     icon: "lightbulb",
+    image: "assets/images/yeguo-300-led-curtain-lights.jpg",
+    imageAlt: "Christmas Lights collection featuring warm curtain string lights and festive window glow",
     pagePath: "categories/christmas-lights.html",
     description:
       "Warm white curtain strands, climbing ladder displays, vintage snow globes, snowflake strings, and versatile indoor-outdoor fairy lighting."
@@ -37,6 +39,8 @@ window.CATEGORIES = [
     name: "Christmas Decor",
     shortName: "Christmas Decor",
     icon: "snowflake",
+    image: "assets/images/mortime-9ft-led-christmas-garland.jpg",
+    imageAlt: "Christmas Decor collection featuring pre-lit holiday garland on a fireplace mantel",
     pagePath: "categories/christmas-decor.html",
     description:
       "Pre-lit garlands with natural accents, lightweight glitter tree toppers, and faceted crystal ornaments for mantels, stairways, and trees."
@@ -46,6 +50,8 @@ window.CATEGORIES = [
     name: "Beauty",
     shortName: "Beauty",
     icon: "sparkles",
+    image: "assets/images/large-snowflake-christmas-nail-stickers.jpg",
+    imageAlt: "Beauty collection featuring 3D snowflake and holiday nail art sticker sheets",
     pagePath: "categories/beauty.html",
     description:
       "Self-adhesive 3D seasonal nail art stickers designed for quick at-home holiday manicures."
@@ -55,6 +61,8 @@ window.CATEGORIES = [
     name: "Kids & Gifts",
     shortName: "Kids & Gifts",
     icon: "gift",
+    image: "assets/images/monobeach-princess-tent-for-girls.jpg",
+    imageAlt: "Kids & Gifts collection featuring a pink princess playhouse tent with warm star lights",
     pagePath: "categories/kids-gifts.html",
     description:
       "Imaginative playhouse tents with star string lights suited for cozy indoor reading corners and outdoor playtime."

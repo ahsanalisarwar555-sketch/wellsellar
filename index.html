@@ -17,7 +17,7 @@
     As an Amazon Associate I earn from qualifying purchases. Editorial guides are published independently. <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
   </div>
 
-  <!-- Sticky Editorial Header -->
+  <!-- Sticky Editorial Header with Navbar Search -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-link">
@@ -34,12 +34,12 @@
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="reviews.html">All Reviews</a>
         <a href="categories.html">Categories</a>
-        <a href="index.html#editors-picks">Buying Guides</a>
+        <a href="index.html#home-categories-section">Departments</a>
         <a href="about.html">About</a>
       </nav>
 
       <div class="header-actions">
-        <form class="header-search js-header-search-form" role="search">
+        <form class="header-search js-header-search-form" role="search" autocomplete="off">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
           <input type="search" placeholder="Search products..." aria-label="Search products" />
         </form>
@@ -56,11 +56,11 @@
         <a href="index.html" class="active">Home</a>
         <a href="reviews.html">All Reviews</a>
         <a href="categories.html">Categories</a>
-        <a href="index.html#editors-picks">Buying Guides</a>
+        <a href="index.html#home-categories-section">Departments</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
-      <form class="mobile-search js-header-search-form" role="search">
+      <form class="mobile-search js-header-search-form" role="search" autocomplete="off">
         <input type="search" placeholder="Search products..." aria-label="Search products" />
         <button type="submit" class="btn btn-primary btn-sm">Search</button>
       </form>
@@ -68,54 +68,53 @@
   </header>
 
   <main>
-    <!-- Hero Featured Editorial -->
+    <!-- Hero Section with Big Smart Search Bar & Featured Editorial -->
     <section class="hero-section">
       <div class="container">
+        <div class="hero-search-wrapper fade-in">
+          <div class="hero-search-head">
+            <span class="eyebrow" style="margin-bottom: 2px;">Smart Catalog Search</span>
+            <h2 class="hero-search-title">Find Holiday Lights, Decor, Beauty &amp; Gifts</h2>
+            <p class="hero-search-sub">Type any keyword across product names, categories, or features for instant suggestions.</p>
+          </div>
+          <form id="home-hero-search-form" class="hero-search-form" role="search" autocomplete="off">
+            <div class="hero-search-input-wrap">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              <input id="home-hero-search-input" type="search" class="hero-search-input" placeholder='Try "lights", "snow", "nail", "tent", or "christmas"...' aria-label="Search products by keyword" />
+            </div>
+            <button type="submit" class="btn btn-primary hero-search-submit">Search</button>
+          </form>
+          <div class="hero-search-tags" aria-label="Popular searches">
+            <span>Popular keywords:</span>
+            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="lights">Lights</button>
+            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="snow">Snow</button>
+            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="nail">Nail</button>
+            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="tent">Tent</button>
+            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="garland">Garland</button>
+          </div>
+        </div>
+
         <div id="home-hero-mount"></div>
       </div>
     </section>
 
-    <!-- Popular Categories -->
-    <section class="section" aria-labelledby="categories-heading">
+    <!-- Live Search Results Grid (shown when searching from Home Hero) -->
+    <section id="home-search-results-section" class="section" style="display: none; padding-top: 20px;" aria-live="polite">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" style="margin-bottom: 16px;">
           <div>
-            <h2 id="categories-heading" class="section-title">Shop by Category</h2>
-            <p class="section-subtitle">Browse dedicated category pages for Christmas Lights, Christmas Decor, Beauty, and Kids &amp; Gifts.</p>
+            <h2 class="section-title">Search Results</h2>
+            <p id="home-search-meta" class="section-subtitle"></p>
           </div>
-          <a href="categories.html" class="section-link">
-            Explore All Categories
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-          </a>
+          <button type="button" id="home-live-search-clear" class="btn btn-outline btn-sm">Clear Search</button>
         </div>
-        <div id="home-categories-mount" class="categories-strip"></div>
-      </div>
-    </section>
-
-    <!-- Live Vanilla JS Search Bar on Home Page -->
-    <section class="section" style="padding-top: 8px; padding-bottom: 12px;" aria-labelledby="home-search-heading">
-      <div class="container">
-        <div class="home-search-panel">
-          <div>
-            <h2 id="home-search-heading" class="home-search-label">Search Product Reviews</h2>
-            <p style="font-size: 13.5px; color: var(--text-secondary);">Find any item instantly by product name or category.</p>
-          </div>
-          <div class="home-search-controls">
-            <div class="search-box">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-              <input id="home-live-search-input" type="search" placeholder="Search by name or category (e.g., Garland, Christmas Lights)..." aria-label="Search products by name and category" />
-            </div>
-            <button type="button" id="home-live-search-clear" class="btn btn-outline btn-sm" style="display: none;">Clear</button>
-          </div>
-        </div>
-        <p id="home-search-meta" class="results-meta" aria-live="polite"></p>
-        <div id="home-search-results" style="display: none;"></div>
+        <div id="home-search-results"></div>
       </div>
     </section>
 
     <div id="home-default-catalog">
       <!-- Featured Product Reviews -->
-      <section class="section" style="padding-top: 12px;" aria-labelledby="featured-heading">
+      <section class="section" style="padding-top: 26px;" aria-labelledby="featured-heading">
         <div class="container">
           <div class="section-header">
             <div>
@@ -131,7 +130,7 @@
         </div>
       </section>
 
-      <!-- Latest Product Reviews -->
+      <!-- More Holiday & Gift Guides -->
       <section class="section" style="padding-top: 16px;" aria-labelledby="latest-heading">
         <div class="container">
           <div class="section-header">
@@ -147,68 +146,65 @@
           <div id="home-latest-mount" class="products-grid products-grid-4"></div>
         </div>
       </section>
+
+      <!-- Feature Comparison & Buying Guides -->
+      <section id="editors-picks" class="section" style="padding-top: 18px;" aria-labelledby="comparison-heading">
+        <div class="container">
+          <div class="editorial-split">
+            <div>
+              <div class="section-header" style="margin-bottom: 18px;">
+                <div>
+                  <h2 id="comparison-heading" class="section-title">Quick Feature Comparison</h2>
+                  <p class="section-subtitle">Side-by-side summary of key highlights and intended placement across featured guides.</p>
+                </div>
+              </div>
+              <div class="comparison-card">
+                <div class="comparison-table-wrap">
+                  <table class="comparison-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Key Highlight</th>
+                        <th scope="col">Best Suited For</th>
+                        <th scope="col">Amazon Link</th>
+                      </tr>
+                    </thead>
+                    <tbody id="home-comparison-mount"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-header" style="margin-bottom: 18px;">
+                <div>
+                  <h2 class="section-title">Editor's Picks &amp; Guides</h2>
+                  <p class="section-subtitle">Curated shortlists across our four departments.</p>
+                </div>
+              </div>
+              <div id="home-picks-mount" class="picks-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- Feature Comparison & Buying Guides -->
-    <section id="editors-picks" class="section" style="padding-top: 18px;" aria-labelledby="comparison-heading">
+    <!-- Visual Categories Showcase -->
+    <section id="home-categories-section" class="visual-categories-section" aria-labelledby="home-categories-heading">
       <div class="container">
-        <div class="editorial-split">
+        <div class="section-header">
           <div>
-            <div class="section-header" style="margin-bottom: 18px;">
-              <div>
-                <h2 id="comparison-heading" class="section-title">Quick Feature Comparison</h2>
-                <p class="section-subtitle">Side-by-side summary of key highlights and intended placement across featured guides.</p>
-              </div>
-            </div>
-            <div class="comparison-card">
-              <div class="comparison-table-wrap">
-                <table class="comparison-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Product</th>
-                      <th scope="col">Category</th>
-                      <th scope="col">Key Highlight</th>
-                      <th scope="col">Best Suited For</th>
-                      <th scope="col">Amazon Link</th>
-                    </tr>
-                  </thead>
-                  <tbody id="home-comparison-mount"></tbody>
-                </table>
-              </div>
-            </div>
+            <span class="eyebrow">Browse by Department</span>
+            <h2 id="home-categories-heading" class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Select a category below to explore only the reviewed products in that collection.</p>
           </div>
-
-          <div>
-            <div class="section-header" style="margin-bottom: 18px;">
-              <div>
-                <h2 class="section-title">Editor's Picks &amp; Guides</h2>
-                <p class="section-subtitle">Curated shortlists across our four departments.</p>
-              </div>
-            </div>
-            <div id="home-picks-mount" class="picks-list"></div>
-          </div>
+          <a href="categories.html" class="section-link">
+            View All Departments
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
         </div>
-      </div>
-    </section>
-
-    <!-- Newsletter Dispatch (Coming soon, disabled) -->
-    <section class="section" style="padding-top: 12px;" aria-labelledby="newsletter-heading">
-      <div class="container">
-        <div class="newsletter-banner">
-          <div>
-            <div class="newsletter-eyebrow">THE CURATED DISPATCH &bull; COMING SOON</div>
-            <h2 id="newsletter-heading" class="newsletter-title">Seasonal guides, no clutter.</h2>
-            <p class="newsletter-desc">Our email edition is currently in preparation. Check back soon for curated holiday and gift guides.</p>
-          </div>
-          <div class="newsletter-form" aria-label="Newsletter coming soon">
-            <div class="newsletter-form-row">
-              <label for="newsletter-email" class="sr-only">Email address (coming soon)</label>
-              <input id="newsletter-email" type="email" class="newsletter-input" placeholder="Email subscriptions — Coming soon" disabled />
-              <button type="button" class="newsletter-submit" disabled>Coming Soon</button>
-            </div>
-            <div class="newsletter-status">Newsletter signups are coming soon.</div>
-          </div>
-        </div>
+        <div id="home-visual-categories-mount" class="visual-categories-grid"></div>
       </div>
     </section>
   </main>

@@ -1,24 +1,22 @@
 /**
  * ============================================================================
- * THE CURATED REPORT — PRODUCT CATALOG & EDITORIAL DATA
+ * WELLSELLAR — PRODUCT CATALOG & 50 DEPARTMENTS
  * ============================================================================
- * Contains ONLY the 10 curated products across 4 categories:
- * Christmas Lights, Christmas Decor, Beauty, and Kids & Gifts.
- * Zero invented prices, ratings, review counts, or discounts.
+ * Contains the 10 curated products across 50 organized department categories.
+ * Zero invented prices, ratings, counts, or discounts.
  * ============================================================================
  */
 
 window.SITE_CONFIG = {
-  brandName: "THE CURATED REPORT",
-  tagline: "Seasonal Lighting, Holiday Decor & Gift Guides",
-  canonicalOrigin: "https://thecuratedreport.com",
+  brandName: "WellSellar",
+  tagline: "Thoughtful Lighting, Home Decor & Everyday Gift Guides",
+  canonicalOrigin: "https://wellsellar.com",
   amazonDisclosureLine: "As an Amazon Associate I earn from qualifying purchases.",
   disclosureShort:
-    "As an Amazon Associate I earn from qualifying purchases. Editorial guides are published independently.",
+    "As an Amazon Associate I earn from qualifying purchases. Product guides are published independently.",
   disclosureFull:
     "As an Amazon Associate I earn from qualifying purchases. Product specifications, features, and buying considerations are compiled independently; verify current availability and details on Amazon.",
   affiliateTagNote: "Opens Amazon in a new tab to view current listing details.",
-  contactEmail: "editorial@thecuratedreport.com",
   copyrightYear: "2026"
 };
 
@@ -27,6 +25,7 @@ window.CATEGORIES = [
     id: "christmas-lights",
     name: "Christmas Lights",
     shortName: "Christmas Lights",
+    headline: "Christmas Lights for a Warm, Glowing Home",
     icon: "lightbulb",
     image: "assets/images/yeguo-300-led-curtain-lights.jpg",
     imageAlt: "Christmas Lights collection featuring warm curtain string lights and festive window glow",
@@ -38,34 +37,453 @@ window.CATEGORIES = [
     id: "christmas-decor",
     name: "Christmas Decor",
     shortName: "Christmas Decor",
+    headline: "Christmas Decor That Brings Warmth to Every Room",
     icon: "snowflake",
     image: "assets/images/mortime-9ft-led-christmas-garland.jpg",
     imageAlt: "Christmas Decor collection featuring pre-lit holiday garland on a fireplace mantel",
     pagePath: "categories/christmas-decor.html",
     description:
-      "Pre-lit garlands with natural accents, lightweight glitter tree toppers, and faceted crystal ornaments for mantels, stairways, and trees."
+      "Pre-lit garlands with natural pine cones and berries, lightweight glitter tree toppers, and crystal snowflake ornaments for trees and mantels."
   },
   {
-    id: "beauty",
-    name: "Beauty",
-    shortName: "Beauty",
+    id: "home-kitchen",
+    name: "Home & Kitchen",
+    shortName: "Home & Kitchen",
+    headline: "Home & Kitchen Staples Designed for Daily Comfort",
+    icon: "utensils",
+    pagePath: "categories/home-kitchen.html",
+    description: "Practical countertop appliances, dining pieces, and reliable kitchen tools for everyday cooking."
+  },
+  {
+    id: "home-decor",
+    name: "Home Decor",
+    shortName: "Home Decor",
+    headline: "Home Decor Pieces That Elevate Every Living Space",
+    icon: "sparkles",
+    pagePath: "categories/home-decor.html",
+    description: "Timeless accents, warm textiles, and decorative pieces for inviting living rooms and entryways."
+  },
+  {
+    id: "kitchen-gadgets",
+    name: "Kitchen Gadgets",
+    shortName: "Kitchen Gadgets",
+    headline: "Smart Kitchen Gadgets That Simplify Meal Prep",
+    icon: "sliders",
+    pagePath: "categories/kitchen-gadgets.html",
+    description: "Clever prep tools and compact accessories built to save time at the counter."
+  },
+  {
+    id: "beauty-personal-care",
+    name: "Beauty & Personal Care",
+    shortName: "Beauty & Personal Care",
+    headline: "Beauty & Personal Care Finds for Effortless Styling",
     icon: "sparkles",
     image: "assets/images/large-snowflake-christmas-nail-stickers.jpg",
-    imageAlt: "Beauty collection featuring 3D snowflake and holiday nail art sticker sheets",
-    pagePath: "categories/beauty.html",
+    imageAlt: "Beauty & Personal Care collection featuring 3D snowflake and holiday nail art sticker sheets",
+    pagePath: "categories/beauty-personal-care.html",
     description:
-      "Self-adhesive 3D seasonal nail art stickers designed for quick at-home holiday manicures."
+      "Self-adhesive 3D nail art sheets and everyday grooming essentials crafted for simple at-home care."
+  },
+  {
+    id: "skincare",
+    name: "Skincare",
+    shortName: "Skincare",
+    headline: "Gentle Skincare Essentials for Calm Daily Routines",
+    icon: "sparkles",
+    pagePath: "categories/skincare.html",
+    description: "Cleansers, moisturizers, and simple hydration staples suited for daily skin health."
+  },
+  {
+    id: "hair-care",
+    name: "Hair Care",
+    shortName: "Hair Care",
+    headline: "Hair Care Tools & Formulas Built for Healthy Shine",
+    icon: "sparkles",
+    pagePath: "categories/hair-care.html",
+    description: "Brushes, styling tools, and gentle hair care essentials for effortless mornings."
+  },
+  {
+    id: "makeup",
+    name: "Makeup",
+    shortName: "Makeup",
+    headline: "Everyday Makeup Picks for Natural, Polished Looks",
+    icon: "sparkles",
+    pagePath: "categories/makeup.html",
+    description: "Clean brushes, subtle color staples, and festive finishing touches."
   },
   {
     id: "kids-gifts",
     name: "Kids & Gifts",
     shortName: "Kids & Gifts",
+    headline: "Kids & Gifts Made for Imaginative, Cozy Playtime",
     icon: "gift",
     image: "assets/images/monobeach-princess-tent-for-girls.jpg",
     imageAlt: "Kids & Gifts collection featuring a pink princess playhouse tent with warm star lights",
     pagePath: "categories/kids-gifts.html",
     description:
-      "Imaginative playhouse tents with star string lights suited for cozy indoor reading corners and outdoor playtime."
+      "Playhouse tents with warm star string lights and memorable gift ideas for bedrooms and family playrooms."
+  },
+  {
+    id: "baby-products",
+    name: "Baby Products",
+    shortName: "Baby Products",
+    headline: "Thoughtful Baby Products for Peaceful Nurseries",
+    icon: "gift",
+    pagePath: "categories/baby-products.html",
+    description: "Soft blankets, nursery organizers, and gentle essentials for growing families."
+  },
+  {
+    id: "toys-games",
+    name: "Toys & Games",
+    shortName: "Toys & Games",
+    headline: "Screen-Free Toys & Games for Creative Afternoons",
+    icon: "gift",
+    image: "assets/images/magnetic-tiles-road-set-building-blocks-for-kids-3-plus.jpg",
+    imageAlt: "Colorful magnetic road tiles building set built into a multi-level track in a cozy playroom",
+    pagePath: "categories/toys-games.html",
+    description: "Hands-on magnetic building sets, squishy tactile mini toys, and creative play picks built for everyday fun."
+  },
+  {
+    id: "electronics",
+    name: "Electronics",
+    shortName: "Electronics",
+    headline: "Dependable Electronics for Work, Travel & Home",
+    icon: "laptop",
+    pagePath: "categories/electronics.html",
+    description: "Focused personal tech and home electronics selected for longevity and clear usability."
+  },
+  {
+    id: "gadgets",
+    name: "Gadgets",
+    shortName: "Gadgets",
+    headline: "Clever Everyday Gadgets That Solve Real Problems",
+    icon: "sliders",
+    pagePath: "categories/gadgets.html",
+    description: "Compact tools, desk helpers, and practical tech accessories."
+  },
+  {
+    id: "headphones-audio",
+    name: "Headphones & Audio",
+    shortName: "Headphones & Audio",
+    headline: "Headphones & Audio Gear for Focused Listening",
+    icon: "laptop",
+    pagePath: "categories/headphones-audio.html",
+    description: "Comfortable wireless headphones, speakers, and clear acoustic gear."
+  },
+  {
+    id: "smart-home",
+    name: "Smart Home",
+    shortName: "Smart Home",
+    headline: "Smart Home Upgrades That Run Quietly in the Background",
+    icon: "lightbulb",
+    pagePath: "categories/smart-home.html",
+    description: "Timers, connected plugs, and thoughtful home automation tools."
+  },
+  {
+    id: "sports-outdoors",
+    name: "Sports & Outdoors",
+    shortName: "Sports & Outdoors",
+    headline: "Sports & Outdoors Gear Ready for Active Weekends",
+    icon: "mountain",
+    pagePath: "categories/sports-outdoors.html",
+    description: "Durable outdoor gear, bags, and athletic essentials built to move."
+  },
+  {
+    id: "fitness",
+    name: "Fitness",
+    shortName: "Fitness",
+    headline: "Home & Gym Fitness Gear for Consistent Training",
+    icon: "mountain",
+    pagePath: "categories/fitness.html",
+    description: "Mats, resistance tools, and recovery staples for daily movement."
+  },
+  {
+    id: "fashion-accessories",
+    name: "Fashion & Accessories",
+    shortName: "Fashion & Accessories",
+    headline: "Timeless Fashion & Accessories Built to Last",
+    icon: "watch",
+    pagePath: "categories/fashion-accessories.html",
+    description: "Classic bags, eyewear, and versatile wardrobe staples."
+  },
+  {
+    id: "shoes",
+    name: "Shoes",
+    shortName: "Shoes",
+    headline: "Comfortable Everyday Shoes for Miles on Your Feet",
+    icon: "mountain",
+    pagePath: "categories/shoes.html",
+    description: "Supportive walking shoes, runners, and classic weather-ready footwear."
+  },
+  {
+    id: "watches",
+    name: "Watches",
+    shortName: "Watches",
+    headline: "Clean, Reliable Watches for Daily Wear",
+    icon: "watch",
+    pagePath: "categories/watches.html",
+    description: "Minimalist field watches, dress timepieces, and durable straps."
+  },
+  {
+    id: "health-wellness",
+    name: "Health & Wellness",
+    shortName: "Health & Wellness",
+    headline: "Health & Wellness Tools for Restful Nights & Calm Days",
+    icon: "shieldCheck",
+    pagePath: "categories/health-wellness.html",
+    description: "Sleep trackers, ergonomic supports, and mindful daily care."
+  },
+  {
+    id: "pet-supplies",
+    name: "Pet Supplies",
+    shortName: "Pet Supplies",
+    headline: "Thoughtful Pet Supplies for Happy Companions",
+    icon: "gift",
+    pagePath: "categories/pet-supplies.html",
+    description: "Cozy pet beds, sturdy leashes, and everyday feeding accessories."
+  },
+  {
+    id: "office-supplies",
+    name: "Office Supplies",
+    shortName: "Office Supplies",
+    headline: "Clean Office Supplies for Calm, Focused Desks",
+    icon: "briefcase",
+    pagePath: "categories/office-supplies.html",
+    description: "Desk organizers, tactile tools, and workspace essentials."
+  },
+  {
+    id: "travel-essentials",
+    name: "Travel Essentials",
+    shortName: "Travel Essentials",
+    headline: "Smart Travel Essentials for Stress-Free Packing",
+    icon: "compass",
+    pagePath: "categories/travel-essentials.html",
+    description: "Carry-on bags, packing cubes, and compact travel gear."
+  },
+  {
+    id: "cleaning-supplies",
+    name: "Cleaning Supplies",
+    shortName: "Cleaning Supplies",
+    headline: "Effective Cleaning Supplies for Spotless Spaces",
+    icon: "shieldCheck",
+    pagePath: "categories/cleaning-supplies.html",
+    description: "Practical brushes, microfiber cloths, and home upkeep staples."
+  },
+  {
+    id: "garden-outdoor",
+    name: "Garden & Outdoor",
+    shortName: "Garden & Outdoor",
+    headline: "Garden & Outdoor Pieces for Inviting Patios",
+    icon: "mountain",
+    pagePath: "categories/garden-outdoor.html",
+    description: "Planters, patio lighting, and durable outdoor living accessories."
+  },
+  {
+    id: "car-accessories",
+    name: "Car Accessories",
+    shortName: "Car Accessories",
+    headline: "Practical Car Accessories for Cleaner, Safer Drives",
+    icon: "compass",
+    pagePath: "categories/car-accessories.html",
+    description: "Trunk organizers, phone mounts, and road-trip essentials."
+  },
+  {
+    id: "everyday-essentials",
+    name: "Everyday Essentials",
+    shortName: "Everyday Essentials",
+    headline: "Dependable Everyday Essentials You Reach For Daily",
+    icon: "briefcase",
+    pagePath: "categories/everyday-essentials.html",
+    description: "Insulated bottles, carry pouches, and reliable daily companions."
+  },
+  {
+    id: "lighting",
+    name: "Lighting",
+    shortName: "Lighting",
+    headline: "Warm Lighting Solutions for Cozy Corners & Desks",
+    icon: "lightbulb",
+    pagePath: "categories/lighting.html",
+    description: "Task lamps, ambient sconces, and decorative accent lighting."
+  },
+  {
+    id: "furniture",
+    name: "Furniture",
+    shortName: "Furniture",
+    headline: "Functional Furniture Crafted for Comfortable Living",
+    icon: "briefcase",
+    pagePath: "categories/furniture.html",
+    description: "Space-saving tables, ergonomic chairs, and warm accent seating."
+  },
+  {
+    id: "bedding",
+    name: "Bedding",
+    shortName: "Bedding",
+    headline: "Breathable Bedding for Deep, Restorative Sleep",
+    icon: "sparkles",
+    pagePath: "categories/bedding.html",
+    description: "Soft cotton sheets, woven throws, and supportive pillows."
+  },
+  {
+    id: "bathroom-essentials",
+    name: "Bathroom Essentials",
+    shortName: "Bathroom Essentials",
+    headline: "Spa-Inspired Bathroom Essentials for Daily Refresh",
+    icon: "sparkles",
+    pagePath: "categories/bathroom-essentials.html",
+    description: "Waffle towels, neat vanity trays, and calm bath accessories."
+  },
+  {
+    id: "storage-organization",
+    name: "Storage & Organization",
+    shortName: "Storage & Organization",
+    headline: "Tidy Storage & Organization for Clutter-Free Rooms",
+    icon: "briefcase",
+    pagePath: "categories/storage-organization.html",
+    description: "Woven baskets, drawer dividers, and seasonal ornament boxes."
+  },
+  {
+    id: "party-supplies",
+    name: "Party Supplies",
+    shortName: "Party Supplies",
+    headline: "Festive Party Supplies for Memorable Gatherings",
+    icon: "gift",
+    pagePath: "categories/party-supplies.html",
+    description: "Backdrop lights, table decor, and celebration essentials."
+  },
+  {
+    id: "wedding-gifts",
+    name: "Wedding Gifts",
+    shortName: "Wedding Gifts",
+    headline: "Timeless Wedding Gifts Couples Will Truly Use",
+    icon: "gift",
+    pagePath: "categories/wedding-gifts.html",
+    description: "Heirloom kitchen pieces, home accents, and thoughtful keepsakes."
+  },
+  {
+    id: "birthday-gifts",
+    name: "Birthday Gifts",
+    shortName: "Birthday Gifts",
+    headline: "Distinctive Birthday Gifts for Every Personality",
+    icon: "gift",
+    pagePath: "categories/birthday-gifts.html",
+    description: "Memorable picks for friends, kids, and family celebrations."
+  },
+  {
+    id: "valentine-gifts",
+    name: "Valentine Gifts",
+    shortName: "Valentine Gifts",
+    headline: "Warm Valentine Gifts Chosen with Care",
+    icon: "gift",
+    pagePath: "categories/valentine-gifts.html",
+    description: "Cozy keepsakes, fragrances, and ambient room touches."
+  },
+  {
+    id: "halloween-decor",
+    name: "Halloween Decor",
+    shortName: "Halloween Decor",
+    headline: "Atmospheric Halloween Decor for Porch & Entryway",
+    icon: "sparkles",
+    pagePath: "categories/halloween-decor.html",
+    description: "Warm amber string lights, autumn wreaths, and porch accents."
+  },
+  {
+    id: "easter-decor",
+    name: "Easter Decor",
+    shortName: "Easter Decor",
+    headline: "Fresh Easter Decor for Bright Spring Tables",
+    icon: "sparkles",
+    pagePath: "categories/easter-decor.html",
+    description: "Pastel table runners, botanical garlands, and seasonal accents."
+  },
+  {
+    id: "summer-essentials",
+    name: "Summer Essentials",
+    shortName: "Summer Essentials",
+    headline: "Lightweight Summer Essentials for Sunny Days",
+    icon: "compass",
+    pagePath: "categories/summer-essentials.html",
+    description: "Insulated drinkware, patio shade, and warm-weather travel staples."
+  },
+  {
+    id: "winter-essentials",
+    name: "Winter Essentials",
+    shortName: "Winter Essentials",
+    headline: "Cozy Winter Essentials for Frosty Evenings",
+    icon: "snowflake",
+    pagePath: "categories/winter-essentials.html",
+    description: "Warm lighting, throw blankets, and cold-weather home comforts."
+  },
+  {
+    id: "camping-gear",
+    name: "Camping Gear",
+    shortName: "Camping Gear",
+    headline: "Reliable Camping Gear Built for Starry Nights",
+    icon: "mountain",
+    pagePath: "categories/camping-gear.html",
+    description: "Lanterns, weatherproof duffels, and compact campsite gear."
+  },
+  {
+    id: "fishing-gear",
+    name: "Fishing Gear",
+    shortName: "Fishing Gear",
+    headline: "Durable Fishing Gear for Early Mornings on the Water",
+    icon: "compass",
+    pagePath: "categories/fishing-gear.html",
+    description: "Tackle organizers, waterproof packs, and polarized eyewear."
+  },
+  {
+    id: "yoga-meditation",
+    name: "Yoga & Meditation",
+    shortName: "Yoga & Meditation",
+    headline: "Calming Yoga & Meditation Essentials for Daily Balance",
+    icon: "sparkles",
+    pagePath: "categories/yoga-meditation.html",
+    description: "Supportive mats, bolsters, and quiet studio accents."
+  },
+  {
+    id: "art-craft",
+    name: "Art & Craft",
+    shortName: "Art & Craft",
+    headline: "Creative Art & Craft Supplies for Hands-On Makers",
+    icon: "sliders",
+    pagePath: "categories/art-craft.html",
+    description: "DIY kits, seasonal sticker sets, and tidy studio tools."
+  },
+  {
+    id: "books-stationery",
+    name: "Books & Stationery",
+    shortName: "Books & Stationery",
+    headline: "Tactile Books & Stationery for Thoughtful Notes",
+    icon: "briefcase",
+    pagePath: "categories/books-stationery.html",
+    description: "Fountain-friendly notebooks, planners, and fine writing instruments."
+  },
+  {
+    id: "musical-instruments",
+    name: "Musical Instruments",
+    shortName: "Musical Instruments",
+    headline: "Accessible Musical Instruments for Home Practice",
+    icon: "award",
+    pagePath: "categories/musical-instruments.html",
+    description: "Compact acoustic instruments, stands, and practice accessories."
+  },
+  {
+    id: "gaming-accessories",
+    name: "Gaming Accessories",
+    shortName: "Gaming Accessories",
+    headline: "Responsive Gaming Accessories for Clean Desk Setups",
+    icon: "laptop",
+    pagePath: "categories/gaming-accessories.html",
+    description: "Mechanical keyboards, desk mats, and comfortable headsets."
+  },
+  {
+    id: "phone-accessories",
+    name: "Phone Accessories",
+    shortName: "Phone Accessories",
+    headline: "Protective Phone Accessories for Everyday Carry",
+    icon: "laptop",
+    pagePath: "categories/phone-accessories.html",
+    description: "Slim cases, compact chargers, and desk stands."
   }
 ];
 
@@ -82,7 +500,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-10",
     featured: true,
     latest: false,
-    hero: true,
     image: "assets/images/mortime-9ft-led-christmas-garland.jpg",
     imageAlt: "MorTime 9ft pre-lit LED Christmas garland with pine cones and red berries draped across a stone fireplace mantel",
     affiliateUrl: "https://link.amazon/B0bfADJCB",
@@ -140,7 +557,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-09",
     featured: true,
     latest: false,
-    hero: false,
     image: "assets/images/yeguo-300-led-curtain-lights.jpg",
     imageAlt: "YEGUO 300 LED curtain string lights hanging across a wooden pergola and evening holiday backdrop",
     affiliateUrl: "https://link.amazon/B0aEzR1Ak",
@@ -196,7 +612,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-08",
     featured: true,
     latest: false,
-    hero: false,
     image: "assets/images/monobeach-princess-tent-for-girls.jpg",
     imageAlt: "Monobeach pink princess playhouse tent illuminated with warm star lights beside plush toys and a small Christmas tree",
     affiliateUrl: "https://link.amazon/B0eWgjYCk",
@@ -252,7 +667,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-07",
     featured: true,
     latest: false,
-    hero: false,
     image: "assets/images/toodour-10ft-christmas-ladder-lights.jpg",
     imageAlt: "Toodour 10ft Christmas ladder lights with a climbing Santa figure hanging down an exterior house wall above a front door",
     affiliateUrl: "https://link.amazon/B0ckEY7Fl",
@@ -298,8 +712,8 @@ window.PRODUCTS = [
   {
     slug: "large-snowflake-christmas-nail-stickers",
     name: "Large Snowflake Christmas Nail Stickers",
-    category: "Beauty",
-    categoryId: "beauty",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
     badge: "DIY Nail Art",
     highlightTag: "4 Sheets of 3D Self-Adhesive Decals",
     bestFor: "Quick at-home festive manicures & gift stockings",
@@ -307,7 +721,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-06",
     featured: false,
     latest: true,
-    hero: false,
     image: "assets/images/large-snowflake-christmas-nail-stickers.jpg",
     imageAlt: "Four sheets of 3D snowflake, Santa, reindeer elk, and snowman Christmas nail art stickers beside a festive manicure",
     affiliateUrl: "https://link.amazon/B00Jy7vCv",
@@ -362,7 +775,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-05",
     featured: false,
     latest: true,
-    hero: false,
     image: "assets/images/glitter-star-christmas-tree-topper.jpg",
     imageAlt: "8-inch faceted glitter star Christmas tree topper crowning a warmly lit evergreen tree",
     affiliateUrl: "https://link.amazon/B06iXLw83",
@@ -417,7 +829,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-04",
     featured: false,
     latest: false,
-    hero: false,
     image: "assets/images/crystal-christmas-ornaments-20pcs.jpg",
     imageAlt: "Clear faceted crystal snowflake ornaments hanging from snow-dusted evergreen branches with warm background lights",
     affiliateUrl: "https://link.amazon/B0biujldq",
@@ -472,7 +883,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-03",
     featured: false,
     latest: true,
-    hero: false,
     image: "assets/images/snow-globe-pompom-christmas-lights.jpg",
     imageAlt: "Warm white 20 LED snow globe and vintage knit pompom Christmas string lights draped across a wooden fireplace mantel",
     affiliateUrl: "https://link.amazon/B0cS3LsVN",
@@ -528,7 +938,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-02",
     featured: false,
     latest: true,
-    hero: false,
     image: "assets/images/snowflake-string-lights-40-led.jpg",
     imageAlt: "40 LED luminous snowflake string lights draped across pine greenery and dark evening curtains",
     affiliateUrl: "https://link.amazon/B0c4bIGzM",
@@ -584,7 +993,6 @@ window.PRODUCTS = [
     datePublished: "2026-12-01",
     featured: false,
     latest: false,
-    hero: false,
     image: "assets/images/yayfazy-fairy-lights.jpg",
     imageAlt: "Yayfazy warm white fairy lights glowing softly along a bedroom headboard, window frame, and small Christmas tree",
     affiliateUrl: "https://link.amazon/B09Ow3Otp",
@@ -626,6 +1034,388 @@ window.PRODUCTS = [
       "Students, renters, party hosts, and holiday decorators looking for gentle warm white lights that stay out on display well beyond December.",
     buyingConsiderations:
       "Wind the strand onto a small piece of cardboard before storing between events so the slim fairy wire stays completely tangle-free."
+  },
+  {
+    slug: "santa-christmas-gift-bags-32pcs",
+    name: "Santa Christmas Gift Bags 32Pcs",
+    category: "Christmas Decor",
+    categoryId: "christmas-decor",
+    badge: "Gift Wrap Set",
+    highlightTag: "4 Sizes & 4 Designs with Ribbon Ties",
+    bestFor: "Family gift exchanges, odd-shaped toys & quick wrapping",
+    layoutVariant: "feature-spotlight",
+    datePublished: "2026-12-12",
+    featured: false,
+    latest: false,
+    image: "assets/images/santa-christmas-gift-bags-32pcs.jpg",
+    imageAlt: "Assortment of 32 Santa Christmas gift bags in four festive colors and sizes finished with ribbon ties and kraft gift tags",
+    affiliateUrl: "https://link.amazon/B0d9qR6ql",
+    shortIntro:
+      "A 32-piece assortment of Santa Christmas gift bags spanning 4 practical sizes and 4 festive designs, paired with matching ribbon drawstring ties and gift tags.",
+    verdict:
+      "Takes the guesswork out of holiday wrapping with 32 coordinated Santa gift bags, built-in ribbon ties, and matching tags across four versatile sizes.",
+    detailedDescription: [
+      "Wrapping awkwardly shaped boxed games, plush toys, and multi-item family bundles in paper sheets often takes more tape and time than expected. This 32-piece Santa Christmas Gift Bags collection keeps gift prep fast and cohesive with four graduated bag sizes suited to everything from stocking-sized treats to larger sweater boxes.",
+      "Each bag features festive Santa artwork across four coordinated holiday designs, topped with satin-style ribbon ties and hanging gift tags so you can label presents neatly without hunting for separate scissors, tape, or extra twine."
+    ],
+    keyFeatures: [
+      "Full 32-piece bundle covers large family gatherings and office exchanges",
+      "4 assorted bag sizes accommodate small keepsakes through larger boxed gifts",
+      "4 distinct Santa holiday designs in coordinated seasonal colors",
+      "Integrated ribbon ties gather and close the top edge cleanly without tape",
+      "Includes matching gift tags for effortless personalization"
+    ],
+    mainBenefits: [
+      "Cuts wrapping time to seconds for oddly shaped or soft gifts",
+      "Eliminates the need to buy separate ribbon spools and paper gift tags",
+      "Sturdy reusable bag style lets recipients repurpose bags cleanly"
+    ],
+    pros: [
+      "Generous 32-bag count handles an entire household gift list",
+      "Four size options reduce wasted space or overly tight fits",
+      "Coordinated ribbon ties and tags create a polished presentation under the tree"
+    ],
+    cons: [
+      "Fixed Santa theme suits December holidays rather than year-round birthdays",
+      "Very heavy or sharp-cornered items benefit from a sheet of tissue paper inside"
+    ],
+    specifications: [
+      { label: "Total Quantity", value: "32 pieces" },
+      { label: "Sizes Included", value: "4 assorted sizes" },
+      { label: "Designs", value: "4 Santa designs" },
+      { label: "Closures", value: "Ribbon ties included" },
+      { label: "Tags", value: "Matching gift tags included" }
+    ],
+    whoShouldConsider:
+      "Busy households, parents, and party hosts wrapping multiple presents of varying shapes who want coordinated ribbon-tied presentation without scissors or tape.",
+    buyingConsiderations:
+      "Check the largest gift dimensions you plan to wrap beforehand, and keep extra folded tissue paper handy if you want to puff up the top above the ribbon tie."
+  },
+  {
+    slug: "crystal-snowflake-ornaments-30-pack",
+    name: "Crystal Snowflake Ornaments 30-Pack",
+    category: "Christmas Decor",
+    categoryId: "christmas-decor",
+    badge: "30-Pack Decor",
+    highlightTag: "Clear Acrylic Hanging Snowflakes",
+    bestFor: "Christmas trees, winter garlands & window displays",
+    layoutVariant: "tradeoffs-first",
+    datePublished: "2026-12-11",
+    featured: false,
+    latest: false,
+    image: "assets/images/crystal-snowflake-ornaments-30-pack.jpg",
+    imageAlt: "Clear faceted acrylic crystal snowflake ornaments hanging on golden cords from evergreen pine branches with warm tree lights",
+    affiliateUrl: "https://link.amazon/B05PgVdaf",
+    shortIntro:
+      "A 30-pack of clear acrylic hanging snowflake ornaments designed to catch warm tree lights and winter daylight across evergreen branches without fragile glass weight.",
+    verdict:
+      "Combines faceted crystal sparkle with shatter-resistant acrylic construction across a generous 30-ornament pack.",
+    detailedDescription: [
+      "Real cut-glass ornaments look striking near warm tree bulbs, yet their weight can pull down outer pine tips and make accidental drops around kids or pets stressful. This 30-pack of Crystal Snowflake Ornaments captures the crisp prism-like gleam of clear crystal in durable, lightweight acrylic.",
+      "With 30 matching hanging snowflakes in one set, you have enough pieces to build balanced symmetry across a full-sized evergreen tree or layer shimmering drops along staircase garlands, wreaths, and sunlit window frames."
+    ],
+    keyFeatures: [
+      "30-pack quantity provides uniform coverage across medium and tall trees",
+      "Clear faceted acrylic construction mimics cut crystal light refraction",
+      "Shatter-resistant lightweight build protects delicate outer branch tips",
+      "Ready-to-hang loop design works on tree branches, wreaths, and hooks"
+    ],
+    mainBenefits: [
+      "Safer alternative to fragile glass ornaments in homes with pets or children",
+      "Neutral clear finish blends effortlessly with gold, silver, red, or frosted decor",
+      "Light weight allows placement right near branch tips next to LED bulbs"
+    ],
+    pros: [
+      "Generous 30-pack covers a whole tree or multiple garlands",
+      "Lightweight, shatter-resistant acrylic outlasts delicate glass",
+      "Reflects warm white and cool white string lighting evenly"
+    ],
+    cons: [
+      "Best sparkle appears when hung directly adjacent to tree bulbs or windows",
+      "Store wrapped or divided so acrylic facets stay scratch-free between seasons"
+    ],
+    specifications: [
+      { label: "Pack Quantity", value: "30 ornaments" },
+      { label: "Material", value: "Clear acrylic" },
+      { label: "Shape", value: "Faceted snowflake" },
+      { label: "Style", value: "Hanging ornaments" },
+      { label: "Recommended Placement", value: "Trees, garlands, wreaths, windows" }
+    ],
+    whoShouldConsider:
+      "Families with kids or pets, and decorators styling an icy winter or classic warm-lit tree who want crystal sparkle without breakable glass.",
+    buyingConsiderations:
+      "Space several snowflakes near inner warm LEDs as well as outer tips to create layered depth when tree lights switch on at dusk."
+  },
+  {
+    slug: "christmas-wrapping-paper-bundle-3-rolls",
+    name: "Christmas Wrapping Paper Bundle 3 Rolls",
+    category: "Christmas Decor",
+    categoryId: "christmas-decor",
+    badge: "3-Roll Wrap",
+    highlightTag: "Teal & Silver Deer & Pinecone Prints",
+    bestFor: "Coordinated under-tree presentation & winter gifting",
+    layoutVariant: "benefits-first",
+    datePublished: "2026-12-10",
+    featured: false,
+    latest: false,
+    image: "assets/images/christmas-wrapping-paper-bundle-3-rolls.jpg",
+    imageAlt: "Three rolls of teal and silver Christmas wrapping paper featuring metallic silver deer and pinecone woodland prints beside wrapped gifts",
+    affiliateUrl: "https://link.amazon/B0eyauMNQ",
+    shortIntro:
+      "A coordinated 3-roll holiday gift wrap bundle combining rich teal and metallic silver deer and pinecone patterns for crisp, woodland-inspired under-tree styling.",
+    verdict:
+      "Brings an elevated teal-and-silver woodland palette to holiday gift wrapping with three complementary rolls in one matching set.",
+    detailedDescription: [
+      "Mismatched roll-end remnants often leave presents under the tree looking disjointed. This Christmas Wrapping Paper Bundle pairs three distinct yet harmonious rolls—blending deep teal woodland deer silhouettes with frosty silver and teal pinecone botanicals—so every wrapped box looks thoughtfully styled together.",
+      "Whether paired with velvet teal ribbon, brushed silver bows, or simple sprigs of fresh pine, the cool teal-and-silver colorway stands out cleanly against warm white tree lights and traditional red-and-green palettes alike."
+    ],
+    keyFeatures: [
+      "3 coordinated wrapping paper rolls in a unified woodland color story",
+      "Contrasting deep teal and bright silver metallic-style backgrounds",
+      "Detailed winter deer and evergreen pinecone illustrations",
+      "Designed to mix and match across boxed gifts under the tree"
+    ],
+    mainBenefits: [
+      "Creates a cohesive, boutique-style display beneath any holiday tree",
+      "Three complementary patterns let you alternate styles by recipient",
+      "Pairs naturally with silver, white, navy, or forest-green ribbons"
+    ],
+    pros: [
+      "Sophisticated teal and silver palette stands apart from standard prints",
+      "Three distinct deer and pinecone rolls offer easy visual variety",
+      "Coordinates smoothly with crystal, silver, or white tree ornaments"
+    ],
+    cons: [
+      "Woodland winter theme suits cold-weather gifting more than spring events",
+      "Sharp box corners still call for clean creases and double-sided or clear tape"
+    ],
+    specifications: [
+      { label: "Bundle Quantity", value: "3 rolls" },
+      { label: "Color Palette", value: "Teal and silver" },
+      { label: "Designs", value: "Deer and pinecone motifs" },
+      { label: "Use Case", value: "Christmas & winter gift wrapping" }
+    ],
+    whoShouldConsider:
+      "Gift givers and home stylists who love coordinated under-tree aesthetics and cool-toned teal, silver, and woodland pine accents.",
+    buyingConsiderations:
+      "Pair the rolls with matte silver or velvet teal ribbon and sharp craft scissors for crisp edges around rectangular gift boxes."
+  },
+  {
+    slug: "squishy-toys-30-pack-kawaii-mochi-mini-animals",
+    name: "Squishy Toys 30 Pack Kawaii Mochi Mini Animals",
+    category: "Toys & Games",
+    categoryId: "toys-games",
+    badge: "30-Piece Toy Set",
+    highlightTag: "30 Soft Mini Kawaii Animals & Treats",
+    bestFor: "Party favors, classroom rewards & sensory fidget play",
+    layoutVariant: "classic-editorial",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: true,
+    image: "assets/images/squishy-toys-30-pack-kawaii-mochi-mini-animals.jpg",
+    imageAlt: "Thirty colorful kawaii mochi squishy mini animals, fruits, and sea creatures arranged on a woven tabletop mat",
+    affiliateUrl: "https://link.amazon/B0j2QnWsk",
+    shortIntro:
+      "A 30-pack assortment of soft, pocket-sized kawaii mochi squishy animals and mini characters designed for tactile fidget play, party favor bags, and classroom rewards.",
+    verdict:
+      "Brings 30 varied soft-touch mini animal and fruit squishies in one generous set ready for sharing, sorting, or quiet desk fidgeting.",
+    detailedDescription: [
+      "Small tactile toys make effortless party favors, treasure-box prizes, and calm travel distractions for long car rides. This 30-pack of Kawaii Mochi Mini Animals gathers pandas, bunnies, penguins, dinosaurs, sea creatures, and smiling fruits in soft, slow-rebound elastomer.",
+      "Each miniature figure fits neatly in a child's palm or pencil case and wipes clean gently with mild soapy water after active play, making it practical to rotate across classrooms, playdates, and birthday treat bags."
+    ],
+    keyFeatures: [
+      "Full 30-piece assortment with varied animal, sea-life, and kawaii fruit shapes",
+      "Soft, flexible mochi-style material that springs back after gentle squeezing",
+      "Compact pocket-sized figures easy to tuck into goodie bags or travel pouches",
+      "Smooth washable surface rinses clean with mild soap and water"
+    ],
+    mainBenefits: [
+      "Covers an entire classroom prize bin or birthday party favor list in one bundle",
+      "Provides quiet, screen-free tactile fidgeting during homework or travel",
+      "Encourages imaginative mini-world sorting and color matching for young kids"
+    ],
+    pros: [
+      "Generous 30-count variety prevents duplicates during group sharing",
+      "Soft, satisfying squeeze texture without noisy clicking parts",
+      "Easy to wash and dust lightly with cornstarch if surfaces feel tacky"
+    ],
+    cons: [
+      "Small miniature size is not suitable for toddlers who still mouth toys",
+      "Soft surface can pick up lint if dropped on carpeted floors"
+    ],
+    specifications: [
+      { label: "Pack Quantity", value: "30 pieces" },
+      { label: "Style", value: "Kawaii mochi mini squishy animals & shapes" },
+      { label: "Feel / Texture", value: "Soft squeezable elastomer" },
+      { label: "Care", value: "Hand-washable with mild soap and water" },
+      { label: "Common Uses", value: "Party favors, prize boxes, fidget play" }
+    ],
+    whoShouldConsider:
+      "Parents, teachers, and party hosts looking for an affordable-feeling bulk assortment of quiet, cheerful mini toys for goodie bags, rewards, or travel kits.",
+    buyingConsiderations:
+      "Keep these out of reach of children under age 3 due to their miniature size, and store them in a lidded bin or pouch between play sessions to stay lint-free."
+  },
+  {
+    slug: "magnetic-tiles-road-set-building-blocks-for-kids-3-plus",
+    name: "Magnetic Tiles Road Set Building Blocks for Kids 3+",
+    category: "Toys & Games",
+    categoryId: "toys-games",
+    badge: "STEM Building Set",
+    highlightTag: "Magnetic Roadway & Traffic Sign Pieces",
+    bestFor: "Open-ended spatial play & toy car tracks for ages 3+",
+    layoutVariant: "specs-audience-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: true,
+    image: "assets/images/magnetic-tiles-road-set-building-blocks-for-kids-3-plus.jpg",
+    imageAlt: "Multi-level colorful magnetic building tiles assembled with curved black road tracks, ramps, and miniature traffic signs",
+    affiliateUrl: "https://link.amazon/B027FbrNF",
+    shortIntro:
+      "A colorful magnetic building tile set featuring straight and curved road tracks, elevation ramps, and street signs so kids ages 3 and up can construct multi-level car cities.",
+    verdict:
+      "Combines translucent magnetic cube-and-triangle blocks with snap-together road plates and traffic signs for creative 3D track building.",
+    detailedDescription: [
+      "Traditional flat road rugs stay two-dimensional, while standard magnetic tiles build towers without pathways for toy cars. This Magnetic Tiles Road Set bridges both play styles by pairing translucent colorful building squares and triangles with printed roadway tiles, ramps, and street signals.",
+      "Kids aged 3 and older can click ramps up to second-story bridges, design crosswalk intersections, and rebuild fresh city layouts in minutes—developing early spatial awareness, balance, and cooperative storytelling along the way."
+    ],
+    keyFeatures: [
+      "Translucent colorful magnetic tiles combined with printed straight and curved road pieces",
+      "Includes ramp segments and miniature traffic signs such as stop signs and signals",
+      "Snap-together magnetic edges build both flat roadways and multi-story overpasses",
+      "Designed for independent and sibling play starting at age 3+"
+    ],
+    mainBenefits: [
+      "Merges magnetic engineering with imaginative toy-car driving play",
+      "Encourages hands-on problem solving, symmetry, and cause-and-effect thinking",
+      "Stacks flat into a compact storage bin when floor space needs clearing"
+    ],
+    pros: [
+      "Builds elevated ramps and bridges instead of flat one-level tracks",
+      "Bright translucent colors catch window light in playrooms",
+      "Traffic sign props spark pretend-play rules and storytelling"
+    ],
+    cons: [
+      "Tall multi-level bridges need a flat floor or low rug for maximum stability",
+      "Toy cars are often paired separately depending on your existing playroom collection"
+    ],
+    specifications: [
+      { label: "Recommended Age", value: "3 years and up" },
+      { label: "Block Type", value: "Magnetic building tiles with road tracks" },
+      { label: "Included Elements", value: "Roadway tiles, ramps, building squares, traffic signs" },
+      { label: "Play Focus", value: "STEM spatial building & pretend city play" }
+    ],
+    whoShouldConsider:
+      "Families with preschoolers and young builders who already enjoy toy vehicles or magnetic blocks and want interactive ramps and bridges.",
+    buyingConsiderations:
+      "Set the track up on hardwood, tile, or a firm woven mat rather than plush shag carpet so magnetic base tiles lock flush underneath heavy ramps."
+  },
+  {
+    slug: "mr-pencil-scribble-write-and-read-for-kids",
+    name: "Mr Pencil Scribble Write and Read for Kids",
+    category: "Kids & Gifts",
+    categoryId: "kids-gifts",
+    badge: "Early Learning",
+    highlightTag: "Interactive Stylus Tracing & Phonics Pad",
+    bestFor: "Preschool letter tracing, phonics & travel learning",
+    layoutVariant: "feature-spotlight",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: true,
+    image: "assets/images/mr-pencil-scribble-write-and-read-for-kids.jpg",
+    imageAlt: "Green and white Mr Pencil Scribble Write and Read learning tablet with tethered yellow pencil stylus on a sunlit desk",
+    affiliateUrl: "https://link.amazon/B01ttEIHy",
+    shortIntro:
+      "A portable interactive learning toy with a tethered pencil stylus, backlit screen, and step-by-step guided activities that teach kids to trace letters, numbers, and early words.",
+    verdict:
+      "Turns early handwriting and phonics practice into guided, screen-safe tracing activities with a kid-friendly tethered stylus.",
+    detailedDescription: [
+      "Learning to hold a pencil and form uppercase and lowercase strokes takes patient repetition. Mr Pencil Scribble Write and Read turns that early practice into an encouraging game—showing animated stroke-by-stroke paths on its built-in screen while kids trace directly with the smiling yellow pencil stylus.",
+      "A physical QWERTY-style keyboard lets young learners tap letters to hear phonics sounds and spell short words, while a carry handle and tethered stylus cord keep everything self-contained for waiting rooms, backseat drives, and quiet home practice."
+    ],
+    keyFeatures: [
+      "Tethered yellow Mr. Pencil stylus prevents misplaced pens during travel",
+      "Guided on-screen animations demonstrate uppercase, lowercase, and number strokes",
+      "Physical letter keyboard introduces early spelling and phonics sounds",
+      "Built-in top carry handle sized for small hands"
+    ],
+    mainBenefits: [
+      "Builds early fine-motor pencil grip before kids transition to paper workbooks",
+      "Combines drawing, letter formation, and word reading in one portable unit",
+      "Self-contained tethered design leaves no loose markers or stray stylus pieces"
+    ],
+    pros: [
+      "Attached stylus stays connected to the unit on car trips",
+      "Clear step-by-step tracing animations guide young writers gently",
+      "Sturdy carry-handle shell withstands everyday preschool handling"
+    ],
+    cons: [
+      "Compact LCD screen is designed for single-child lap play rather than group viewing",
+      "Requires batteries to power audio prompts and screen animations"
+    ],
+    specifications: [
+      { label: "Learning Focus", value: "Writing, letter tracing, drawing & early reading" },
+      { label: "Input Style", value: "Tethered pencil stylus + letter keyboard" },
+      { label: "Portability", value: "Integrated carry handle" },
+      { label: "Target Group", value: "Preschool & early elementary kids" }
+    ],
+    whoShouldConsider:
+      "Parents of preschoolers and kindergarteners wanting a focused, tablet-free learning toy that reinforces letter shapes and early reading sounds.",
+    buyingConsiderations:
+      "Keep spare batteries on hand so voice prompts stay clear, and encourage kids to rest the unit flat on a desk or lap tray while practicing careful pencil strokes."
+  },
+  {
+    slug: "lunar-telescope-for-kids-8-12-with-tripod-90x",
+    name: "Lunar Telescope for Kids 8-12 with Tripod, 90x",
+    category: "Kids & Gifts",
+    categoryId: "kids-gifts",
+    badge: "Astronomy Gift",
+    highlightTag: "90x Magnification & Adjustable Tripod",
+    bestFor: "Young stargazers ages 8-12 exploring the moon",
+    layoutVariant: "tradeoffs-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: true,
+    image: "assets/images/lunar-telescope-for-kids-8-12-with-tripod-90x.jpg",
+    imageAlt: "Blue optical lunar telescope with finderscope mounted on a silver tripod under a starry sky and bright full moon",
+    affiliateUrl: "https://link.amazon/B0j0uOkLT",
+    shortIntro:
+      "A beginner-friendly refractor telescope offering up to 90x magnification with an optical finderscope and steady tabletop tripod designed for kids ages 8 to 12.",
+    verdict:
+      "Gives older kids an approachable first look at lunar craters and bright night-sky targets without overwhelming equatorial mounts.",
+    detailedDescription: [
+      "Complex adult telescopes with heavy counterweights often frustrate beginners before they ever locate the moon. This Lunar Telescope for Kids 8-12 uses a straightforward refractor optical tube paired with a compact tripod and upper finderscope so young astronomers can aim, focus, and explore quickly.",
+      "With up to 90x magnification, kids can observe lunar surface texture, craters, and bright night-sky objects from a backyard patio or open deck—making science curiosity tangible on clear evenings."
+    ],
+    keyFeatures: [
+      "Up to 90x magnification tailored for crisp beginner lunar viewing",
+      "Top-mounted optical finderscope helps align the main tube quickly",
+      "Included tripod stand stabilizes the optical barrel during focusing",
+      "Accessible focus wheel suited for kids ages 8 through 12"
+    ],
+    mainBenefits: [
+      "Sparks hands-on STEM curiosity about astronomy and moon phases",
+      "Simple alt-azimuth style aiming avoids complicated setup steps",
+      "Lightweight tripod folds compactly for closet storage or camping trips"
+    ],
+    pros: [
+      "Easy entry-level controls suited to kids 8-12",
+      "90x magnification reveals clear moon craters on clear nights",
+      "Includes tripod and finderscope out of the box"
+    ],
+    cons: [
+      "Best suited for moon and bright planetary dots rather than faint deep-space galaxies",
+      "Works best outdoors away from window glass reflections and bright porch lights"
+    ],
+    specifications: [
+      { label: "Recommended Age", value: "8 to 12 years" },
+      { label: "Max Magnification", value: "90x" },
+      { label: "Mount Included", value: "Tripod included" },
+      { label: "Optics Style", value: "Beginner lunar refractor with finderscope" }
+    ],
+    whoShouldConsider:
+      "Curious tweens ages 8 to 12, homeschool science learners, and gift givers looking for a memorable outdoor STEM present.",
+    buyingConsiderations:
+      "Practice focusing on a distant tree or chimney during daylight (never near the sun) before heading out at night so finding the moon in the eyepiece feels effortless."
   }
 ];
 
@@ -681,9 +1471,8 @@ window.EDITORS_PICKS = [
   },
   {
     kicker: "Beauty Guide • Seasonal DIY",
-    title: "Quick Festive Manicures with 3D Holiday Nail Stickers",
+    title: "Quick Festive Manicures with 3D Nail Stickers",
     subtitle: "How peel-and-stick snowflake, Santa, snowman, and elk sheets speed up holiday nail prep.",
     slug: "large-snowflake-christmas-nail-stickers"
   }
 ];
-

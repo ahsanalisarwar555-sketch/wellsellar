@@ -3,39 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Curated Report — Holiday Lighting, Christmas Decor &amp; Gift Guides</title>
-  <meta name="description" content="Independent buying guides and product reviews for Christmas Lights, Christmas Decor, Beauty nail stickers, and Kids &amp; Gifts." />
-  <link rel="canonical" href="https://thecuratedreport.com/" />
+  <title>WellSellar — Warm Lighting, Home Decor &amp; Everyday Gift Guides</title>
+  <meta name="description" content="Discover curated home lighting, decor accents, beauty nail art, and kids gifts with clear specifications and practical buying guidance on WellSellar." />
+  <link rel="canonical" href="https://wellsellar.com/" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body data-page="home">
-  <!-- Editorial Independence Disclosure Strip -->
   <div class="disclosure-bar">
-    As an Amazon Associate I earn from qualifying purchases. Editorial guides are published independently. <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+    As an Amazon Associate I earn from qualifying purchases. Guides are published independently. <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
   </div>
 
-  <!-- Sticky Editorial Header with Navbar Search -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-link">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2" />
-          <path d="M11 11.5h14M18 11.5v13M13.5 24.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
+        <img src="apple-touch-icon.png" alt="WellSellar logo" class="brand-mark" width="36" height="36" />
         <span class="brand-text">
-          <span class="brand-name">THE CURATED REPORT</span>
-          <span class="brand-tagline">Seasonal Lighting, Holiday Decor &amp; Gift Guides</span>
+          <span class="brand-name">WellSellar</span>
+          <span class="brand-tagline">Thoughtful Lighting, Home Decor &amp; Everyday Gift Guides</span>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="reviews.html">All Reviews</a>
-        <a href="categories.html">Categories</a>
-        <a href="index.html#home-categories-section">Departments</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">All Products</a>
+        <div class="nav-dropdown-wrap">
+          <a href="categories.html" class="nav-dropdown-trigger">
+            Categories
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </a>
+          <div id="nav-categories-menu" class="nav-dropdown-menu" aria-label="Product categories">
+            <a href="categories/christmas-lights.html"><span>Christmas Lights</span><span class="nav-mega-badge">5</span></a>
+            <a href="categories/christmas-decor.html"><span>Christmas Decor</span><span class="nav-mega-badge">6</span></a>
+            <a href="categories/beauty-personal-care.html"><span>Beauty &amp; Personal Care</span><span class="nav-mega-badge">1</span></a>
+            <a href="categories/kids-gifts.html"><span>Kids &amp; Gifts</span><span class="nav-mega-badge">3</span></a>
+            <a href="categories/toys-games.html"><span>Toys &amp; Games</span><span class="nav-mega-badge">2</span></a>
+          </div>
+        </div>
         <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -43,7 +54,6 @@
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
           <input type="search" placeholder="Search products..." aria-label="Search products" />
         </form>
-        <a href="reviews.html" class="header-pill">All Reviews</a>
       </div>
 
       <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -54,9 +64,8 @@
     <div id="mobile-drawer" class="mobile-drawer">
       <nav aria-label="Mobile navigation">
         <a href="index.html" class="active">Home</a>
-        <a href="reviews.html">All Reviews</a>
+        <a href="products.html">All Products</a>
         <a href="categories.html">Categories</a>
-        <a href="index.html#home-categories-section">Departments</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -68,42 +77,41 @@
   </header>
 
   <main>
-    <!-- Hero Section with Big Smart Search Bar & Featured Editorial -->
-    <section class="hero-section">
+    <section class="hero-banner">
+      <img src="assets/images/hero-bg.jpg" alt="Warm fairy lights beside forest-green headphones, ceramic mug, dropper bottle, and ribbon-wrapped gift on light linen" class="hero-banner-bg" />
+      <div class="hero-banner-overlay" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-search-wrapper fade-in">
-          <div class="hero-search-head">
-            <span class="eyebrow" style="margin-bottom: 2px;">Smart Catalog Search</span>
-            <h2 class="hero-search-title">Find Holiday Lights, Decor, Beauty &amp; Gifts</h2>
-            <p class="hero-search-sub">Type any keyword across product names, categories, or features for instant suggestions.</p>
-          </div>
-          <form id="home-hero-search-form" class="hero-search-form" role="search" autocomplete="off">
-            <div class="hero-search-input-wrap">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-              <input id="home-hero-search-input" type="search" class="hero-search-input" placeholder='Try "lights", "snow", "nail", "tent", or "christmas"...' aria-label="Search products by keyword" />
+        <div class="hero-banner-content fade-in">
+          <span class="eyebrow">Curated Home, Lighting &amp; Gift Selections</span>
+          <h1 class="hero-banner-title">Warm Lighting, Home Decor &amp; Memorable Gifts for Every Space</h1>
+          <p class="hero-banner-desc">Explore clear specifications, practical pros and cons, and straightforward buying guidance across our curated home and everyday finds.</p>
+
+          <div class="hero-search-wrapper">
+            <form id="home-hero-search-form" class="hero-search-form" role="search" autocomplete="off">
+              <div class="hero-search-input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <input id="home-hero-search-input" type="search" class="hero-search-input" placeholder='Search lighting, decor, nail stickers, tent, garland...' aria-label="Search products by keyword" />
+              </div>
+              <button type="submit" class="btn btn-primary hero-search-submit">Search</button>
+            </form>
+            <div class="hero-search-tags" aria-label="Popular searches">
+              <span>Popular searches:</span>
+              <button type="button" class="hero-search-chip js-hero-search-chip" data-query="lights">Lights</button>
+              <button type="button" class="hero-search-chip js-hero-search-chip" data-query="snow">Snow</button>
+              <button type="button" class="hero-search-chip js-hero-search-chip" data-query="nail">Nail</button>
+              <button type="button" class="hero-search-chip js-hero-search-chip" data-query="tent">Tent</button>
+              <button type="button" class="hero-search-chip js-hero-search-chip" data-query="garland">Garland</button>
             </div>
-            <button type="submit" class="btn btn-primary hero-search-submit">Search</button>
-          </form>
-          <div class="hero-search-tags" aria-label="Popular searches">
-            <span>Popular keywords:</span>
-            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="lights">Lights</button>
-            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="snow">Snow</button>
-            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="nail">Nail</button>
-            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="tent">Tent</button>
-            <button type="button" class="hero-search-chip js-hero-search-chip" data-query="garland">Garland</button>
           </div>
         </div>
-
-        <div id="home-hero-mount"></div>
       </div>
     </section>
 
-    <!-- Live Search Results Grid (shown when searching from Home Hero) -->
-    <section id="home-search-results-section" class="section" style="display: none; padding-top: 20px;" aria-live="polite">
+    <section id="home-search-results-section" class="section" style="display: none; padding-top: 26px;" aria-live="polite">
       <div class="container">
         <div class="section-header" style="margin-bottom: 16px;">
           <div>
-            <h2 class="section-title">Search Results</h2>
+            <h2 class="section-title">Matching Products Found</h2>
             <p id="home-search-meta" class="section-subtitle"></p>
           </div>
           <button type="button" id="home-live-search-clear" class="btn btn-outline btn-sm">Clear Search</button>
@@ -113,16 +121,15 @@
     </section>
 
     <div id="home-default-catalog">
-      <!-- Featured Product Reviews -->
-      <section class="section" style="padding-top: 26px;" aria-labelledby="featured-heading">
+      <section class="section" style="padding-top: 38px;" aria-labelledby="featured-heading">
         <div class="container">
           <div class="section-header">
             <div>
-              <h2 id="featured-heading" class="section-title">Featured Product Reviews</h2>
-              <p class="section-subtitle">Detailed overviews covering lighting styles, seasonal decor accents, and holiday gift ideas.</p>
+              <h2 id="featured-heading" class="section-title">Lighting, Home Decor &amp; Gift Favorites for Every Space</h2>
+              <p class="section-subtitle">Pre-lit garlands, full-window curtain strands, climbing ladder lights, and cozy playhouse tents.</p>
             </div>
-            <a href="reviews.html" class="section-link">
-              View All Reviews
+            <a href="products.html" class="section-link">
+              View All Products
               <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
           </div>
@@ -130,16 +137,15 @@
         </div>
       </section>
 
-      <!-- More Holiday & Gift Guides -->
-      <section class="section" style="padding-top: 16px;" aria-labelledby="latest-heading">
+      <section class="section" style="padding-top: 14px;" aria-labelledby="latest-heading">
         <div class="container">
           <div class="section-header">
             <div>
-              <h2 id="latest-heading" class="section-title">More Holiday &amp; Gift Guides</h2>
-              <p class="section-subtitle">Tree toppers, snow globe string lights, waterproof snowflake strands, and DIY nail stickers.</p>
+              <h2 id="latest-heading" class="section-title">Finishing Touches for Cozy Rooms, Celebrations &amp; Daily Style</h2>
+              <p class="section-subtitle">Lightweight gold toppers, snow globe string lights, waterproof snowflake strands, and 3D nail art sheets.</p>
             </div>
-            <a href="reviews.html" class="section-link">
-              See All 10 Reviews
+            <a href="products.html" class="section-link">
+              Explore All 17 Products
               <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
           </div>
@@ -147,60 +153,67 @@
         </div>
       </section>
 
-      <!-- Feature Comparison & Buying Guides -->
-      <section id="editors-picks" class="section" style="padding-top: 18px;" aria-labelledby="comparison-heading">
+      <section id="buying-checks" class="section" style="padding-top: 14px;" aria-labelledby="buying-checks-heading">
         <div class="container">
-          <div class="editorial-split">
+          <div class="section-header">
             <div>
-              <div class="section-header" style="margin-bottom: 18px;">
-                <div>
-                  <h2 id="comparison-heading" class="section-title">Quick Feature Comparison</h2>
-                  <p class="section-subtitle">Side-by-side summary of key highlights and intended placement across featured guides.</p>
-                </div>
-              </div>
-              <div class="comparison-card">
-                <div class="comparison-table-wrap">
-                  <table class="comparison-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Product</th>
-                        <th scope="col">Category</th>
-                        <th scope="col">Key Highlight</th>
-                        <th scope="col">Best Suited For</th>
-                        <th scope="col">Amazon Link</th>
-                      </tr>
-                    </thead>
-                    <tbody id="home-comparison-mount"></tbody>
-                  </table>
-                </div>
-              </div>
+              <span class="eyebrow">Smart Buying Guidance</span>
+              <h2 id="buying-checks-heading" class="section-title">Three Quick Checks Before You Choose</h2>
+              <p class="section-subtitle">Simple sizing, power, and placement tips to help every lighting strand, room accent, or gift fit cleanly.</p>
             </div>
+          </div>
 
-            <div>
-              <div class="section-header" style="margin-bottom: 18px;">
-                <div>
-                  <h2 class="section-title">Editor's Picks &amp; Guides</h2>
-                  <p class="section-subtitle">Curated shortlists across our four departments.</p>
-                </div>
-              </div>
-              <div id="home-picks-mount" class="picks-list"></div>
-            </div>
+          <div class="guide-cards-grid">
+            <article class="guide-card fade-in">
+              <span class="guide-card-icon" aria-hidden="true">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"></line><line x1="4" x2="4" y1="10" y2="3"></line><line x1="12" x2="12" y1="21" y2="12"></line><line x1="12" x2="12" y1="8" y2="3"></line><line x1="20" x2="20" y1="21" y2="16"></line><line x1="20" x2="20" y1="12" y2="3"></line><line x1="2" x2="6" y1="14" y2="14"></line><line x1="10" x2="14" y1="8" y2="8"></line><line x1="18" x2="22" y1="16" y2="16"></line></svg>
+              </span>
+              <h3 class="guide-card-title">Match Length &amp; Scale to Your Space</h3>
+              <p class="guide-card-text">Measure mantels, windows, and playroom corners before ordering—9ft garlands, 10ft vertical drops, and 20ft strands cover very different spans.</p>
+              <a href="products.html" class="guide-card-link">
+                Browse All Products
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </article>
+
+            <article class="guide-card fade-in">
+              <span class="guide-card-icon" aria-hidden="true">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+              </span>
+              <h3 class="guide-card-title">Choose Battery Timers or Remote Control</h3>
+              <p class="guide-card-text">Cordless battery packs with built-in timers keep shelves and railings tidy, while remote-controlled curtains simplify tall or hard-to-reach windows.</p>
+              <a href="categories/christmas-lights.html" class="guide-card-link">
+                Explore Lighting Options
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </article>
+
+            <article class="guide-card fade-in">
+              <span class="guide-card-icon" aria-hidden="true">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              </span>
+              <h3 class="guide-card-title">Check Indoor vs. Outdoor Placement</h3>
+              <p class="guide-card-text">Pair waterproof strands with covered patios and exterior railings, and keep lightweight ornaments, nail decals, and play tents in dry living spaces.</p>
+              <a href="categories.html" class="guide-card-link">
+                See All Categories
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </article>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- Visual Categories Showcase -->
     <section id="home-categories-section" class="visual-categories-section" aria-labelledby="home-categories-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Browse by Department</span>
-            <h2 id="home-categories-heading" class="section-title">Shop by Category</h2>
-            <p class="section-subtitle">Select a category below to explore only the reviewed products in that collection.</p>
+            <span class="eyebrow">Explore Departments</span>
+            <h2 id="home-categories-heading" class="section-title">Shop Curated Categories Built Around Your Space</h2>
+            <p class="section-subtitle">Select any department below to browse the products available in that collection.</p>
           </div>
           <a href="categories.html" class="section-link">
-            View All Departments
+            View All Categories
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
         </div>
@@ -209,25 +222,21 @@
     </section>
   </main>
 
-  <!-- Editorial Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="footer-brand-wrap">
-            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="width:28px;height:28px;">
-              <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2" />
-              <path d="M11 11.5h14M18 11.5v13M13.5 24.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <span class="footer-brand" style="margin-bottom:0;">THE CURATED REPORT</span>
+            <img src="apple-touch-icon.png" alt="WellSellar logo" class="brand-mark" width="28" height="28" style="width:28px;height:28px;" />
+            <span class="footer-brand" style="margin-bottom:0;">WellSellar</span>
           </div>
-          <p class="footer-desc">An independent editorial publication compiling clear product guides, specification breakdowns, and buying considerations.</p>
+          <p class="footer-desc">An independent editorial publication compiling clear product guides, specification breakdowns, and practical buying considerations.</p>
         </div>
         <div>
           <div class="footer-col-title">Explore</div>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="reviews.html">All Reviews</a></li>
+            <li><a href="products.html">All Products</a></li>
             <li><a href="categories.html">Categories</a></li>
           </ul>
         </div>
@@ -236,8 +245,9 @@
           <ul class="footer-links">
             <li><a href="categories/christmas-lights.html">Christmas Lights</a></li>
             <li><a href="categories/christmas-decor.html">Christmas Decor</a></li>
-            <li><a href="categories/beauty.html">Beauty</a></li>
+            <li><a href="categories/beauty-personal-care.html">Beauty &amp; Personal Care</a></li>
             <li><a href="categories/kids-gifts.html">Kids &amp; Gifts</a></li>
+            <li><a href="categories/toys-games.html">Toys &amp; Games</a></li>
           </ul>
         </div>
         <div>
@@ -251,8 +261,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 The Curated Report. All rights reserved.</p>
-        <p>As an Amazon Associate I earn from qualifying purchases. Product details, pricing, and availability are verified directly on Amazon.</p>
+        <p>&copy; 2026 WellSellar. All rights reserved.</p>
+        <p>As an Amazon Associate I earn from qualifying purchases. Product details and availability are verified directly on Amazon.</p>
       </div>
     </div>
   </footer>

@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * THE CURATED REPORT — VANILLA JS RENDERER & SMART SEARCH
+ * WELLSELLAR — VANILLA JS RENDERER & SMART SEARCH
  * ============================================================================
  * Pure static client-side rendering. Zero frameworks, zero backend APIs.
- * Supports root pages, `/categories/<slug>.html`, and `/reviews/<slug>.html`.
+ * Supports root pages, `/categories/<slug>.html`, and `/products/<slug>.html`.
  */
 
 (function () {
@@ -12,15 +12,13 @@
   const PRODUCTS = window.PRODUCTS || [];
   const CATEGORIES = window.CATEGORIES || [];
   const SITE = window.SITE_CONFIG || {};
-  const COMPARISON_ROWS = window.COMPARISON_ROWS || [];
-  const EDITORS_PICKS = window.EDITORS_PICKS || [];
 
   function getBasePath() {
     if (document.body && document.body.hasAttribute("data-base-path")) {
       return document.body.getAttribute("data-base-path") || "";
     }
     const p = window.location.pathname;
-    return p.indexOf("/reviews/") !== -1 || p.indexOf("/categories/") !== -1 ? "../" : "";
+    return p.indexOf("/products/") !== -1 || p.indexOf("/categories/") !== -1 ? "../" : "";
   }
 
   function assetUrl(relPath) {
@@ -46,15 +44,15 @@
     return params.get(key) || "";
   }
 
-  function reviewUrl(productOrSlug) {
+  function productUrl(productOrSlug) {
     const product =
       typeof productOrSlug === "string"
         ? PRODUCTS.find((p) => p.slug === productOrSlug)
         : productOrSlug;
     if (!product) {
-      return pageUrl(`review.html?slug=${encodeURIComponent(String(productOrSlug))}`);
+      return pageUrl(`product.html?slug=${encodeURIComponent(String(productOrSlug))}`);
     }
-    return pageUrl(`reviews/${encodeURIComponent(product.slug)}.html`);
+    return pageUrl(`products/${encodeURIComponent(product.slug)}.html`);
   }
 
   function categoryUrl(categoryId) {
@@ -69,6 +67,9 @@
     return PRODUCTS.filter((p) => p.categoryId === categoryId).length;
   }
 
+  /**
+   * Returns ONLY categories that contain real products (Rule 4: no empty category pages/links)
+   */
   function getNonEmptyCategories() {
     return CATEGORIES.filter((cat) => getCategoryCount(cat.id) > 0);
   }
@@ -111,6 +112,7 @@
 
   /**
    * Reusable Editorial Product Card
+   * Strictly ONE button: "View Product" (no Amazon button, no ratings, no prices)
    */
   function renderProductCard(product, options = {}) {
     const showHighlights = options.showHighlights !== false;
@@ -144,25 +146,24 @@
 
     return `
       <article class="product-card fade-in">
-        <a href="${reviewUrl(product)}" class="product-card-media" aria-label="Read review of ${escapeHtml(product.name)}">
+        <a href="${productUrl(product)}" class="product-card-media" aria-label="View product details for ${escapeHtml(product.name)}">
           <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(product.imageAlt || product.name)}" loading="lazy" />
           ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ""}
         </a>
         <div class="product-card-body">
           <div class="product-card-meta">
             <a href="${categoryUrl(product.categoryId)}">${escapeHtml(product.category)}</a>
-            <span class="product-rating-pill">Guide</span>
+            <span class="product-rating-pill">Curated</span>
           </div>
           <h3 class="product-card-title">
-            <a href="${reviewUrl(product)}">${escapeHtml(product.name)}</a>
+            <a href="${productUrl(product)}">${escapeHtml(product.name)}</a>
           </h3>
           <p class="product-card-verdict">${escapeHtml(product.shortIntro)}</p>
           ${highlightsHtml}
-          <div class="product-card-actions">
-            <a href="${reviewUrl(product)}" class="btn btn-primary btn-sm">Read Full Review</a>
-            <a href="${escapeHtml(product.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" class="btn btn-outline btn-sm">
-              Check on Amazon
-              ${window.icon("externalLink", "icon-sm")}
+          <div class="product-card-actions single">
+            <a href="${productUrl(product)}" class="btn btn-primary btn-sm">
+              View Product
+              ${window.icon("arrowRight", "icon-sm")}
             </a>
           </div>
         </div>
@@ -177,7 +178,7 @@
     const count = getCategoryCount(cat.id);
     const firstProd = PRODUCTS.find((p) => p.categoryId === cat.id);
     const imgSrc = cat.image || (firstProd ? firstProd.image : "");
-    const imgAlt = cat.imageAlt || `${cat.name} product collection`;
+    const imgAlt = cat.imageAlt || `${cat.name} collection`;
 
     return `
       <a href="${categoryUrl(cat.id)}" class="visual-category-card fade-in">
@@ -189,7 +190,7 @@
           <h3 class="visual-category-title">${escapeHtml(cat.name)}</h3>
           <p class="visual-category-desc">${escapeHtml(cat.description)}</p>
           <span class="visual-category-cta">
-            Browse ${escapeHtml(cat.shortName)}
+            Explore ${escapeHtml(cat.shortName)}
             ${window.icon("arrowRight", "icon-sm")}
           </span>
         </div>
@@ -205,11 +206,11 @@
     return `
       <div class="empty-state" style="margin-bottom: 28px;">
         <h3>No products found</h3>
-        <p>${query ? `No products matched "${escapeHtml(query)}". ` : ""}Explore our popular categories below to browse all available items.</p>
+        <p>${query ? `No products matched "${escapeHtml(query)}". ` : ""}Browse our active product categories below.</p>
         ${resetBtnId ? `<button type="button" id="${escapeHtml(resetBtnId)}" class="btn btn-primary">Reset Search</button>` : ""}
       </div>
       <div style="margin-bottom: 14px;">
-        <h3 style="font-size: 1.35rem; margin-bottom: 14px;">Popular Categories</h3>
+        <h3 style="font-size: 1.35rem; margin-bottom: 14px;">Explore Popular Categories</h3>
         <div class="visual-categories-grid">
           ${nonEmptyCategories.map((c) => renderVisualCategoryCard(c)).join("")}
         </div>
@@ -218,12 +219,12 @@
   }
 
   /**
-   * Compact Related Product Card (Image, Name, Read Review Button)
+   * Matching Product Card (Image, Name, Single "View Product" Button)
    */
   function renderRelatedCard(product) {
     return `
       <article class="product-card fade-in">
-        <a href="${reviewUrl(product)}" class="product-card-media" aria-label="Read review of ${escapeHtml(product.name)}">
+        <a href="${productUrl(product)}" class="product-card-media" aria-label="View product ${escapeHtml(product.name)}">
           <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(product.imageAlt || product.name)}" loading="lazy" />
         </a>
         <div class="product-card-body">
@@ -231,10 +232,13 @@
             <a href="${categoryUrl(product.categoryId)}">${escapeHtml(product.category)}</a>
           </div>
           <h3 class="product-card-title">
-            <a href="${reviewUrl(product)}">${escapeHtml(product.name)}</a>
+            <a href="${productUrl(product)}">${escapeHtml(product.name)}</a>
           </h3>
           <div class="product-card-actions single" style="margin-top: auto;">
-            <a href="${reviewUrl(product)}" class="btn btn-primary btn-sm">Read Review</a>
+            <a href="${productUrl(product)}" class="btn btn-primary btn-sm">
+              View Product
+              ${window.icon("arrowRight", "icon-sm")}
+            </a>
           </div>
         </div>
       </article>
@@ -242,7 +246,7 @@
   }
 
   /**
-   * Live Suggestion Dropdown Controller (used by Navbar Search + Hero Search)
+   * Live Suggestion Dropdown Controller (Navbar Search + Hero Search)
    */
   function attachLiveSearchDropdown(containerEl, inputEl, onSubmitQuery) {
     if (!containerEl || !inputEl) return;
@@ -260,6 +264,48 @@
     function closeDropdown() {
       dropdown.classList.remove("open");
       activeIndex = -1;
+    }
+
+    // Point 4: Quick Clear (x) button inside full-width search input wrappers
+    const inputWrap = inputEl.parentElement;
+    let clearBtn = null;
+    const supportsClearBtn =
+      inputWrap &&
+      typeof inputWrap.appendChild === "function" &&
+      inputWrap.classList &&
+      !inputWrap.classList.contains("mobile-search");
+    if (supportsClearBtn) {
+      clearBtn = inputWrap.querySelector ? inputWrap.querySelector(".search-clear-btn") : null;
+      if (!clearBtn) {
+        clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "search-clear-btn";
+        clearBtn.setAttribute("aria-label", "Clear search");
+        clearBtn.innerHTML = window.icon("x", "icon-sm");
+        inputWrap.appendChild(clearBtn);
+      }
+    }
+
+    function syncClearBtn() {
+      if (!clearBtn) return;
+      const hasVal = Boolean(inputEl.value && inputEl.value.trim().length > 0);
+      clearBtn.classList.toggle("visible", hasVal);
+      if (inputEl.style) {
+        inputEl.style.paddingRight = hasVal ? "40px" : "";
+      }
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        inputEl.value = "";
+        syncClearBtn();
+        dropdown.innerHTML = "";
+        closeDropdown();
+        if (typeof onSubmitQuery === "function") {
+          onSubmitQuery("");
+        }
+        if (typeof inputEl.focus === "function") inputEl.focus();
+      });
     }
 
     function renderDropdown(query) {
@@ -281,7 +327,7 @@
       dropdown.innerHTML = matches
         .map(
           (p) => `
-          <a href="${reviewUrl(p)}" class="search-suggestion" role="option">
+          <a href="${productUrl(p)}" class="search-suggestion" role="option">
             <img src="${escapeHtml(assetUrl(p.image))}" alt="${escapeHtml(p.name)}" class="search-suggestion-thumb" />
             <span class="search-suggestion-info">
               <span class="search-suggestion-name">${escapeHtml(p.name)}</span>
@@ -297,8 +343,10 @@
     }
 
     inputEl.addEventListener("input", () => {
+      syncClearBtn();
       renderDropdown(inputEl.value);
     });
+    syncClearBtn();
 
     inputEl.addEventListener("focus", () => {
       if (inputEl.value.trim()) {
@@ -312,7 +360,14 @@
         closeDropdown();
         return;
       }
-      if (!dropdown.classList.contains("open") || items.length === 0) return;
+      if (!dropdown.classList.contains("open") || items.length === 0) {
+        if (e.key === "Enter" && typeof onSubmitQuery === "function") {
+          e.preventDefault();
+          closeDropdown();
+          onSubmitQuery(inputEl.value.trim());
+        }
+        return;
+      }
 
       if (e.key === "ArrowDown") {
         e.preventDefault();
@@ -351,7 +406,7 @@
   }
 
   /**
-   * Shared Header, Navbar Live Search & Mobile Menu Initialization
+   * Shared Header, Navbar Dropdown (only real-product categories), Search & Mobile Menu
    */
   function initSharedUI() {
     const menuBtn = document.getElementById("mobile-menu-btn");
@@ -364,14 +419,72 @@
       });
     }
 
+    // Populate navbar Categories dropdown with ONLY categories that have real products
+    const nonEmptyCategories = getNonEmptyCategories();
+    const navMenuMount = document.getElementById("nav-categories-menu");
+    if (navMenuMount) {
+      navMenuMount.innerHTML = nonEmptyCategories
+        .map(
+          (cat) => `
+          <a href="${categoryUrl(cat.id)}">
+            <span>${escapeHtml(cat.name)}</span>
+            <span class="nav-mega-badge">${getCategoryCount(cat.id)}</span>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    // Point 5: Expandable Categories sub-list inside mobile drawer
+    if (mobileDrawer && typeof mobileDrawer.querySelector === "function") {
+      const mobileNav = mobileDrawer.querySelector("nav");
+      if (mobileNav && typeof mobileNav.querySelectorAll === "function") {
+        const catNavLink = Array.from(mobileNav.querySelectorAll("a")).find(
+          (a) => (a.getAttribute("href") || "").indexOf("categories.html") !== -1
+        );
+        if (catNavLink && !mobileNav.querySelector(".mobile-cat-toggle")) {
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "mobile-cat-toggle";
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.innerHTML = `<span>Categories</span><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>`;
+
+          const sublist = document.createElement("div");
+          sublist.className = "mobile-cat-sublist";
+          sublist.innerHTML =
+            `<a href="${pageUrl("categories.html")}"><span>All Active Categories</span></a>` +
+            nonEmptyCategories
+              .map(
+                (cat) => `
+                <a href="${categoryUrl(cat.id)}">
+                  <span>${escapeHtml(cat.name)}</span>
+                  <span class="nav-mega-badge">${getCategoryCount(cat.id)}</span>
+                </a>
+              `
+              )
+              .join("");
+
+          toggleBtn.addEventListener("click", () => {
+            const expanded = sublist.classList.toggle("open");
+            toggleBtn.setAttribute("aria-expanded", String(expanded));
+          });
+
+          mobileNav.insertBefore(toggleBtn, catNavLink);
+          mobileNav.insertBefore(sublist, catNavLink);
+          catNavLink.remove();
+        }
+      }
+    }
+
+    // Navbar search forms on every page
     document.querySelectorAll(".js-header-search-form").forEach((form) => {
       const input = form.querySelector("input");
       attachLiveSearchDropdown(form, input, (query) => {
         if (!query) {
-          window.location.href = pageUrl("reviews.html");
+          window.location.href = pageUrl("products.html");
           return;
         }
-        window.location.href = pageUrl(`reviews.html?q=${encodeURIComponent(query)}`);
+        window.location.href = pageUrl(`products.html?q=${encodeURIComponent(query)}`);
       });
     });
   }
@@ -380,12 +493,9 @@
    * HOME PAGE RENDERER
    */
   function initHomePage() {
-    const heroMount = document.getElementById("home-hero-mount");
     const visualCatMount = document.getElementById("home-visual-categories-mount");
     const featuredMount = document.getElementById("home-featured-mount");
     const latestMount = document.getElementById("home-latest-mount");
-    const comparisonMount = document.getElementById("home-comparison-mount");
-    const picksMount = document.getElementById("home-picks-mount");
 
     const heroSearchForm = document.getElementById("home-hero-search-form");
     const heroSearchInput = document.getElementById("home-hero-search-input");
@@ -395,39 +505,6 @@
     const homeSearchMeta = document.getElementById("home-search-meta");
     const homeSearchResults = document.getElementById("home-search-results");
     const homeDefaultCatalog = document.getElementById("home-default-catalog");
-
-    if (heroMount) {
-      const hero = PRODUCTS.find((p) => p.hero) || PRODUCTS[0];
-      if (hero) {
-        heroMount.innerHTML = `
-          <div class="hero-card fade-in">
-            <div class="hero-content">
-              <span class="eyebrow">${escapeHtml(hero.badge || "Featured Guide")}</span>
-              <h1 class="hero-title">${escapeHtml(hero.name)}</h1>
-              <div class="hero-rating-line">
-                <span>${escapeHtml(hero.category)}</span>
-                <span class="dot">&bull;</span>
-                <span>${escapeHtml(hero.highlightTag || hero.bestFor || "")}</span>
-              </div>
-              <p class="hero-description">${escapeHtml(hero.shortIntro)}</p>
-              <div class="hero-actions">
-                <a href="${reviewUrl(hero)}" class="btn btn-primary">
-                  Read Full Review
-                  ${window.icon("arrowRight", "icon-sm")}
-                </a>
-                <a href="${escapeHtml(hero.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" class="btn btn-outline">
-                  ${window.icon("shoppingBag", "icon-sm")}
-                  Check Price on Amazon
-                </a>
-              </div>
-            </div>
-            <a href="${reviewUrl(hero)}" class="hero-media" aria-label="Read review of ${escapeHtml(hero.name)}">
-              <img src="${escapeHtml(assetUrl(hero.image))}" alt="${escapeHtml(hero.imageAlt || hero.name)}" />
-            </a>
-          </div>
-        `;
-      }
-    }
 
     if (visualCatMount) {
       const nonEmptyCategories = getNonEmptyCategories();
@@ -444,42 +521,7 @@
       latestMount.innerHTML = latest.map((p) => renderProductCard(p, { showHighlights: false })).join("");
     }
 
-    if (comparisonMount) {
-      comparisonMount.innerHTML = COMPARISON_ROWS.map((row) => {
-        const product = PRODUCTS.find((p) => p.slug === row.productSlug);
-        if (!product) return "";
-        return `
-          <tr>
-            <td>
-              <a href="${reviewUrl(product)}" class="comparison-product-name">${escapeHtml(row.shortName)}</a>
-            </td>
-            <td>${escapeHtml(row.category)}</td>
-            <td>${escapeHtml(row.keyBenefit)}</td>
-            <td>${escapeHtml(row.bestFor)}</td>
-            <td>
-              <a href="${escapeHtml(product.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary btn-sm">
-                View on Amazon
-                ${window.icon("externalLink", "icon-sm")}
-              </a>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    if (picksMount) {
-      picksMount.innerHTML = EDITORS_PICKS.map(
-        (pick) => `
-        <a href="${reviewUrl(pick.slug)}" class="pick-item">
-          <div class="pick-kicker">${escapeHtml(pick.kicker)}</div>
-          <div class="pick-title">${escapeHtml(pick.title)}</div>
-          <div class="pick-subtitle">${escapeHtml(pick.subtitle)}</div>
-        </a>
-      `
-      ).join("");
-    }
-
-    // Home Hero Smart Search Bar (live dropdown + Enter/Search button results grid)
+    // Home Hero Smart Search Bar
     if (heroSearchForm && heroSearchInput && homeSearchResults && homeDefaultCatalog && homeSearchSection) {
       const showHomeSearchGrid = (query, shouldScroll) => {
         const q = (query || "").trim();
@@ -496,7 +538,7 @@
 
         const matches = PRODUCTS.filter((p) => matchesSearch(p, q));
         if (homeSearchMeta) {
-          homeSearchMeta.textContent = `Showing ${matches.length} ${matches.length === 1 ? "result" : "results"} for "${q}".`;
+          homeSearchMeta.textContent = `Showing ${matches.length} ${matches.length === 1 ? "product" : "products"} matching "${q}".`;
         }
 
         if (matches.length === 0) {
@@ -544,15 +586,15 @@
   }
 
   /**
-   * ALL REVIEWS PAGE RENDERER
+   * ALL PRODUCTS PAGE RENDERER (`products.html`)
    */
-  function initAllReviewsPage() {
-    const pillsMount = document.getElementById("reviews-category-pills");
-    const gridMount = document.getElementById("reviews-grid-mount");
-    const searchInput = document.getElementById("reviews-search-input");
+  function initAllProductsPage() {
+    const pillsMount = document.getElementById("products-category-pills");
+    const gridMount = document.getElementById("products-grid-mount");
+    const searchInput = document.getElementById("products-search-input");
     const searchForm = searchInput ? searchInput.closest("form") || searchInput.parentElement : null;
-    const sortSelect = document.getElementById("reviews-sort-select");
-    const resultsMeta = document.getElementById("reviews-results-meta");
+    const sortSelect = document.getElementById("products-sort-select");
+    const resultsMeta = document.getElementById("products-results-meta");
 
     if (!gridMount || !pillsMount) return;
 
@@ -607,8 +649,8 @@
       filtered = filtered.slice().sort((a, b) => {
         if (sortMode === "newest") return new Date(b.datePublished) - new Date(a.datePublished);
         if (sortMode === "alpha") return a.name.localeCompare(b.name);
-        const aFeat = a.hero ? 2 : a.featured ? 1 : 0;
-        const bFeat = b.hero ? 2 : b.featured ? 1 : 0;
+        const aFeat = a.featured ? 1 : 0;
+        const bFeat = b.featured ? 1 : 0;
         if (bFeat !== aFeat) return bFeat - aFeat;
         return new Date(b.datePublished) - new Date(a.datePublished);
       });
@@ -662,7 +704,7 @@
   }
 
   /**
-   * CATEGORIES OVERVIEW PAGE RENDERER
+   * CATEGORIES OVERVIEW PAGE RENDERER (shows ONLY categories with real products)
    */
   function initCategoriesPage() {
     const jumpMount = document.getElementById("category-jump-nav");
@@ -686,6 +728,12 @@
     sectionsMount.innerHTML = nonEmptyCategories
       .map((cat) => {
         const catProducts = PRODUCTS.filter((p) => p.categoryId === cat.id);
+        const overviewTitle =
+          cat.id === "christmas-lights"
+            ? "Warm Ambient & Accent Lighting"
+            : cat.id === "christmas-decor"
+            ? "Mantel, Tree & Room Decor"
+            : cat.headline || cat.name;
         return `
         <section id="${escapeHtml(cat.id)}" class="category-section">
           <div class="category-section-head">
@@ -694,12 +742,13 @@
                 ${window.icon(cat.icon, "icon-lg")}
               </div>
               <div>
-                <h2 class="section-title">${escapeHtml(cat.name)}</h2>
+                <span class="eyebrow" style="margin-bottom: 4px;">${escapeHtml(cat.name)}</span>
+                <h2 class="section-title">${escapeHtml(overviewTitle)}</h2>
                 <p class="section-subtitle">${escapeHtml(cat.description)}</p>
               </div>
             </div>
             <a href="${categoryUrl(cat.id)}" class="section-link">
-              Open ${escapeHtml(cat.name)} Page
+              Explore ${escapeHtml(cat.name)}
               ${window.icon("arrowRight", "icon-sm")}
             </a>
           </div>
@@ -736,8 +785,8 @@
             ${window.icon("chevronRight", "icon-sm")}
             <span aria-current="page">${escapeHtml(cat.name)}</span>
           </nav>
-          <span class="eyebrow">Category Department</span>
-          <h1 class="page-hero-title">${escapeHtml(cat.name)}</h1>
+          <span class="eyebrow">Curated Department</span>
+          <h1 class="page-hero-title">${escapeHtml(cat.headline || cat.name)}</h1>
           <p class="page-hero-desc">${escapeHtml(cat.description)}</p>
           <nav class="category-jump-nav" aria-label="Other categories">
             ${otherCats
@@ -765,11 +814,11 @@
   }
 
   /**
-   * PRODUCT PAGE SECTION BUILDERS (5 distinct layout variations)
+   * PRODUCT PAGE SECTION BUILDERS (5 distinct layout variations, strong benefit headings)
    */
   function buildHeroBlock(product, variant) {
     const ctaHtml = `
-      <div class="review-cta-block">
+      <div class="product-detail-cta-block">
         <div>
           <a href="${escapeHtml(product.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" class="btn btn-amazon-prominent">
             ${window.icon("shoppingBag", "icon")}
@@ -777,7 +826,7 @@
             ${window.icon("externalLink", "icon-sm")}
           </a>
         </div>
-        <p class="review-cta-note">
+        <p class="product-detail-cta-note">
           ${window.icon("info", "icon-sm")}
           <span>${escapeHtml(SITE.affiliateTagNote || "")}</span>
         </p>
@@ -785,34 +834,34 @@
     `;
 
     const badgesHtml = `
-      <div class="review-meta-badges">
-        <a href="${categoryUrl(product.categoryId)}" class="review-category-badge">${escapeHtml(product.category)}</a>
-        ${product.highlightTag ? `<span class="review-score-badge">${escapeHtml(product.highlightTag)}</span>` : ""}
+      <div class="product-detail-meta-badges">
+        <a href="${categoryUrl(product.categoryId)}" class="product-detail-category-badge">${escapeHtml(product.category)}</a>
+        ${product.highlightTag ? `<span class="product-detail-score-badge">${escapeHtml(product.highlightTag)}</span>` : ""}
       </div>
     `;
 
     const verdictBoxHtml = `
-      <div class="review-verdict-box">
-        <div class="review-verdict-label">Editorial Summary</div>
-        <div class="review-verdict-text">${escapeHtml(product.verdict)}</div>
+      <div class="product-detail-verdict-box">
+        <div class="product-detail-verdict-label">Why It Stands Out</div>
+        <div class="product-detail-verdict-text">${escapeHtml(product.verdict)}</div>
       </div>
     `;
 
     if (variant === "feature-spotlight") {
       return `
-        <section class="review-hero review-hero--spotlight fade-in">
-          <div class="review-spotlight-header">
+        <section class="product-detail-hero product-detail-hero--spotlight fade-in">
+          <div class="product-detail-spotlight-header">
             ${badgesHtml}
-            <h1 class="review-title">${escapeHtml(product.name)}</h1>
-            <p class="review-intro" style="margin-bottom: 0;">${escapeHtml(product.shortIntro)}</p>
+            <h1 class="product-detail-title">${escapeHtml(product.name)}</h1>
+            <p class="product-detail-intro">${escapeHtml(product.shortIntro)}</p>
           </div>
-          <div class="review-spotlight-grid">
-            <div class="review-image-frame">
+          <div class="product-detail-spotlight-grid">
+            <div class="product-detail-image-frame" role="button" tabindex="0" aria-label="View larger image of ${escapeHtml(product.name)}">
               <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(product.imageAlt || product.name)}" />
             </div>
             <div>
-              ${verdictBoxHtml}
               ${ctaHtml}
+              ${verdictBoxHtml}
             </div>
           </div>
         </section>
@@ -820,18 +869,18 @@
     }
 
     const extraClass =
-      variant === "specs-audience-first" || variant === "benefits-first" ? "review-hero--reversed" : "";
+      variant === "specs-audience-first" || variant === "benefits-first" ? "product-detail-hero--reversed" : "";
     return `
-      <section class="review-hero ${extraClass} fade-in">
-        <div class="review-image-frame">
+      <section class="product-detail-hero ${extraClass} fade-in">
+        <div class="product-detail-image-frame" role="button" tabindex="0" aria-label="View larger image of ${escapeHtml(product.name)}">
           <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(product.imageAlt || product.name)}" />
         </div>
         <div>
           ${badgesHtml}
-          <h1 class="review-title">${escapeHtml(product.name)}</h1>
-          <p class="review-intro">${escapeHtml(product.shortIntro)}</p>
-          ${verdictBoxHtml}
+          <h1 class="product-detail-title">${escapeHtml(product.name)}</h1>
+          <p class="product-detail-intro">${escapeHtml(product.shortIntro)}</p>
           ${ctaHtml}
+          ${verdictBoxHtml}
         </div>
       </section>
     `;
@@ -839,9 +888,9 @@
 
   function buildDescriptionCard(product) {
     return `
-      <section class="review-section-card">
-        <h2>Full Product Description</h2>
-        <div class="review-prose">
+      <section class="product-detail-section-card">
+        <h2>Why This Product Fits Your Home &amp; Routine</h2>
+        <div class="product-detail-prose">
           ${(product.detailedDescription || []).map((para) => `<p>${escapeHtml(para)}</p>`).join("")}
         </div>
       </section>
@@ -850,8 +899,8 @@
 
   function buildFeaturesCard(product) {
     return `
-      <section class="review-section-card">
-        <h2>Key Features</h2>
+      <section class="product-detail-section-card">
+        <h2>Key Features at a Glance</h2>
         <ul class="editorial-list">
           ${(product.keyFeatures || [])
             .map(
@@ -869,8 +918,8 @@
 
   function buildBenefitsCard(product) {
     return `
-      <section class="review-section-card">
-        <h2>Benefits</h2>
+      <section class="product-detail-section-card">
+        <h2>Everyday Benefits You Will Notice</h2>
         <ul class="editorial-list">
           ${(product.mainBenefits || [])
             .map(
@@ -888,11 +937,11 @@
 
   function buildProsConsCard(product) {
     return `
-      <section class="review-section-card">
-        <h2>Pros and Cons</h2>
+      <section class="product-detail-section-card">
+        <h2>Strengths &amp; Practical Trade-Offs</h2>
         <div class="pros-cons-grid">
           <div class="pros-box">
-            <h3>${window.icon("plusCircle", "icon")} Pros</h3>
+            <h3>${window.icon("plusCircle", "icon")} Highlights</h3>
             <ul class="editorial-list">
               ${(product.pros || [])
                 .map(
@@ -906,7 +955,7 @@
             </ul>
           </div>
           <div class="cons-box">
-            <h3>${window.icon("minusCircle", "icon")} Cons</h3>
+            <h3>${window.icon("minusCircle", "icon")} Things to Keep in Mind</h3>
             <ul class="editorial-list">
               ${(product.cons || [])
                 .map(
@@ -926,8 +975,8 @@
 
   function buildSpecsCard(product) {
     return `
-      <section class="review-section-card">
-        <h2>Specifications</h2>
+      <section class="product-detail-section-card">
+        <h2>Technical Specifications &amp; Dimensions</h2>
         <table class="specs-table">
           <tbody>
             ${(product.specifications || [])
@@ -949,11 +998,11 @@
     return `
       <section class="quick-fit-grid" aria-label="Who should consider and buying considerations">
         <div class="quick-fit-card">
-          <h2>${window.icon("users", "icon")} Who Should Consider It</h2>
+          <h2>${window.icon("users", "icon")} Who This Product Suits Best</h2>
           <p>${escapeHtml(product.whoShouldConsider)}</p>
         </div>
         <div class="quick-fit-card">
-          <h2>${window.icon("compass", "icon")} Buying Considerations</h2>
+          <h2>${window.icon("compass", "icon")} Smart Checks Before You Order</h2>
           <p>${escapeHtml(product.buyingConsiderations)}</p>
         </div>
       </section>
@@ -962,24 +1011,24 @@
 
   function buildSidebarCards(product, includeAudienceCards) {
     return `
-      <aside class="review-sidebar">
+      <aside class="product-detail-sidebar">
         ${
           includeAudienceCards
             ? `
           <div class="sidebar-card">
-            <h3>${window.icon("users", "icon")} Who Should Consider It</h3>
+            <h3>${window.icon("users", "icon")} Who This Product Suits Best</h3>
             <p>${escapeHtml(product.whoShouldConsider)}</p>
           </div>
           <div class="sidebar-card">
-            <h3>${window.icon("compass", "icon")} Buying Considerations</h3>
+            <h3>${window.icon("compass", "icon")} Smart Checks Before You Order</h3>
             <p>${escapeHtml(product.buyingConsiderations)}</p>
           </div>
         `
             : ""
         }
         <div class="sidebar-card" style="background-color: var(--bg-warm);">
-          <h3>View Product on Amazon</h3>
-          <p style="margin-bottom: 16px;">Open the Amazon product page in a new tab to check current availability and details.</p>
+          <h3>See Full Details on Amazon</h3>
+          <p style="margin-bottom: 16px;">Open the Amazon product listing in a new tab to check current availability and delivery options.</p>
           <a href="${escapeHtml(product.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="width: 100%;">
             Check Price on Amazon
             ${window.icon("externalLink", "icon-sm")}
@@ -1000,26 +1049,26 @@
   }
 
   /**
-   * INDIVIDUAL PRODUCT REVIEW PAGE RENDERER
+   * INDIVIDUAL PRODUCT PAGE RENDERER
    */
-  function initReviewPage() {
-    const mount = document.getElementById("review-page-mount");
+  function initProductDetailPage() {
+    const mount = document.getElementById("product-page-mount");
     if (!mount) return;
 
     const attrSlug = document.body.getAttribute("data-product-slug") || "";
     const slug = attrSlug || getQueryParam("slug");
     const product = slug
       ? PRODUCTS.find((p) => p.slug === slug)
-      : PRODUCTS.find((p) => p.hero) || PRODUCTS[0];
+      : PRODUCTS[0];
 
     if (!product) {
-      document.title = `Review Not Found — ${SITE.brandName || "The Curated Report"}`;
+      document.title = `Product Not Found — ${SITE.brandName || "WellSellar"}`;
       mount.innerHTML = `
         <div class="container section">
           <div class="empty-state">
-            <h1>Product review not found</h1>
-            <p>The product review you requested does not exist or may have moved.</p>
-            <a href="${pageUrl("reviews.html")}" class="btn btn-primary">Browse All Product Reviews</a>
+            <h1>Product not found</h1>
+            <p>The product page you requested does not exist or may have moved.</p>
+            <a href="${pageUrl("products.html")}" class="btn btn-primary">Browse All Products</a>
           </div>
         </div>
       `;
@@ -1027,7 +1076,7 @@
     }
 
     if (!attrSlug) {
-      document.title = `${product.name} Review — The Curated Report`;
+      document.title = `${product.name} — Features, Specs & Buying Guide | WellSellar`;
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute("content", product.shortIntro);
     }
@@ -1040,8 +1089,8 @@
     if (variant === "specs-audience-first") {
       mainBodyHtml = `
         ${buildAudienceInlineCards(product)}
-        <div class="review-layout">
-          <article class="review-article">
+        <div class="product-detail-layout">
+          <article class="product-detail-article">
             ${buildSpecsCard(product)}
             ${buildProsConsCard(product)}
             ${buildDescriptionCard(product)}
@@ -1057,8 +1106,8 @@
           ${buildFeaturesCard(product)}
           ${buildBenefitsCard(product)}
         </div>
-        <div class="review-layout">
-          <article class="review-article">
+        <div class="product-detail-layout">
+          <article class="product-detail-article">
             ${buildDescriptionCard(product)}
             ${buildSpecsCard(product)}
             ${buildProsConsCard(product)}
@@ -1068,8 +1117,8 @@
       `;
     } else if (variant === "tradeoffs-first") {
       mainBodyHtml = `
-        <div class="review-layout">
-          <article class="review-article">
+        <div class="product-detail-layout">
+          <article class="product-detail-article">
             ${buildProsConsCard(product)}
             ${buildDescriptionCard(product)}
             ${buildFeaturesCard(product)}
@@ -1081,8 +1130,8 @@
       `;
     } else if (variant === "benefits-first") {
       mainBodyHtml = `
-        <div class="review-layout">
-          <article class="review-article">
+        <div class="product-detail-layout">
+          <article class="product-detail-article">
             ${buildBenefitsCard(product)}
             ${buildSpecsCard(product)}
             ${buildDescriptionCard(product)}
@@ -1094,8 +1143,8 @@
       `;
     } else {
       mainBodyHtml = `
-        <div class="review-layout">
-          <article class="review-article">
+        <div class="product-detail-layout">
+          <article class="product-detail-article">
             ${buildDescriptionCard(product)}
             ${buildFeaturesCard(product)}
             ${buildBenefitsCard(product)}
@@ -1119,7 +1168,7 @@
           <span aria-current="page">${escapeHtml(product.name)}</span>
         </nav>
 
-        <p class="review-associate-notice" role="note">${escapeHtml(SITE.amazonDisclosureLine || "As an Amazon Associate I earn from qualifying purchases.")}</p>
+        <p class="product-detail-associate-notice" role="note">${escapeHtml(SITE.amazonDisclosureLine || "As an Amazon Associate I earn from qualifying purchases.")}</p>
 
         ${buildHeroBlock(product, variant)}
 
@@ -1129,10 +1178,10 @@
           <div class="section-header">
             <div>
               <h2 id="matching-products-heading" class="section-title">Matching Products / You May Also Like</h2>
-              <p class="section-subtitle">Related selections from ${escapeHtml(product.category)} and matching seasonal collections.</p>
+              <p class="section-subtitle">Explore complementary picks from ${escapeHtml(product.category)} and matching home collections.</p>
             </div>
             <a href="${categoryUrl(product.categoryId)}" class="section-link">
-              View ${escapeHtml(product.category)}
+              Browse ${escapeHtml(product.category)}
               ${window.icon("arrowRight", "icon-sm")}
             </a>
           </div>
@@ -1142,15 +1191,100 @@
         </section>
       </div>
     `;
+
+    // Point 7: Sticky Mobile Bottom Amazon Bar (shown on scroll below hero CTA)
+    if (document.body && typeof document.body.appendChild === "function" && !document.querySelector(".mobile-sticky-cta")) {
+      document.body.classList.add("has-sticky-cta");
+      const stickyBar = document.createElement("div");
+      stickyBar.className = "mobile-sticky-cta";
+      stickyBar.setAttribute("role", "region");
+      stickyBar.setAttribute("aria-label", "Quick Amazon link");
+      stickyBar.innerHTML = `
+        <span class="mobile-sticky-cta-title">${escapeHtml(product.name)}</span>
+        <a href="${escapeHtml(product.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary btn-sm">
+          Check Price on Amazon
+          ${window.icon("externalLink", "icon-sm")}
+        </a>
+      `;
+      document.body.appendChild(stickyBar);
+
+      const updateStickyVisibility = () => {
+        const scrolledPastHero = (window.scrollY || window.pageYOffset || 0) > 360;
+        stickyBar.classList.toggle("is-visible", scrolledPastHero);
+      };
+      window.addEventListener("scroll", updateStickyVisibility, { passive: true });
+      updateStickyVisibility();
+    }
+
+    // Lightbox popup when clicking product image
+    const imageFrame = mount.querySelector ? mount.querySelector(".product-detail-image-frame") : null;
+    if (imageFrame && document.body && typeof document.body.appendChild === "function") {
+      let lightbox = document.querySelector(".image-lightbox");
+      if (!lightbox) {
+        lightbox = document.createElement("div");
+        lightbox.className = "image-lightbox";
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-modal", "true");
+        lightbox.setAttribute("aria-label", "Product image preview");
+        lightbox.innerHTML = `
+          <div class="image-lightbox-dialog">
+            <button type="button" class="image-lightbox-close" aria-label="Close image preview">
+              ${window.icon("x", "icon")}
+            </button>
+            <img class="image-lightbox-img" src="" alt="" />
+          </div>
+        `;
+        document.body.appendChild(lightbox);
+      }
+
+      const lightboxImg = lightbox.querySelector ? lightbox.querySelector(".image-lightbox-img") : null;
+      const closeBtn = lightbox.querySelector ? lightbox.querySelector(".image-lightbox-close") : null;
+
+      const openLightbox = () => {
+        if (lightboxImg) {
+          lightboxImg.setAttribute("src", assetUrl(product.image));
+          lightboxImg.setAttribute("alt", product.imageAlt || product.name);
+        }
+        lightbox.classList.add("open");
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.remove("open");
+      };
+
+      imageFrame.addEventListener("click", openLightbox);
+      imageFrame.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox();
+        }
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeLightbox);
+      }
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     initSharedUI();
     const page = document.body.getAttribute("data-page");
     if (page === "home") initHomePage();
-    if (page === "reviews") initAllReviewsPage();
+    if (page === "products") initAllProductsPage();
     if (page === "categories") initCategoriesPage();
     if (page === "category-single") initSingleCategoryPage();
-    if (page === "review" || page === "product-review") initReviewPage();
+    if (page === "product-detail") initProductDetailPage();
   });
 })();

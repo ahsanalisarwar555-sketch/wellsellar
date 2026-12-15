@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wellsellar.com/sitemap.xml
+Sitemap: https://wellsellars.vercel.app/sitemap.xml

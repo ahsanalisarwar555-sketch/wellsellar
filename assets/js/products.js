@@ -10,7 +10,7 @@
 window.SITE_CONFIG = {
   brandName: "WellSellars",
   tagline: "Thoughtful Lighting, Home Decor & Everyday Gift Guides",
-  canonicalOrigin: "https://wellsellar.com",
+  canonicalOrigin: "https://wellsellars.vercel.app",
   amazonDisclosureLine: "As an Amazon Associate I earn from qualifying purchases.",
   disclosureShort:
     "As an Amazon Associate I earn from qualifying purchases. Product guides are published independently.",

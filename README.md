@@ -12,7 +12,7 @@ A static editorial Amazon affiliate website built strictly with **HTML5, CSS3, a
 - `about.html`, `contact.html`, `privacy-policy.html`, `affiliate-disclosure.html` — Publication and policy pages linked in every footer
 - `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png` — Brand favicon and Apple touch icon
 - `sitemap.xml` — Clean URL sitemap covering all 29 live pages
-- `robots.txt` — Allows crawling and points to `https://wellsellar.com/sitemap.xml`
+- `robots.txt` — Allows crawling and points to `https://wellsellars.vercel.app/sitemap.xml`
 - `vercel.json` — Enables `cleanUrls: true` and permanent redirects from `.html` paths to clean URLs
 - `assets/css/styles.css` — Mobile-first editorial design system
 - `assets/js/products.js` — 17 real products and 50 department category definitions

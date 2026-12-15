@@ -92,10 +92,10 @@ window.CATEGORIES = [
     headline: "Beauty & Personal Care Finds for Effortless Daily Care",
     icon: "sparkles",
     image: "assets/images/native-shampoo.jpg",
-    imageAlt: "Beauty & Personal Care collection featuring sulfate-free coconut vanilla shampoo, botanical hair care, and nail art sheets",
+    imageAlt: "Beauty & Personal Care collection featuring skincare hydrogel masks, lip balm, baked foundation, eyeshadow, brush sets, and hair cleansers",
     pagePath: "categories/beauty-personal-care",
     description:
-      "Moisturizing shampoos, botanical hair cleansers, and self-adhesive 3D nail art sheets crafted for simple at-home care."
+      "Overnight collagen masks, makeup kits, eyeshadow palettes, baked foundation, lip balm sets, and nourishing shampoos crafted for simple daily care."
   },
   {
     id: "skincare",
@@ -216,10 +216,23 @@ window.CATEGORIES = [
     id: "fashion-accessories",
     name: "Fashion & Accessories",
     shortName: "Fashion & Accessories",
-    headline: "Timeless Fashion & Accessories Built to Last",
+    headline: "Fashion, Watches & Cold-Weather Gift Accessories",
     icon: "watch",
+    image: "assets/images/womens-watch.jpg",
+    imageAlt: "White and rose-gold women's digital watch paired with knit beanie, scarf, and touchscreen glove winter gift sets",
     pagePath: "categories/fashion-accessories",
-    description: "Classic bags, eyewear, and versatile wardrobe staples."
+    description: "Everyday wristwatches and cozy men's and women's winter beanie, scarf, and glove gift sets."
+  },
+  {
+    id: "womens-winter-clothing",
+    name: "Women's Winter Clothing",
+    shortName: "Winter Clothing",
+    headline: "Cozy Women's Winter Clothing Built for Warm Layering",
+    icon: "sparkles",
+    image: "assets/images/zip-hoodie.jpg",
+    imageAlt: "Black sherpa-lined zip-up hoodie and matching plush thermal loungewear set on a knitted throw",
+    pagePath: "categories/womens-winter-clothing",
+    description: "Sherpa fleece-lined full-zip hoodies and soft thermal sets made for warm everyday winter comfort."
   },
   {
     id: "shoes",
@@ -315,7 +328,7 @@ window.CATEGORIES = [
     image: "assets/images/aa-batteries.jpg",
     imageAlt: "Multi-pack AA alkaline batteries standing neatly inside an open wooden drawer",
     pagePath: "categories/everyday-essentials",
-    description: "Home essentials and everyday AA alkaline battery packs kept ready for remotes, sensors, and household devices."
+    description: "Home essentials including AA batteries, bath tissue, SD card readers, and cushioned indoor slippers for daily routines."
   },
   {
     id: "lighting",
@@ -2517,6 +2530,708 @@ window.PRODUCTS = [
       "Pet owners, busy kitchens, and households wanting fast upright sweeping and hands-free bristle cleaning between vacuum days.",
     buyingConsiderations:
       "Tighten every pole joint firmly before first use and store the snap-locked set upright on a flat corner floor so bristles keep their crisp angle."
+  },
+  {
+    slug: "biodance-mask",
+    name: "BIODANCE Mask",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "Overnight Hydrogel",
+    highlightTag: "4 Sheet Pack • Bio-Collagen Formula",
+    bestFor: "Overnight hydration, glassy glow routines, and special-event skin prep",
+    layoutVariant: "classic-editorial",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/biodance-mask.jpg",
+    imageAlt: "Biodance Bio Collagen-Real Deep Mask 4-sheet pink box with individually sealed pouches and clear two-piece hydrogel mask",
+    affiliateUrl: "https://link.amazon/B01U969nc",
+    shortIntro:
+      "A 4-sheet pack of BIODANCE Bio Collagen-Real Deep Overnight Hydrogel Masks formulated with probiotics, hyaluronic acid, and low-molecular collagen.",
+    verdict:
+      "Turns overnight rest into a no-drip hydrogel treatment that gradually becomes transparent as moisture absorbs.",
+    detailedDescription: [
+      "Traditional paper sheet masks drip essence onto pillows and dry out after fifteen minutes. This BIODANCE Bio Collagen-Real Deep Mask uses a solid gel-sheet matrix infused with probiotics, galactomyces ferment filtrate, hyaluronic acid, and low-molecular collagen that clings snugly to facial contours without sliding.",
+      "Each 34g sealed sheet comes divided into upper and lower pieces for cleaner nose and jawline placement during multi-hour or overnight wear."
+    ],
+    keyFeatures: [
+      "4 individually sealed 34g overnight hydrogel sheet mask pouches per box",
+      "Two-piece ergonomic hydrogel shape adheres smoothly around eyes and jawline",
+      "Contains probiotics, low-molecular hyaluronic acid, and bio-collagen essence",
+      "No-drip solid gel format turns noticeably clearer as active essence absorbs"
+    ],
+    mainBenefits: [
+      "Delivers prolonged overnight skin hydration without messy pillow serum stains",
+      "Leaves skin feeling noticeably plump, calm, and smooth before morning makeup",
+      "Individual foil packets keep every mask fresh and pack easily for overnight travel"
+    ],
+    pros: [
+      "Zero dripping compared to cotton-soaked serum sheets",
+      "Two-piece gel design hugs facial curves cleanly while sleeping",
+      "Gentle hydrating ingredients suited to dry or tired skin"
+    ],
+    cons: [
+      "Box includes 4 single-use masks tailored for weekly boosts rather than daily washing",
+      "Smooth gel layers require tearing packets carefully to avoid fingernail nicks"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care (Skincare)" },
+      { label: "Pack Quantity", value: "4 hydrogel mask sheets (34g / 1.19 oz each)" },
+      { label: "Key Ingredients", value: "Probiotics, hyaluronic acid & low-molecular collagen" },
+      { label: "Application Style", value: "Overnight two-piece hydrogel mask" }
+    ],
+    whoShouldConsider:
+      "Skincare fans wanting an overnight hydrating treatment before events or dry winter mornings without messy serum dripping.",
+    buyingConsiderations:
+      "Apply at the final step of evening skincare after moisturizer has settled lightly so the gel sheets lock smoothly against clean skin."
+  },
+  {
+    slug: "makeup-brush-set",
+    name: "Makeup Brush Set",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "With Travel Holder",
+    highlightTag: "Face & Eye Brushes + Protective Case",
+    bestFor: "Foundation buffing, blush blending, contour, and everyday eye detail",
+    layoutVariant: "specs-audience-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/makeup-brush-set.jpg",
+    imageAlt: "Full BS-MALL black and silver Makeup Brush Set displayed beside its upright leather-look cylindrical travel holder case",
+    affiliateUrl: "https://link.amazon/B083vKOXs",
+    shortIntro:
+      "A comprehensive black-handle BS-MALL Makeup Brush Set pairing soft synthetic face, fan, and eyeshadow brushes with a protective snap-closed cylinder holder.",
+    verdict:
+      "Organizes every essential complexion and detail brush inside one upright holder that protects bristles on dressers or in suitcases.",
+    detailedDescription: [
+      "Mixing mismatched old brushes makes blending smooth foundation, highlighter, and crease shadows slow work. This BS-MALL Makeup Brush Set covers the full routine—from large fluffy powder heads and dense flat-top kabuki brushes to angled contour, fan highlighter, lip, and fine detail brushes.",
+      "Its structured black cylinder splits cleanly into two deep cups on your vanity while snapping securely closed to keep bristles clean inside weekender luggage."
+    ],
+    keyFeatures: [
+      "Assortment of soft dense synthetic bristles for creams, liquids, and loose powders",
+      "Covers foundation buffing, blush, fan highlight, concealer, and eye crease blending",
+      "Includes hard-sided black cylindrical storage case with snap-down lid",
+      "Lightweight sleek matte black handles balanced for steady detail strokes"
+    ],
+    mainBenefits: [
+      "Replaces scattered worn brushes with a coordinated full-face collection",
+      "Structured travel cup prevents crushed bristles inside cosmetic totes",
+      "Synthetic fibers pick up pigment evenly and rinse clean easily with gentle soap"
+    ],
+    pros: [
+      "Hard protective cylinder doubles as two standing vanity brush cups",
+      "Soft non-shedding bristles work smoothly with both liquid and powder formulas",
+      "Includes specialty shapes like fan highlight and flat buffing kabuki"
+    ],
+    cons: [
+      "Fresh brushes should be washed lightly with mild cleanser before very first use",
+      "Glossy ferrules show powder fingerprints if not wiped down periodically"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care" },
+      { label: "Brush Scope", value: "Face foundation, blush, contour, fan & eye brushes" },
+      { label: "Case Included", value: "Hard cylindrical travel holder cup" },
+      { label: "Bristle Type", value: "Soft cruelty-free synthetic fibers" }
+    ],
+    whoShouldConsider:
+      "Everyday makeup wearers, beginners building a complete vanity kit, and travelers wanting a sturdy protective brush cup.",
+    buyingConsiderations:
+      "Dry freshly washed brushes horizontally or angled downward over a towel edge so water never seeps inside metal handle ferrules."
+  },
+  {
+    slug: "burts-bees-lip-balm",
+    name: "Burt's Bees Lip Balm",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "4-Flavor Variety Pack",
+    highlightTag: "100% Natural Origin • Beeswax Base",
+    bestFor: "Dry winter lips, handbag pockets, desk drawers, and stocking gifts",
+    layoutVariant: "feature-spotlight",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/burts-bees-lip-balm.jpg",
+    imageAlt: "Burt's Bees 4-pack Lip Balm tubes in Original Beeswax, Cucumber Mint, Watermelon, and Sweet Mandarin on linen fabric",
+    affiliateUrl: "https://link.amazon/B06fZF0Vk",
+    shortIntro:
+      "A 4-tube Burt's Bees Lip Balm variety pack pairing Original Beeswax, Cucumber Mint, Watermelon, and Sweet Mandarin sticks for daily moisture.",
+    verdict:
+      "Delivers comforting beeswax hydration in four convenient tubes you can keep at home, in pockets, cars, and travel bags.",
+    detailedDescription: [
+      "Cold outdoor wind and dry indoor heating quickly leave lips cracked when you forget balm on the nightstand. This 4-pack variety bundle gives you four standard 0.15 oz Burt's Bees sticks so one stays right beside your keys, in your gym bag, at your desk, and by the bedside.",
+      "Classic conditioning Beeswax sits alongside crisp Cucumber Mint, sweet Watermelon, and bright Sweet Mandarin—gliding on smoothly with a matte finish rather than heavy sticky gloss."
+    ],
+    keyFeatures: [
+      "Four full-size 0.15 oz (4.25g) twist-up lip balm tubes per multipack",
+      "Includes Original Beeswax, Cucumber Mint, Watermelon, and Sweet Mandarin flavors",
+      "Conditioning natural-origin beeswax and nourishing oils soften dry lips",
+      "Clean matte glide works effortlessly underneath lipstick or bare-lipped"
+    ],
+    mainBenefits: [
+      "Four separate tubes eliminate digging through bags every time skin feels dry",
+      "Fruit and classic beeswax assortment pleases different flavor preferences in one box",
+      "Slim pocket-friendly tubes resist melting quickly during everyday carry"
+    ],
+    pros: [
+      "Generous 4-pack splits nicely as small everyday gifts or family stashes",
+      "Non-sticky conditioning texture absorbs cleanly without greasy shine",
+      "Original Beeswax plus three fresh fruit scents in one pack"
+    ],
+    cons: [
+      "Un-tinted sticks provide clear hydration rather than sheer lip color",
+      "Classic Beeswax tube carries a subtle cooling peppermint tingle some notice"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care" },
+      { label: "Pack Size", value: "4 tubes x 0.15 oz / 4.25g each (0.6 oz total)" },
+      { label: "Flavors Included", value: "Beeswax, Cucumber Mint, Watermelon & Sweet Mandarin" },
+      { label: "Finish", value: "Smooth matte conditioning balm" }
+    ],
+    whoShouldConsider:
+      "Commuters, families, teachers, and gift shoppers stocking up on classic natural-origin moisturizing lip balms across multiple flavors.",
+    buyingConsiderations:
+      "Keep caps clicked tightly shut inside warm winter coat pockets so lint stays off the twist-up balm tip."
+  },
+  {
+    slug: "makeup-kit",
+    name: "Makeup Kit",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "All-in-One Vanity Case",
+    highlightTag: "Palettes, Lip Glosses, Brushes & Case",
+    bestFor: "All-in-one beauty beginners, teen gifts, and weekend glam trips",
+    layoutVariant: "tradeoffs-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/makeup-kit.jpg",
+    imageAlt: "All-in-one black crocodile-textured zip Makeup Kit vanity case displayed with eyeshadow palettes, matte lip glosses, liquid foundation, lipstick, liners, and makeup brushes",
+    affiliateUrl: "https://link.amazon/B02CLqUJR",
+    shortIntro:
+      "An all-in-one Makeup Kit packaged inside a reusable black textured zip vanity case containing eyeshadow palettes, lip glosses, lipstick, foundation, liners, and brushes.",
+    verdict:
+      "Brings an entire starter cosmetic wardrobe and portable zip bag together in one gift-ready bundle.",
+    detailedDescription: [
+      "Pulling together foundation, eye palettes, lip colors, eyeliners, and matching brushes item by item takes guesswork and budget. This all-in-one Makeup Kit neatly organizes coordinated face, eye, and lip essentials inside a structured black crocodile-embossed travel case with a chrome top handle.",
+      "Warm neutral matte and shimmer eyeshadow trays pair cleanly with pink-nude lip glosses, stick lip color, liquid foundation, glittery dual liners, and a full roll of brown-and-copper brushes."
+    ],
+    keyFeatures: [
+      "Embossed black faux-leather zip vanity case with sturdy top carry handle",
+      "Dual multi-pan eyeshadow palettes combining neutral mattes and warm shimmers",
+      "Includes coordinated lip glosses, cream lipstick, liquid foundation, and liners",
+      "Full assortment of synthetic face, shading, brow, and lip makeup brushes"
+    ],
+    mainBenefits: [
+      "Provides everything needed for full-face casual or evening looks in one unboxing",
+      "Hard-sided zip case keeps cosmetics upright and organized after unpacking",
+      "Thoughtful ready-to-wrap gift set for teens, beginners, and beauty enthusiasts"
+    ],
+    pros: [
+      "Covers eyes, lips, complexion, and application brushes in a single kit",
+      "Structured crocodile-pattern zip bag stays useful long after products run out",
+      "Coordinated rose, bronze, and neutral shades flatter everyday wear"
+    ],
+    cons: [
+      "Single bundled foundation shade won't cover all extreme light or deep skin tones",
+      "Brush bristles benefit from a gentle air-out after unpacking from zipped storage"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care" },
+      { label: "Included Items", value: "2 eyeshadow palettes, lip glosses, lipstick, foundation, liners & brushes" },
+      { label: "Carry Bag", value: "Black crocodile-texture zippered vanity case" },
+      { label: "Palette Finishes", value: "Matte, satin & shimmer tones" }
+    ],
+    whoShouldConsider:
+      "Makeup beginners, teens, performers, and holiday or birthday shoppers looking for a complete boxed beauty starter kit.",
+    buyingConsiderations:
+      "Patch-test new eyeshadows or foundation along the inner wrist first if you have very sensitive skin."
+  },
+  {
+    slug: "laura-geller-foundation",
+    name: "Laura Geller Foundation",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "Baked Mineral Compact",
+    highlightTag: "Self-Adjusting Swirled Pigments • Mirror Compact",
+    bestFor: "Quick light-to-medium natural coverage without heavy liquid feel",
+    layoutVariant: "benefits-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/laura-geller-foundation.jpg",
+    imageAlt: "Laura Geller Baked Balance-N-Brighten Color Correcting Foundation mirrored compact next to its marbleized box on cream linen",
+    affiliateUrl: "https://link.amazon/B02UfgXRG",
+    shortIntro:
+      "Laura Geller Baked Balance-N-Brighten Foundation, a creamy pressed powder compact baked from swirled color-correcting pigments for light-to-medium natural coverage.",
+    verdict:
+      "Gives effortless 30-second complexion smoothing without settling heavily into fine lines or feeling cakey like loose chalky powders.",
+    detailedDescription: [
+      "Heavy liquid foundations often demand careful sponges and setting powders just to look balanced. Laura Geller Baked Balance-N-Brighten begins as swirled mineral creams baked on terracotta tiles, resulting in a weightless pressed dome that buffs cleanly onto skin with a kabuki brush.",
+      "Its marbled neutral undertones softly balance redness and dull patches with a breathable natural satin finish—housed in a mirrored compact built for touch-ups anywhere."
+    ],
+    keyFeatures: [
+      "Baked mineral cream-to-powder compact with multi-tone swirled pigments",
+      "Delivers buildable light-to-medium coverage with a weightless natural finish",
+      "Sleek black mirrored snap compact travels cleanly in everyday handbags",
+      "Applies cleanly in seconds with a dry buffing brush—no liquid sponges needed"
+    ],
+    mainBenefits: [
+      "Evens out surface tone naturally while letting freckles and skin texture breathe",
+      "Avoids messy liquid spills inside carry-on luggage or gym bags",
+      "Creamy baked texture glides over dry patches more forgivingly than standard talc powders"
+    ],
+    pros: [
+      "Fast brush application cuts morning makeup time dramatically",
+      "Multi-toned baked swirl adapts naturally across subtle seasonal skin shifts",
+      "Includes built-in compact mirror for midday touch-ups"
+    ],
+    cons: [
+      "Does not include an applicator brush inside the slim compact tray",
+      "Sheer-to-medium finish won't fully mask deep blemishes without separate concealer"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care" },
+      { label: "Formula Format", value: "Baked color-correcting mineral foundation" },
+      { label: "Coverage Level", value: "Light to medium buildable coverage" },
+      { label: "Net Weight", value: "0.32 oz / 9g mirrored compact" }
+    ],
+    whoShouldConsider:
+      "Minimalist makeup wearers, mature skin routines seeking non-cakey smoothing, and busy mornings that call for brush-and-go complexion prep.",
+    buyingConsiderations:
+      "Swirl a dense flat-top buffing brush across the domed powder rather than tapping in one spot to mix all color-correcting tones evenly."
+  },
+  {
+    slug: "ucanbe-eyeshadow",
+    name: "UCANBE Eyeshadow",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "16-Shade Palette",
+    highlightTag: "Matte, Shimmer & Metallic Earth Tones",
+    bestFor: "Daytime neutral eye looks, warm bronze evenings, and smoky accents",
+    layoutVariant: "classic-editorial",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/ucanbe-eyeshadow.jpg",
+    imageAlt: "Open black UCANBE 16-pan Highly Pigmented Eye Makeup Palette displaying warm nude mattes, copper shimmers, and gold metallics beside its box",
+    affiliateUrl: "https://link.amazon/B0bxRD54e",
+    shortIntro:
+      "A 16-shade UCANBE Highly Pigmented Eye Makeup Palette combining velvety neutral mattes, rich copper shimmers, and luminous gold metallics in one slim tray.",
+    verdict:
+      "Packs a cohesive wardrobe of wearable warm bronzes, creams, and deep cocoa mattes into a flat magnetic-style slim palette.",
+    detailedDescription: [
+      "Oversized rainbow palettes leave two-thirds of their pans untouched while daily looks stick to reliable tans, browns, and champagne golds. This UCANBE 16-pan Eye Makeup Palette curates four balanced rows of matte transition neutrals, rosy peach shimmers, bronzed coppers, and deep chocolate liners.",
+      "High pigment payoff blends softly with fluffy crease brushes, while the creamy foil-like shimmers press cleanly onto lids with a fingertip for evening brightness."
+    ],
+    keyFeatures: [
+      "16 coordinated matte, shimmer, and metallic eyeshadow pans in one palette",
+      "Curated range from matte ivory base shades to deep espresso crease tones",
+      "Warm champagne gold, rose bronze, and copper metallics add quick dimension",
+      "Slim lightweight black case fits easily into vanity organizers or travel pouches"
+    ],
+    mainBenefits: [
+      "Covers soft everyday office neutrals as well as bright holiday metallic lids",
+      "Zero wasted neon filler shades—every pan works cohesively with the rest",
+      "Smooth pressed formula builds gradually without patchy chalkiness"
+    ],
+    pros: [
+      "Balanced mix of matte transition shades and reflective metallics",
+      "High color payoff lets small amounts blend softly across the lid",
+      "Thin slim-profile case takes minimal drawer space"
+    ],
+    cons: [
+      "Glittery metallic pans apply cleanest pressed lightly with a fingertip or flat brush",
+      "Slim lid does not feature an oversized built-in full-face mirror"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care" },
+      { label: "Pan Count", value: "16 coordinated eyeshadow shades" },
+      { label: "Finishes Included", value: "Matte, shimmer & metallic" },
+      { label: "Color Family", value: "Warm neutrals, rose gold, copper & dark chocolate" }
+    ],
+    whoShouldConsider:
+      "Anyone looking for an approachable warm neutral and bronze metallic eye palette suited to daily routines and dressy evenings.",
+    buyingConsiderations:
+      "Tap excess matte shadow lightly off your blending brush before sweeping across your crease, and dab metallic pans onto the lid center for maximum pop."
+  },
+  {
+    slug: "womens-watch",
+    name: "Women's Watch",
+    category: "Fashion & Accessories",
+    categoryId: "fashion-accessories",
+    badge: "Digital Gift Style",
+    highlightTag: "White Silicone Band • Rose-Gold Bezel",
+    bestFor: "Daily errands, light workouts, nursing/work shifts, and clean casual style",
+    layoutVariant: "specs-audience-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/womens-watch.jpg",
+    imageAlt: "White and rose-gold digital Women's Watch showing clear LCD time, date, and alarm readout standing beside its minimalist white gift box",
+    affiliateUrl: "https://link.amazon/B08UQcHOp",
+    shortIntro:
+      "A crisp white and rose-gold trim digital Women's Watch featuring an easy-to-read backlit LCD face, soft perforated silicone strap, and boxed gift presentation.",
+    verdict:
+      "Blends sporty multi-function utility—alarm, stopwatch, backlight, and date—with bright white-and-rose-gold styling that looks clean year-round.",
+    detailedDescription: [
+      "Bulky fitness smartwatches demand nightly charging cables just to tell the time. This streamlined GOLDEN HOUR Women's Watch delivers instant high-contrast digital numbers, day-date display, alarm chime, and stopwatch control without apps or chargers.",
+      "Soft ventilated white silicone hugs the wrist comfortably during walks or busy workdays, framed by a warm brushed rose-gold bezel ring inside a neat white presentation box."
+    ],
+    keyFeatures: [
+      "Large clear digital dial showing hours, minutes, seconds, weekday, and calendar date",
+      "Brushed rose-gold metal-look bezel paired with crisp white silicone band",
+      "Backlight button illuminates digits cleanly in low evening light",
+      "Multi-hole strap ventilation and stainless buckle fit slender to medium wrists cleanly"
+    ],
+    mainBenefits: [
+      "No daily Bluetooth pairing or charger cords—always ready at a glance",
+      "Water-resistant WR 3BAR construction handles everyday handwashing and light rain",
+      "Neutral white and rose-gold tone matches casual athleisure and crisp sweaters effortlessly"
+    ],
+    pros: [
+      "High-contrast digital digits stay easy to scan in a split second",
+      "Lightweight flexible silicone band feels comfortable all day",
+      "Arrives boxed and ready for gifting"
+    ],
+    cons: [
+      "Bright matte white strap should be wiped periodically with soapy water to stay crisp",
+      "Designed for simple timekeeping and stopwatch tracking rather than smart notifications"
+    ],
+    specifications: [
+      { label: "Category", value: "Fashion & Accessories (Gifts/Fashion)" },
+      { label: "Display Type", value: "Digital LCD with backlight, calendar & stopwatch" },
+      { label: "Colorway", value: "White strap with rose-gold bezel trim" },
+      { label: "Water Resistance", value: "WR 3BAR (splash & handwash resistant)" }
+    ],
+    whoShouldConsider:
+      "Students, runners, nurses, and gift shoppers seeking a bright, easy-read digital wristwatch with polished rose-gold styling.",
+    buyingConsiderations:
+      "Remove the watch before hot showers or deep pool laps to keep gasket seals fresh and white silicone looking bright longer."
+  },
+  {
+    slug: "beanie-scarf-gloves-women",
+    name: "Beanie Scarf Gloves Women",
+    category: "Fashion & Accessories",
+    categoryId: "fashion-accessories",
+    badge: "4-Piece Winter Set",
+    highlightTag: "Pom Hat, Infinity Scarf, Gloves & Earmuffs",
+    bestFor: "Chilly morning commutes, snowy walks, and coordinated cold-weather gifts",
+    layoutVariant: "feature-spotlight",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/beanie-scarf-gloves-women.jpg",
+    imageAlt: "Matched 4-piece grey knit women's winter set with pom-pom beanie, cable-knit infinity scarf, touchscreen gloves, and plush ear warmers",
+    affiliateUrl: "https://link.amazon/B0fbgDPkr",
+    shortIntro:
+      "A coordinated 4-piece grey knit Beanie Scarf Gloves Women winter set including a faux-fur pom beanie, circle scarf, touchscreen gloves, and cozy folding earmuffs.",
+    verdict:
+      "Puts a completely matched winter accessory bundle together so coats and sweaters stay warm without clashing knit textures.",
+    detailedDescription: [
+      "Hunting down matching hats, gloves, and neck warmers every frost morning wastes time—and bare fingers freeze instantly when checking maps or unlocking doors. This coordinated soft heather-grey women's knit set covers head, ears, neck, and hands in matching ribbed warmth.",
+      "Conductive knit fingertips on the thumb and index finger let you tap smartphone screens outdoors while the cable-knit infinity loop scarf wraps effortlessly without dangling ends."
+    ],
+    keyFeatures: [
+      "Includes cuffed pom-pom knit beanie, cable infinity scarf, gloves, and soft earmuffs",
+      "Touchscreen-friendly fingertips allow quick phone taps in cold weather",
+      "Stretchy heather-grey cable and ribbed knit adapts comfortably to adult sizing",
+      "Warm plush-lined ear warmers offer an extra option on windy days"
+    ],
+    mainBenefits: [
+      "Complete 4-piece color coordination elevates wool coats, parkas, and puffer jackets",
+      "No loose long scarf ends trailing near car doors or zippers",
+      "Thoughtful ready-to-gift bundle for winter birthdays and seasonal cold snaps"
+    ],
+    pros: [
+      "Four matched pieces cover varying winter temperatures flexibly",
+      "Touchscreen fingertips keep hands covered while texting or answering calls",
+      "Soft neutral heather grey pairs smoothly with black, navy, camel, or cream coats"
+    ],
+    cons: [
+      "Knit outer weave should be hand washed gently in cool water and laid flat to dry",
+      "Light touchscreen gloves focus on daily brisk errands rather than wet snowball fights"
+    ],
+    specifications: [
+      { label: "Category", value: "Fashion & Accessories (Gifts/Fashion)" },
+      { label: "Set Pieces", value: "Pom-pom beanie, infinity scarf, touchscreen gloves & earmuffs" },
+      { label: "Colorway", value: "Heather Grey knit with leather-look logo tab" },
+      { label: "Fit Sizing", value: "Stretch-knit adult women's fit" }
+    ],
+    whoShouldConsider:
+      "Commuters, dog walkers, and winter travelers looking for an effortlessly coordinated gift set that blocks crisp wind.",
+    buyingConsiderations:
+      "Fluff the faux-fur beanie pom briefly with cool air or gentle shaking after unpacking so it blooms round and full."
+  },
+  {
+    slug: "beanie-scarf-gloves-men",
+    name: "Beanie Scarf Gloves Men",
+    category: "Fashion & Accessories",
+    categoryId: "fashion-accessories",
+    badge: "Fleece-Lined 3-Piece",
+    highlightTag: "Beanie, Neck Gaiter & Touchscreen Gloves",
+    bestFor: "Outdoor commutes, morning dog walks, shoveling snow, and men's gifting",
+    layoutVariant: "tradeoffs-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/beanie-scarf-gloves-men.jpg",
+    imageAlt: "Matched matte black 3-piece Beanie Scarf Gloves Men winter set featuring ribbed knit cuff beanie, thick plush fleece-lined neck warmer gaiter, and touchscreen gloves",
+    affiliateUrl: "https://link.amazon/B0cFvQGIc",
+    shortIntro:
+      "A practical matte-black 3-piece Beanie Scarf Gloves Men winter bundle uniting a folded knit beanie, thick fleece-lined neck gaiter, and touchscreen knit gloves.",
+    verdict:
+      "Trades bulky dangling scarves for a snug fleece-lined neck warmer and clean all-black cold-weather staples built for everyday warmth.",
+    detailedDescription: [
+      "Men's cold-weather accessories work best when they layer cleanly under jacket collars without slipping undone in wind. This 3-piece black winter kit replaces loose long wool scarves with a double-thick ribbed neck gaiter lined in plush grey fleece for serious draft protection.",
+      "Paired with a classic turned-cuff knit skull beanie and conductive-tip touchscreen gloves, the matched matte-black trio moves cleanly from early-morning car scraping to weekend trail walks."
+    ],
+    keyFeatures: [
+      "3-piece black knit bundle: folded cuff beanie, neck warmer, and knit gloves",
+      "Thick plush grey fleece interior lines the neck gaiter for soft wind-blocking insulation",
+      "Conductive yarn tips on thumbs, index, and middle fingers operate phone touchscreens",
+      "Classic matte-black ribbed knit pairs easily with work jackets, coats, and hoodies"
+    ],
+    mainBenefits: [
+      "Circular fleece neck warmer stays tucked neatly inside coat collars during movement",
+      "Conductive fingertips let you change music or check calls without exposing bare fingers",
+      "Streamlined all-black trio serves as an easy practical gift for men and teens"
+    ],
+    pros: [
+      "Soft plush lining inside the neck gaiter traps heat comfortably around the chin and collar",
+      "All three everyday winter staples match in clean matte black",
+      "Touchscreen tips cover multiple fingers cleanly"
+    ],
+    cons: [
+      "Single stretch size runs snug initially until ribbed acrylic relaxes softly after two wears",
+      "Knit gloves prioritize agile driving and phone grip over heavy waterproof snow-ski padding"
+    ],
+    specifications: [
+      { label: "Category", value: "Fashion & Accessories (Gifts/Fashion)" },
+      { label: "Set Pieces", value: "Turned-cuff beanie, fleece neck gaiter & touchscreen gloves" },
+      { label: "Colorway", value: "Classic Matte Black exterior with grey fleece lining" },
+      { label: "Size Fit", value: "Stretch-knit one-size adult fit" }
+    ],
+    whoShouldConsider:
+      "Outdoor workers, commuters, runners, and gift buyers shopping for reliable, low-profile black winter gear for men.",
+    buyingConsiderations:
+      "Hand wash cold and lay flat on a dry towel to keep acrylic knit elasticity tight and preserve the conductive fingertip weave."
+  },
+  {
+    slug: "sd-card-reader",
+    name: "SD Card Reader",
+    category: "Everyday Essentials",
+    categoryId: "everyday-essentials",
+    badge: "Dual Port Adapter",
+    highlightTag: "Instant Photo & Trail-Cam Card Transfers",
+    bestFor: "Offloading DSLR camera shots, dashcam footage, and trail-cam SD cards",
+    layoutVariant: "benefits-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/sd-card-reader.jpg",
+    imageAlt: "Compact white plug-and-play SD Card Reader adapter with Lightning plug, SD/TF slots, and USB port beside its light blue box",
+    affiliateUrl: "https://link.amazon/B04wGOxc7",
+    shortIntro:
+      "A pocket-sized white plug-and-play SD Card Reader adapter designed to move photos and videos directly from camera memory cards and USB drives to mobile devices.",
+    verdict:
+      "Eliminates slow wireless camera apps and laptop detours when importing travel, trail-cam, or dashcam clips straight to your phone.",
+    detailedDescription: [
+      "Waiting for clunky camera Wi-Fi apps to sync raw photos drains both camera batteries and patience on trips. This tiny SZHAIYIJIN SD Card Reader slips straight onto your mobile charging port—letting you pop in a standard camera SD card, microSD memory card, or standard USB-A flash drive inside the built-in Files app.",
+      "Light enough to live inside a wallet zipper or camera strap pocket, it simplifies backing up holiday photos, drone clips, or dashcam files on the spot."
+    ],
+    keyFeatures: [
+      "Compact rigid white adapter body with no tangled extension cords",
+      "Reads standard memory cards and integrates an additional USB-A port at the base",
+      "True plug-and-play operation works via built-in native Files & Photos workflows",
+      "Pocket-friendly weight slips effortlessly into DSLR pouches and travel organizers"
+    ],
+    mainBenefits: [
+      "Transfers large photo albums faster and more reliably than choppy camera Wi-Fi",
+      "Lets outdoor photographers, dashcam drivers, and trail-cam users preview clips directly in the field",
+      "No extra power bank or computer laptop needed while traveling light"
+    ],
+    pros: [
+      "Tiny footprint takes practically zero space in camera bags",
+      "Built-in USB port adds extra flash drive or keyboard flexibility",
+      "Works right out of the box with standard mobile file browsers"
+    ],
+    cons: [
+      "Use one memory card or USB slot at a time for clean stable transfers",
+      "Check your phone's exact charging port connector type before ordering"
+    ],
+    specifications: [
+      { label: "Category", value: "Everyday Essentials" },
+      { label: "Adapter Style", value: "Compact plug-and-play mobile memory card & USB reader" },
+      { label: "Colorway", value: "Matte White" },
+      { label: "Common Uses", value: "DSLR SD cards, trail cams, dashcams & USB flash drives" }
+    ],
+    whoShouldConsider:
+      "Travelers, amateur photographers, parents saving camcorder clips, and dashcam owners needing fast direct mobile SD transfers.",
+    buyingConsiderations:
+      "Verify your phone port style (Lightning vs. USB-C) before purchasing, and remove bulky tight phone cases if they block wide connector collars."
+  },
+  {
+    slug: "fuzzy-slippers",
+    name: "Fuzzy Slippers",
+    category: "Everyday Essentials",
+    categoryId: "everyday-essentials",
+    badge: "Indoor/Outdoor Sole",
+    highlightTag: "Knit Upper, Fleece Collar & Grip Outsole",
+    bestFor: "Chilly hardwood floors, quick porch steps, and cozy home mornings",
+    layoutVariant: "classic-editorial",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/fuzzy-slippers.jpg",
+    imageAlt: "Charcoal grey knit Fuzzy Slippers featuring plush faux-fur fleece cuffs, decorative side toggle buttons, and sturdy grey rubber soles beside their gift box",
+    affiliateUrl: "https://link.amazon/B0fX4TY8v",
+    shortIntro:
+      "Cozy charcoal grey Fuzzy Slippers combining a textured ribbed knit upper, plush faux-fur fleece collar, decorative side toggle accent, and gripped indoor-outdoor soles.",
+    verdict:
+      "Keeps feet toasty across cold hardwood and kitchen tile while offering real sole traction for quick mailbox or patio runs.",
+    detailedDescription: [
+      "Floppy fabric sock slippers wear flat quickly and turn treacherous on damp porch steps or slick kitchen tiles. These charcoal knit Fuzzy Slippers frame a soft warm fleece interior inside a structured upper and solid textured rubber outsole that holds its shape morning after morning.",
+      "Subtle dark-grey knit ribbing, plush fleece trim, and small side toggle accents make them tidy everyday house shoes ready right out of the gift box."
+    ],
+    keyFeatures: [
+      "Textured dark charcoal knit exterior paired with soft plush grey fleece collar",
+      "Solid textured grey rubber outsoles suitable for indoor floors and quick outdoor steps",
+      "Raised closed-back heel rim helps keep feet cradled gently inside each stride",
+      "Decorative minimal side toggle accent adds polished loungewear detail"
+    ],
+    mainBenefits: [
+      "Insulates tired feet immediately from cold winter tile and bare wood floorboards",
+      "Sturdy outsole handles stepping onto front stoops or garages without soaking through",
+      "Easy slip-on design saves bending over for laces first thing in the morning"
+    ],
+    pros: [
+      "Supportive grippy sole resists slipping on smooth kitchen floors",
+      "Plush fleece collar feels soft against bare heels or thick cotton socks",
+      "Neutral charcoal grey hides everyday scuffs cleanly"
+    ],
+    cons: [
+      "Closed-toe plush lining runs cozy—wearers between sizes or wearing thick socks may size up",
+      "Air-dry flat after spot cleaning rather than high-heat machine tumble drying"
+    ],
+    specifications: [
+      { label: "Category", value: "Everyday Essentials" },
+      { label: "Upper & Lining", value: "Textured ribbed knit with soft plush fleece collar" },
+      { label: "Outsole", value: "Gripped indoor/outdoor rubber sole" },
+      { label: "Colorway", value: "Charcoal Grey knit with light grey trim" }
+    ],
+    whoShouldConsider:
+      "Remote workers, chilly-floor households, and gift givers looking for comfortable, sturdy-soled house slippers for daily home wear.",
+    buyingConsiderations:
+      "Check product sizing notes if you plan to wear thick winter wool socks inside them, and pick the next size up when right on a half-size boundary."
+  },
+  {
+    slug: "zip-hoodie",
+    name: "Zip Hoodie",
+    category: "Women's Winter Clothing",
+    categoryId: "womens-winter-clothing",
+    badge: "Sherpa Fleece-Lined",
+    highlightTag: "Plush Interior Lining & Full Metal Zip",
+    bestFor: "Cold morning errands, cozy home layering, and crisp winter walks",
+    layoutVariant: "specs-audience-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/zip-hoodie.jpg",
+    imageAlt: "Black women's full-zip winter Zip Hoodie opened slightly to display thick cream sherpa fleece lining inside the hood and body",
+    affiliateUrl: "https://link.amazon/B0f536aA4",
+    shortIntro:
+      "A cozy women's black Zip Hoodie insulated with thick cream sherpa fleece lining throughout the hood and torso, finished with ribbed cuffs and roomy front pockets.",
+    verdict:
+      "Delivers lightweight winter jacket warmth with sweatshirt comfort, making chilly mornings effortless to layer over tees or thermal tops.",
+    detailedDescription: [
+      "Thin cotton sweatshirts chill straight through the moment wind picks up, while heavy puffer coats feel stiff indoors. This black sherpa-lined Zip Hoodie bridges that gap with a smooth black outer fleece face backed by plush cream sherpa pile from collar to waist hem.",
+      "Its smooth full-length front zipper lets you vent warmth indoors quickly, while two curved kangaroo pockets and fitted ribbed wrists lock in coziness outdoors."
+    ],
+    keyFeatures: [
+      "Smooth black outer shell paired with thick cream sherpa fleece interior lining",
+      "Sherpa-lined drawstring hood frames the neck cleanly against cold drafts",
+      "Full-length front metal zipper with dual angled front hand-warmer pockets",
+      "Snug ribbed knit cuffs and bottom waistband keep chilly air from riding up"
+    ],
+    mainBenefits: [
+      "Provides dependable cold-weather warmth without noisy stiff nylon shell fabric",
+      "Zips open cleanly in seconds when moving between cold parking lots and heated stores",
+      "Classic black-and-cream contrast pairs cleanly with leggings, jeans, or joggers"
+    ],
+    pros: [
+      "Plush sherpa lining extends right into the hood for extra warmth",
+      "Full front zip offers quick temperature control vs. pullover hoodies",
+      "Deep front pockets warm cold hands comfortably"
+    ],
+    cons: [
+      "Thick sherpa fleece lining fits slightly snugger than unlined sweatshirts over chunky sweaters",
+      "Wash cold inside out and hang or tumble low to preserve soft sherpa fluffiness"
+    ],
+    specifications: [
+      { label: "Category", value: "Women's Winter Clothing" },
+      { label: "Lining Material", value: "Thick plush cream sherpa fleece lining" },
+      { label: "Closure & Pockets", value: "Full front metal zipper & dual kangaroo pockets" },
+      { label: "Colorway", value: "Black exterior with cream sherpa interior" }
+    ],
+    whoShouldConsider:
+      "Women wanting a warm everyday zip-up hoodie for crisp autumn evenings, brisk winter errands, and cozy lounging at home.",
+    buyingConsiderations:
+      "Consider sizing up one step if you prefer an oversized slouchy fit or plan to layer bulky knit sweaters underneath."
+  },
+  {
+    slug: "thermal-set",
+    name: "Thermal Set",
+    category: "Women's Winter Clothing",
+    categoryId: "womens-winter-clothing",
+    badge: "2-Piece Fleece Set",
+    highlightTag: "Crewneck Pullover + Sherpa-Cuffed Joggers",
+    bestFor: "Drafty winter homes, cozy weekend lounging, and cold sleepwear nights",
+    layoutVariant: "feature-spotlight",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/thermal-set.jpg",
+    imageAlt: "Heather grey women's 2-piece Thermal Set displaying a plush fleece-lined crewneck sweatshirt and matching tapered jogger pants with cream sherpa cuff trim",
+    affiliateUrl: "https://link.amazon/B05ZzZIwh",
+    shortIntro:
+      "A soft heather-grey women's 2-piece Thermal Set pairing a fleece-lined crewneck pullover top with matching elastic-waist joggers finished in cream sherpa cuffs.",
+    verdict:
+      "Wraps top-to-ankle warmth into one cozy matched loungewear set ideal for chilly mornings without needing heavy bathrobes.",
+    detailedDescription: [
+      "Thin cotton pajama sets leave ankles and wrists chilled on frosty winter mornings when stepping onto bare floors. This coordinated grey women's Thermal Set lines both the relaxed crewneck sweatshirt and tapered lounge pants in plush cloud-soft sherpa fleece visible at the rolled sleeve and ankle cuffs.",
+      "Its clean heather-grey pullover silhouette sits comfortably for lounging on the sofa, working remotely, or stepping outside briefly without looking rumpled."
+    ],
+    keyFeatures: [
+      "Matched 2-piece cold-weather set: long-sleeve crewneck top & matching joggers",
+      "Ultra-plush cream sherpa fleece lining keeps torso, arms, and legs insulated",
+      "Comfortable wide covered elastic waistband with relaxed tapered jogger fit",
+      "Rolled-style plush trim cuffs seal gently around wrists and ankles"
+    ],
+    mainBenefits: [
+      "Delivers instant head-to-toe thermal warmth in drafty apartments or winter cabins",
+      "Matched heather-grey two-piece styling looks neat for relaxed remote mornings",
+      "Soft brushed interior feels gentle directly against skin without scratchy wool fibers"
+    ],
+    pros: [
+      "Complete matched sweatshirt and jogger bottoms included in one set",
+      "Plush interior fleece insulates far warmer than standard jersey pajamas",
+      "Relaxed crewneck neckline layers cleanly without bulky hood weight indoors"
+    ],
+    cons: [
+      "Heavy plush sherpa lining runs very warm for heated bedrooms above 72°F",
+      "Wash in cold water with gentle detergent to prevent sherpa pilling"
+    ],
+    specifications: [
+      { label: "Category", value: "Women's Winter Clothing" },
+      { label: "Included Pieces", value: "Fleece-lined crewneck top & matching jogger pants" },
+      { label: "Colorway", value: "Heather Grey with Cream Sherpa interior" },
+      { label: "Best Use", value: "Cold-weather loungewear, sleepwear & thermal layering" }
+    ],
+    whoShouldConsider:
+      "Women living in colder winter climates, cozy home-office workers, and winter gift shoppers seeking plush matching thermal lounge sets.",
+    buyingConsiderations:
+      "Shake out gently after cold gentle washing and tumble dry on low heat or air dry to keep the inner fleece lofty and soft."
   }
 ];
 

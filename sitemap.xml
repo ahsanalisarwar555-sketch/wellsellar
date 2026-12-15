@@ -46,6 +46,12 @@
     <loc>https://wellsellars.vercel.app/categories/smart-home</loc>
   </url>
   <url>
+    <loc>https://wellsellars.vercel.app/categories/fashion-accessories</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/categories/womens-winter-clothing</loc>
+  </url>
+  <url>
     <loc>https://wellsellars.vercel.app/categories/health-wellness</loc>
   </url>
   <url>
@@ -164,5 +170,44 @@
   </url>
   <url>
     <loc>https://wellsellars.vercel.app/products/broom-dustpan-set</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/biodance-mask</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/makeup-brush-set</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/burts-bees-lip-balm</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/makeup-kit</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/laura-geller-foundation</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/ucanbe-eyeshadow</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/womens-watch</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/beanie-scarf-gloves-women</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/beanie-scarf-gloves-men</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/sd-card-reader</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/fuzzy-slippers</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/zip-hoodie</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/thermal-set</loc>
   </url>
 </urlset>

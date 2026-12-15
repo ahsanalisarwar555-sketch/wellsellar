@@ -1,4 +1,4 @@
-# WellSellar — Lighting, Home Decor & Everyday Gift Guides
+# WellSellars — Lighting, Home Decor & Everyday Gift Guides
 
 A static editorial Amazon affiliate website built strictly with **HTML5, CSS3, and Vanilla JavaScript**. Zero frameworks, zero backend, zero database, and deployable directly on **Netlify**, **Vercel**, or **GitHub Pages**.
 
@@ -11,6 +11,9 @@ A static editorial Amazon affiliate website built strictly with **HTML5, CSS3, a
 - `products/<slug>.html` — Dedicated product detail pages (unique title, meta description, canonical URL, distinct layout order, top Amazon Associate notice, Check Price on Amazon CTA, and Matching Products / You May Also Like)
 - `about.html`, `contact.html`, `privacy-policy.html`, `affiliate-disclosure.html` — Publication and policy pages linked in every footer
 - `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png` — Brand favicon and Apple touch icon
+- `sitemap.xml` — Clean URL sitemap covering all 29 live pages
+- `robots.txt` — Allows crawling and points to `https://wellsellar.com/sitemap.xml`
+- `vercel.json` — Enables `cleanUrls: true` and permanent redirects from `.html` paths to clean URLs
 - `assets/css/styles.css` — Mobile-first editorial design system
 - `assets/js/products.js` — 17 real products and 50 department category definitions
 - `assets/js/icons.js` — Lucide-style inline SVG icon registry

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * WELLSELLAR — VANILLA JS RENDERER & SMART SEARCH
+ * WELLSELLARS — VANILLA JS RENDERER & SMART SEARCH
  * ============================================================================
  * Pure static client-side rendering. Zero frameworks, zero backend APIs.
  * Supports root pages, `/categories/<slug>.html`, and `/products/<slug>.html`.
@@ -26,7 +26,9 @@
   }
 
   function pageUrl(relPath) {
-    return getBasePath() + relPath;
+    const clean = String(relPath || "").replace(/^\/+/, "").replace(/\.html($|[?#])/, "$1");
+    if (!clean || clean === "index") return "/";
+    return "/" + clean;
   }
 
   function escapeHtml(str) {
@@ -50,9 +52,9 @@
         ? PRODUCTS.find((p) => p.slug === productOrSlug)
         : productOrSlug;
     if (!product) {
-      return pageUrl(`product.html?slug=${encodeURIComponent(String(productOrSlug))}`);
+      return pageUrl(`product?slug=${encodeURIComponent(String(productOrSlug))}`);
     }
-    return pageUrl(`products/${encodeURIComponent(product.slug)}.html`);
+    return pageUrl(`products/${encodeURIComponent(product.slug)}`);
   }
 
   function categoryUrl(categoryId) {
@@ -60,7 +62,7 @@
     if (cat && cat.pagePath) {
       return pageUrl(cat.pagePath);
     }
-    return pageUrl(`categories/${encodeURIComponent(categoryId)}.html`);
+    return pageUrl(`categories/${encodeURIComponent(categoryId)}`);
   }
 
   function getCategoryCount(categoryId) {
@@ -439,9 +441,10 @@
     if (mobileDrawer && typeof mobileDrawer.querySelector === "function") {
       const mobileNav = mobileDrawer.querySelector("nav");
       if (mobileNav && typeof mobileNav.querySelectorAll === "function") {
-        const catNavLink = Array.from(mobileNav.querySelectorAll("a")).find(
-          (a) => (a.getAttribute("href") || "").indexOf("categories.html") !== -1
-        );
+        const catNavLink = Array.from(mobileNav.querySelectorAll("a")).find((a) => {
+          const href = a.getAttribute("href") || "";
+          return href === "/categories" || href === "categories" || href.endsWith("/categories");
+        });
         if (catNavLink && !mobileNav.querySelector(".mobile-cat-toggle")) {
           const toggleBtn = document.createElement("button");
           toggleBtn.type = "button";
@@ -452,7 +455,7 @@
           const sublist = document.createElement("div");
           sublist.className = "mobile-cat-sublist";
           sublist.innerHTML =
-            `<a href="${pageUrl("categories.html")}"><span>All Active Categories</span></a>` +
+            `<a href="${pageUrl("categories")}"><span>All Active Categories</span></a>` +
             nonEmptyCategories
               .map(
                 (cat) => `
@@ -481,10 +484,10 @@
       const input = form.querySelector("input");
       attachLiveSearchDropdown(form, input, (query) => {
         if (!query) {
-          window.location.href = pageUrl("products.html");
+          window.location.href = pageUrl("products");
           return;
         }
-        window.location.href = pageUrl(`products.html?q=${encodeURIComponent(query)}`);
+        window.location.href = pageUrl(`products?q=${encodeURIComponent(query)}`);
       });
     });
   }
@@ -779,9 +782,9 @@
       <section class="page-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top: 0;">
-            <a href="${pageUrl("index.html")}">Home</a>
+            <a href="${pageUrl("")}">Home</a>
             ${window.icon("chevronRight", "icon-sm")}
-            <a href="${pageUrl("categories.html")}">Categories</a>
+            <a href="${pageUrl("categories")}">Categories</a>
             ${window.icon("chevronRight", "icon-sm")}
             <span aria-current="page">${escapeHtml(cat.name)}</span>
           </nav>
@@ -1062,13 +1065,13 @@
       : PRODUCTS[0];
 
     if (!product) {
-      document.title = `Product Not Found — ${SITE.brandName || "WellSellar"}`;
+      document.title = `Product Not Found — ${SITE.brandName || "WellSellars"}`;
       mount.innerHTML = `
         <div class="container section">
           <div class="empty-state">
             <h1>Product not found</h1>
             <p>The product page you requested does not exist or may have moved.</p>
-            <a href="${pageUrl("products.html")}" class="btn btn-primary">Browse All Products</a>
+            <a href="${pageUrl("products")}" class="btn btn-primary">Browse All Products</a>
           </div>
         </div>
       `;
@@ -1076,7 +1079,7 @@
     }
 
     if (!attrSlug) {
-      document.title = `${product.name} — Features, Specs & Buying Guide | WellSellar`;
+      document.title = `${product.name} — Features, Specs & Buying Guide | WellSellars`;
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute("content", product.shortIntro);
     }
@@ -1159,9 +1162,9 @@
     mount.innerHTML = `
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="${pageUrl("index.html")}">Home</a>
+          <a href="${pageUrl("")}">Home</a>
           ${window.icon("chevronRight", "icon-sm")}
-          <a href="${pageUrl("categories.html")}">Categories</a>
+          <a href="${pageUrl("categories")}">Categories</a>
           ${window.icon("chevronRight", "icon-sm")}
           <a href="${categoryUrl(product.categoryId)}">${escapeHtml(product.category)}</a>
           ${window.icon("chevronRight", "icon-sm")}

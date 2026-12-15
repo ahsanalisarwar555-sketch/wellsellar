@@ -1,14 +1,14 @@
 /**
  * ============================================================================
- * WELLSELLAR — PRODUCT CATALOG & 50 DEPARTMENTS
+ * WELLSELLARS — PRODUCT CATALOG & 50 DEPARTMENTS
  * ============================================================================
- * Contains the 10 curated products across 50 organized department categories.
+ * Contains the 17 curated products across 50 organized department categories.
  * Zero invented prices, ratings, counts, or discounts.
  * ============================================================================
  */
 
 window.SITE_CONFIG = {
-  brandName: "WellSellar",
+  brandName: "WellSellars",
   tagline: "Thoughtful Lighting, Home Decor & Everyday Gift Guides",
   canonicalOrigin: "https://wellsellar.com",
   amazonDisclosureLine: "As an Amazon Associate I earn from qualifying purchases.",
@@ -29,7 +29,7 @@ window.CATEGORIES = [
     icon: "lightbulb",
     image: "assets/images/yeguo-300-led-curtain-lights.jpg",
     imageAlt: "Christmas Lights collection featuring warm curtain string lights and festive window glow",
-    pagePath: "categories/christmas-lights.html",
+    pagePath: "categories/christmas-lights",
     description:
       "Warm white curtain strands, climbing ladder displays, vintage snow globes, snowflake strings, and versatile indoor-outdoor fairy lighting."
   },
@@ -41,7 +41,7 @@ window.CATEGORIES = [
     icon: "snowflake",
     image: "assets/images/mortime-9ft-led-christmas-garland.jpg",
     imageAlt: "Christmas Decor collection featuring pre-lit holiday garland on a fireplace mantel",
-    pagePath: "categories/christmas-decor.html",
+    pagePath: "categories/christmas-decor",
     description:
       "Pre-lit garlands with natural pine cones and berries, lightweight glitter tree toppers, and crystal snowflake ornaments for trees and mantels."
   },
@@ -51,7 +51,7 @@ window.CATEGORIES = [
     shortName: "Home & Kitchen",
     headline: "Home & Kitchen Staples Designed for Daily Comfort",
     icon: "utensils",
-    pagePath: "categories/home-kitchen.html",
+    pagePath: "categories/home-kitchen",
     description: "Practical countertop appliances, dining pieces, and reliable kitchen tools for everyday cooking."
   },
   {
@@ -60,7 +60,7 @@ window.CATEGORIES = [
     shortName: "Home Decor",
     headline: "Home Decor Pieces That Elevate Every Living Space",
     icon: "sparkles",
-    pagePath: "categories/home-decor.html",
+    pagePath: "categories/home-decor",
     description: "Timeless accents, warm textiles, and decorative pieces for inviting living rooms and entryways."
   },
   {
@@ -69,7 +69,7 @@ window.CATEGORIES = [
     shortName: "Kitchen Gadgets",
     headline: "Smart Kitchen Gadgets That Simplify Meal Prep",
     icon: "sliders",
-    pagePath: "categories/kitchen-gadgets.html",
+    pagePath: "categories/kitchen-gadgets",
     description: "Clever prep tools and compact accessories built to save time at the counter."
   },
   {
@@ -80,7 +80,7 @@ window.CATEGORIES = [
     icon: "sparkles",
     image: "assets/images/large-snowflake-christmas-nail-stickers.jpg",
     imageAlt: "Beauty & Personal Care collection featuring 3D snowflake and holiday nail art sticker sheets",
-    pagePath: "categories/beauty-personal-care.html",
+    pagePath: "categories/beauty-personal-care",
     description:
       "Self-adhesive 3D nail art sheets and everyday grooming essentials crafted for simple at-home care."
   },
@@ -90,7 +90,7 @@ window.CATEGORIES = [
     shortName: "Skincare",
     headline: "Gentle Skincare Essentials for Calm Daily Routines",
     icon: "sparkles",
-    pagePath: "categories/skincare.html",
+    pagePath: "categories/skincare",
     description: "Cleansers, moisturizers, and simple hydration staples suited for daily skin health."
   },
   {
@@ -99,7 +99,7 @@ window.CATEGORIES = [
     shortName: "Hair Care",
     headline: "Hair Care Tools & Formulas Built for Healthy Shine",
     icon: "sparkles",
-    pagePath: "categories/hair-care.html",
+    pagePath: "categories/hair-care",
     description: "Brushes, styling tools, and gentle hair care essentials for effortless mornings."
   },
   {
@@ -108,7 +108,7 @@ window.CATEGORIES = [
     shortName: "Makeup",
     headline: "Everyday Makeup Picks for Natural, Polished Looks",
     icon: "sparkles",
-    pagePath: "categories/makeup.html",
+    pagePath: "categories/makeup",
     description: "Clean brushes, subtle color staples, and festive finishing touches."
   },
   {
@@ -119,7 +119,7 @@ window.CATEGORIES = [
     icon: "gift",
     image: "assets/images/monobeach-princess-tent-for-girls.jpg",
     imageAlt: "Kids & Gifts collection featuring a pink princess playhouse tent with warm star lights",
-    pagePath: "categories/kids-gifts.html",
+    pagePath: "categories/kids-gifts",
     description:
       "Playhouse tents with warm star string lights and memorable gift ideas for bedrooms and family playrooms."
   },
@@ -129,7 +129,7 @@ window.CATEGORIES = [
     shortName: "Baby Products",
     headline: "Thoughtful Baby Products for Peaceful Nurseries",
     icon: "gift",
-    pagePath: "categories/baby-products.html",
+    pagePath: "categories/baby-products",
     description: "Soft blankets, nursery organizers, and gentle essentials for growing families."
   },
   {
@@ -140,7 +140,7 @@ window.CATEGORIES = [
     icon: "gift",
     image: "assets/images/magnetic-tiles-road-set-building-blocks-for-kids-3-plus.jpg",
     imageAlt: "Colorful magnetic road tiles building set built into a multi-level track in a cozy playroom",
-    pagePath: "categories/toys-games.html",
+    pagePath: "categories/toys-games",
     description: "Hands-on magnetic building sets, squishy tactile mini toys, and creative play picks built for everyday fun."
   },
   {
@@ -149,7 +149,7 @@ window.CATEGORIES = [
     shortName: "Electronics",
     headline: "Dependable Electronics for Work, Travel & Home",
     icon: "laptop",
-    pagePath: "categories/electronics.html",
+    pagePath: "categories/electronics",
     description: "Focused personal tech and home electronics selected for longevity and clear usability."
   },
   {
@@ -158,7 +158,7 @@ window.CATEGORIES = [
     shortName: "Gadgets",
     headline: "Clever Everyday Gadgets That Solve Real Problems",
     icon: "sliders",
-    pagePath: "categories/gadgets.html",
+    pagePath: "categories/gadgets",
     description: "Compact tools, desk helpers, and practical tech accessories."
   },
   {
@@ -167,7 +167,7 @@ window.CATEGORIES = [
     shortName: "Headphones & Audio",
     headline: "Headphones & Audio Gear for Focused Listening",
     icon: "laptop",
-    pagePath: "categories/headphones-audio.html",
+    pagePath: "categories/headphones-audio",
     description: "Comfortable wireless headphones, speakers, and clear acoustic gear."
   },
   {
@@ -176,7 +176,7 @@ window.CATEGORIES = [
     shortName: "Smart Home",
     headline: "Smart Home Upgrades That Run Quietly in the Background",
     icon: "lightbulb",
-    pagePath: "categories/smart-home.html",
+    pagePath: "categories/smart-home",
     description: "Timers, connected plugs, and thoughtful home automation tools."
   },
   {
@@ -185,7 +185,7 @@ window.CATEGORIES = [
     shortName: "Sports & Outdoors",
     headline: "Sports & Outdoors Gear Ready for Active Weekends",
     icon: "mountain",
-    pagePath: "categories/sports-outdoors.html",
+    pagePath: "categories/sports-outdoors",
     description: "Durable outdoor gear, bags, and athletic essentials built to move."
   },
   {
@@ -194,7 +194,7 @@ window.CATEGORIES = [
     shortName: "Fitness",
     headline: "Home & Gym Fitness Gear for Consistent Training",
     icon: "mountain",
-    pagePath: "categories/fitness.html",
+    pagePath: "categories/fitness",
     description: "Mats, resistance tools, and recovery staples for daily movement."
   },
   {
@@ -203,7 +203,7 @@ window.CATEGORIES = [
     shortName: "Fashion & Accessories",
     headline: "Timeless Fashion & Accessories Built to Last",
     icon: "watch",
-    pagePath: "categories/fashion-accessories.html",
+    pagePath: "categories/fashion-accessories",
     description: "Classic bags, eyewear, and versatile wardrobe staples."
   },
   {
@@ -212,7 +212,7 @@ window.CATEGORIES = [
     shortName: "Shoes",
     headline: "Comfortable Everyday Shoes for Miles on Your Feet",
     icon: "mountain",
-    pagePath: "categories/shoes.html",
+    pagePath: "categories/shoes",
     description: "Supportive walking shoes, runners, and classic weather-ready footwear."
   },
   {
@@ -221,7 +221,7 @@ window.CATEGORIES = [
     shortName: "Watches",
     headline: "Clean, Reliable Watches for Daily Wear",
     icon: "watch",
-    pagePath: "categories/watches.html",
+    pagePath: "categories/watches",
     description: "Minimalist field watches, dress timepieces, and durable straps."
   },
   {
@@ -230,7 +230,7 @@ window.CATEGORIES = [
     shortName: "Health & Wellness",
     headline: "Health & Wellness Tools for Restful Nights & Calm Days",
     icon: "shieldCheck",
-    pagePath: "categories/health-wellness.html",
+    pagePath: "categories/health-wellness",
     description: "Sleep trackers, ergonomic supports, and mindful daily care."
   },
   {
@@ -239,7 +239,7 @@ window.CATEGORIES = [
     shortName: "Pet Supplies",
     headline: "Thoughtful Pet Supplies for Happy Companions",
     icon: "gift",
-    pagePath: "categories/pet-supplies.html",
+    pagePath: "categories/pet-supplies",
     description: "Cozy pet beds, sturdy leashes, and everyday feeding accessories."
   },
   {
@@ -248,7 +248,7 @@ window.CATEGORIES = [
     shortName: "Office Supplies",
     headline: "Clean Office Supplies for Calm, Focused Desks",
     icon: "briefcase",
-    pagePath: "categories/office-supplies.html",
+    pagePath: "categories/office-supplies",
     description: "Desk organizers, tactile tools, and workspace essentials."
   },
   {
@@ -257,7 +257,7 @@ window.CATEGORIES = [
     shortName: "Travel Essentials",
     headline: "Smart Travel Essentials for Stress-Free Packing",
     icon: "compass",
-    pagePath: "categories/travel-essentials.html",
+    pagePath: "categories/travel-essentials",
     description: "Carry-on bags, packing cubes, and compact travel gear."
   },
   {
@@ -266,7 +266,7 @@ window.CATEGORIES = [
     shortName: "Cleaning Supplies",
     headline: "Effective Cleaning Supplies for Spotless Spaces",
     icon: "shieldCheck",
-    pagePath: "categories/cleaning-supplies.html",
+    pagePath: "categories/cleaning-supplies",
     description: "Practical brushes, microfiber cloths, and home upkeep staples."
   },
   {
@@ -275,7 +275,7 @@ window.CATEGORIES = [
     shortName: "Garden & Outdoor",
     headline: "Garden & Outdoor Pieces for Inviting Patios",
     icon: "mountain",
-    pagePath: "categories/garden-outdoor.html",
+    pagePath: "categories/garden-outdoor",
     description: "Planters, patio lighting, and durable outdoor living accessories."
   },
   {
@@ -284,7 +284,7 @@ window.CATEGORIES = [
     shortName: "Car Accessories",
     headline: "Practical Car Accessories for Cleaner, Safer Drives",
     icon: "compass",
-    pagePath: "categories/car-accessories.html",
+    pagePath: "categories/car-accessories",
     description: "Trunk organizers, phone mounts, and road-trip essentials."
   },
   {
@@ -293,7 +293,7 @@ window.CATEGORIES = [
     shortName: "Everyday Essentials",
     headline: "Dependable Everyday Essentials You Reach For Daily",
     icon: "briefcase",
-    pagePath: "categories/everyday-essentials.html",
+    pagePath: "categories/everyday-essentials",
     description: "Insulated bottles, carry pouches, and reliable daily companions."
   },
   {
@@ -302,7 +302,7 @@ window.CATEGORIES = [
     shortName: "Lighting",
     headline: "Warm Lighting Solutions for Cozy Corners & Desks",
     icon: "lightbulb",
-    pagePath: "categories/lighting.html",
+    pagePath: "categories/lighting",
     description: "Task lamps, ambient sconces, and decorative accent lighting."
   },
   {
@@ -311,7 +311,7 @@ window.CATEGORIES = [
     shortName: "Furniture",
     headline: "Functional Furniture Crafted for Comfortable Living",
     icon: "briefcase",
-    pagePath: "categories/furniture.html",
+    pagePath: "categories/furniture",
     description: "Space-saving tables, ergonomic chairs, and warm accent seating."
   },
   {
@@ -320,7 +320,7 @@ window.CATEGORIES = [
     shortName: "Bedding",
     headline: "Breathable Bedding for Deep, Restorative Sleep",
     icon: "sparkles",
-    pagePath: "categories/bedding.html",
+    pagePath: "categories/bedding",
     description: "Soft cotton sheets, woven throws, and supportive pillows."
   },
   {
@@ -329,7 +329,7 @@ window.CATEGORIES = [
     shortName: "Bathroom Essentials",
     headline: "Spa-Inspired Bathroom Essentials for Daily Refresh",
     icon: "sparkles",
-    pagePath: "categories/bathroom-essentials.html",
+    pagePath: "categories/bathroom-essentials",
     description: "Waffle towels, neat vanity trays, and calm bath accessories."
   },
   {
@@ -338,7 +338,7 @@ window.CATEGORIES = [
     shortName: "Storage & Organization",
     headline: "Tidy Storage & Organization for Clutter-Free Rooms",
     icon: "briefcase",
-    pagePath: "categories/storage-organization.html",
+    pagePath: "categories/storage-organization",
     description: "Woven baskets, drawer dividers, and seasonal ornament boxes."
   },
   {
@@ -347,7 +347,7 @@ window.CATEGORIES = [
     shortName: "Party Supplies",
     headline: "Festive Party Supplies for Memorable Gatherings",
     icon: "gift",
-    pagePath: "categories/party-supplies.html",
+    pagePath: "categories/party-supplies",
     description: "Backdrop lights, table decor, and celebration essentials."
   },
   {
@@ -356,7 +356,7 @@ window.CATEGORIES = [
     shortName: "Wedding Gifts",
     headline: "Timeless Wedding Gifts Couples Will Truly Use",
     icon: "gift",
-    pagePath: "categories/wedding-gifts.html",
+    pagePath: "categories/wedding-gifts",
     description: "Heirloom kitchen pieces, home accents, and thoughtful keepsakes."
   },
   {
@@ -365,7 +365,7 @@ window.CATEGORIES = [
     shortName: "Birthday Gifts",
     headline: "Distinctive Birthday Gifts for Every Personality",
     icon: "gift",
-    pagePath: "categories/birthday-gifts.html",
+    pagePath: "categories/birthday-gifts",
     description: "Memorable picks for friends, kids, and family celebrations."
   },
   {
@@ -374,7 +374,7 @@ window.CATEGORIES = [
     shortName: "Valentine Gifts",
     headline: "Warm Valentine Gifts Chosen with Care",
     icon: "gift",
-    pagePath: "categories/valentine-gifts.html",
+    pagePath: "categories/valentine-gifts",
     description: "Cozy keepsakes, fragrances, and ambient room touches."
   },
   {
@@ -383,7 +383,7 @@ window.CATEGORIES = [
     shortName: "Halloween Decor",
     headline: "Atmospheric Halloween Decor for Porch & Entryway",
     icon: "sparkles",
-    pagePath: "categories/halloween-decor.html",
+    pagePath: "categories/halloween-decor",
     description: "Warm amber string lights, autumn wreaths, and porch accents."
   },
   {
@@ -392,7 +392,7 @@ window.CATEGORIES = [
     shortName: "Easter Decor",
     headline: "Fresh Easter Decor for Bright Spring Tables",
     icon: "sparkles",
-    pagePath: "categories/easter-decor.html",
+    pagePath: "categories/easter-decor",
     description: "Pastel table runners, botanical garlands, and seasonal accents."
   },
   {
@@ -401,7 +401,7 @@ window.CATEGORIES = [
     shortName: "Summer Essentials",
     headline: "Lightweight Summer Essentials for Sunny Days",
     icon: "compass",
-    pagePath: "categories/summer-essentials.html",
+    pagePath: "categories/summer-essentials",
     description: "Insulated drinkware, patio shade, and warm-weather travel staples."
   },
   {
@@ -410,7 +410,7 @@ window.CATEGORIES = [
     shortName: "Winter Essentials",
     headline: "Cozy Winter Essentials for Frosty Evenings",
     icon: "snowflake",
-    pagePath: "categories/winter-essentials.html",
+    pagePath: "categories/winter-essentials",
     description: "Warm lighting, throw blankets, and cold-weather home comforts."
   },
   {
@@ -419,7 +419,7 @@ window.CATEGORIES = [
     shortName: "Camping Gear",
     headline: "Reliable Camping Gear Built for Starry Nights",
     icon: "mountain",
-    pagePath: "categories/camping-gear.html",
+    pagePath: "categories/camping-gear",
     description: "Lanterns, weatherproof duffels, and compact campsite gear."
   },
   {
@@ -428,7 +428,7 @@ window.CATEGORIES = [
     shortName: "Fishing Gear",
     headline: "Durable Fishing Gear for Early Mornings on the Water",
     icon: "compass",
-    pagePath: "categories/fishing-gear.html",
+    pagePath: "categories/fishing-gear",
     description: "Tackle organizers, waterproof packs, and polarized eyewear."
   },
   {
@@ -437,7 +437,7 @@ window.CATEGORIES = [
     shortName: "Yoga & Meditation",
     headline: "Calming Yoga & Meditation Essentials for Daily Balance",
     icon: "sparkles",
-    pagePath: "categories/yoga-meditation.html",
+    pagePath: "categories/yoga-meditation",
     description: "Supportive mats, bolsters, and quiet studio accents."
   },
   {
@@ -446,7 +446,7 @@ window.CATEGORIES = [
     shortName: "Art & Craft",
     headline: "Creative Art & Craft Supplies for Hands-On Makers",
     icon: "sliders",
-    pagePath: "categories/art-craft.html",
+    pagePath: "categories/art-craft",
     description: "DIY kits, seasonal sticker sets, and tidy studio tools."
   },
   {
@@ -455,7 +455,7 @@ window.CATEGORIES = [
     shortName: "Books & Stationery",
     headline: "Tactile Books & Stationery for Thoughtful Notes",
     icon: "briefcase",
-    pagePath: "categories/books-stationery.html",
+    pagePath: "categories/books-stationery",
     description: "Fountain-friendly notebooks, planners, and fine writing instruments."
   },
   {
@@ -464,7 +464,7 @@ window.CATEGORIES = [
     shortName: "Musical Instruments",
     headline: "Accessible Musical Instruments for Home Practice",
     icon: "award",
-    pagePath: "categories/musical-instruments.html",
+    pagePath: "categories/musical-instruments",
     description: "Compact acoustic instruments, stands, and practice accessories."
   },
   {
@@ -473,7 +473,7 @@ window.CATEGORIES = [
     shortName: "Gaming Accessories",
     headline: "Responsive Gaming Accessories for Clean Desk Setups",
     icon: "laptop",
-    pagePath: "categories/gaming-accessories.html",
+    pagePath: "categories/gaming-accessories",
     description: "Mechanical keyboards, desk mats, and comfortable headsets."
   },
   {
@@ -482,7 +482,7 @@ window.CATEGORIES = [
     shortName: "Phone Accessories",
     headline: "Protective Phone Accessories for Everyday Carry",
     icon: "laptop",
-    pagePath: "categories/phone-accessories.html",
+    pagePath: "categories/phone-accessories",
     description: "Slim cases, compact chargers, and desk stands."
   }
 ];

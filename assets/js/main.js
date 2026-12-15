@@ -116,36 +116,7 @@
    * Reusable Editorial Product Card
    * Strictly ONE button: "View Product" (no Amazon button, no ratings, no prices)
    */
-  function renderProductCard(product, options = {}) {
-    const showHighlights = options.showHighlights !== false;
-    const pros = (product.pros || []).slice(0, 2);
-    const cons = (product.cons || []).slice(0, 1);
-
-    const highlightsHtml = showHighlights
-      ? `
-        <ul class="product-card-highlights">
-          ${pros
-            .map(
-              (pro) => `
-              <li>
-                ${window.icon("check", "icon-sm")}
-                <span>${escapeHtml(pro)}</span>
-              </li>`
-            )
-            .join("")}
-          ${cons
-            .map(
-              (con) => `
-              <li class="is-con">
-                ${window.icon("minusCircle", "icon-sm")}
-                <span>${escapeHtml(con)}</span>
-              </li>`
-            )
-            .join("")}
-        </ul>
-      `
-      : "";
-
+  function renderProductCard(product) {
     return `
       <article class="product-card fade-in">
         <a href="${productUrl(product)}" class="product-card-media" aria-label="View product details for ${escapeHtml(product.name)}">
@@ -161,7 +132,6 @@
             <a href="${productUrl(product)}">${escapeHtml(product.name)}</a>
           </h3>
           <p class="product-card-verdict">${escapeHtml(product.shortIntro)}</p>
-          ${highlightsHtml}
           <div class="product-card-actions single">
             <a href="${productUrl(product)}" class="btn btn-primary btn-sm">
               View Product
@@ -224,27 +194,7 @@
    * Matching Product Card (Image, Name, Single "View Product" Button)
    */
   function renderRelatedCard(product) {
-    return `
-      <article class="product-card fade-in">
-        <a href="${productUrl(product)}" class="product-card-media" aria-label="View product ${escapeHtml(product.name)}">
-          <img src="${escapeHtml(assetUrl(product.image))}" alt="${escapeHtml(product.imageAlt || product.name)}" loading="lazy" />
-        </a>
-        <div class="product-card-body">
-          <div class="product-card-meta">
-            <a href="${categoryUrl(product.categoryId)}">${escapeHtml(product.category)}</a>
-          </div>
-          <h3 class="product-card-title">
-            <a href="${productUrl(product)}">${escapeHtml(product.name)}</a>
-          </h3>
-          <div class="product-card-actions single" style="margin-top: auto;">
-            <a href="${productUrl(product)}" class="btn btn-primary btn-sm">
-              View Product
-              ${window.icon("arrowRight", "icon-sm")}
-            </a>
-          </div>
-        </div>
-      </article>
-    `;
+    return renderProductCard(product);
   }
 
   /**
@@ -515,8 +465,8 @@
     }
 
     if (featuredMount) {
-      const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
-      featuredMount.innerHTML = featured.map((p) => renderProductCard(p, { showHighlights: true })).join("");
+      const featured = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+      featuredMount.innerHTML = featured.map((p) => renderProductCard(p)).join("");
     }
 
     if (latestMount) {

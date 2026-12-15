@@ -28,6 +28,9 @@
     <loc>https://wellsellars.vercel.app/categories/christmas-decor</loc>
   </url>
   <url>
+    <loc>https://wellsellars.vercel.app/categories/home-kitchen</loc>
+  </url>
+  <url>
     <loc>https://wellsellars.vercel.app/categories/beauty-personal-care</loc>
   </url>
   <url>
@@ -35,6 +38,12 @@
   </url>
   <url>
     <loc>https://wellsellars.vercel.app/categories/toys-games</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/categories/health-wellness</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/categories/everyday-essentials</loc>
   </url>
   <url>
     <loc>https://wellsellars.vercel.app/products/mortime-9ft-led-christmas-garland</loc>
@@ -86,5 +95,35 @@
   </url>
   <url>
     <loc>https://wellsellars.vercel.app/products/lunar-telescope-for-kids-8-12-with-tripod-90x</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/mixing-bowls-set</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/meat-tenderizer</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/ninja-kitchen-system</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/can-opener</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/oven-mitt</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/vegetable-chopper</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/food-kitchen-scale</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/rotary-cheese-grater</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/smart-body-scale</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/aa-batteries</loc>
   </url>
 </urlset>

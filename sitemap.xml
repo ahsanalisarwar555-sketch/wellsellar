@@ -31,6 +31,9 @@
     <loc>https://wellsellars.vercel.app/categories/home-kitchen</loc>
   </url>
   <url>
+    <loc>https://wellsellars.vercel.app/categories/home-appliances</loc>
+  </url>
+  <url>
     <loc>https://wellsellars.vercel.app/categories/beauty-personal-care</loc>
   </url>
   <url>
@@ -40,7 +43,13 @@
     <loc>https://wellsellars.vercel.app/categories/toys-games</loc>
   </url>
   <url>
+    <loc>https://wellsellars.vercel.app/categories/smart-home</loc>
+  </url>
+  <url>
     <loc>https://wellsellars.vercel.app/categories/health-wellness</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/categories/cleaning-supplies</loc>
   </url>
   <url>
     <loc>https://wellsellars.vercel.app/categories/everyday-essentials</loc>
@@ -125,5 +134,35 @@
   </url>
   <url>
     <loc>https://wellsellars.vercel.app/products/aa-batteries</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/instant-pot-duo</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/eureka-vacuum</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/vacuum-sealer</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/kasa-light-switch</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/kasa-power-strip</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/toilet-paper</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/native-shampoo</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/pura-dor-shampoo</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/plunger-brush-combo</loc>
+  </url>
+  <url>
+    <loc>https://wellsellars.vercel.app/products/broom-dustpan-set</loc>
   </url>
 </urlset>

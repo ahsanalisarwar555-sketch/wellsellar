@@ -57,6 +57,17 @@ window.CATEGORIES = [
     description: "Stainless mixing bowls, digital food scales, blenders, choppers, oven mitts, and durable everyday kitchen tools."
   },
   {
+    id: "home-appliances",
+    name: "Home Appliances",
+    shortName: "Home Appliances",
+    headline: "Dependable Home Appliances for Cooking, Sealing & Floor Care",
+    icon: "sliders",
+    image: "assets/images/instant-pot-duo.jpg",
+    imageAlt: "Stainless steel Instant Pot Duo multi-cooker pressure cooker sitting on a bright kitchen counter",
+    pagePath: "categories/home-appliances",
+    description: "Multi-cookers, upright vacuums, and food vacuum sealers designed to simplify everyday home routines."
+  },
+  {
     id: "home-decor",
     name: "Home Decor",
     shortName: "Home Decor",
@@ -78,13 +89,13 @@ window.CATEGORIES = [
     id: "beauty-personal-care",
     name: "Beauty & Personal Care",
     shortName: "Beauty & Personal Care",
-    headline: "Beauty & Personal Care Finds for Effortless Styling",
+    headline: "Beauty & Personal Care Finds for Effortless Daily Care",
     icon: "sparkles",
-    image: "assets/images/large-snowflake-christmas-nail-stickers.jpg",
-    imageAlt: "Beauty & Personal Care collection featuring 3D snowflake and holiday nail art sticker sheets",
+    image: "assets/images/native-shampoo.jpg",
+    imageAlt: "Beauty & Personal Care collection featuring sulfate-free coconut vanilla shampoo, botanical hair care, and nail art sheets",
     pagePath: "categories/beauty-personal-care",
     description:
-      "Self-adhesive 3D nail art sheets and everyday grooming essentials crafted for simple at-home care."
+      "Moisturizing shampoos, botanical hair cleansers, and self-adhesive 3D nail art sheets crafted for simple at-home care."
   },
   {
     id: "skincare",
@@ -176,10 +187,12 @@ window.CATEGORIES = [
     id: "smart-home",
     name: "Smart Home",
     shortName: "Smart Home",
-    headline: "Smart Home Upgrades That Run Quietly in the Background",
+    headline: "Smart Home Upgrades for Voice & App Control",
     icon: "lightbulb",
+    image: "assets/images/kasa-light-switch.jpg",
+    imageAlt: "TP-Link Kasa Smart Wi-Fi single-pole light switch and box on a wooden countertop",
     pagePath: "categories/smart-home",
-    description: "Timers, connected plugs, and thoughtful home automation tools."
+    description: "Wi-Fi wall light switches and individually controlled smart power strips for scheduling and everyday home automation."
   },
   {
     id: "sports-outdoors",
@@ -268,10 +281,12 @@ window.CATEGORIES = [
     id: "cleaning-supplies",
     name: "Cleaning Supplies",
     shortName: "Cleaning Supplies",
-    headline: "Effective Cleaning Supplies for Spotless Spaces",
+    headline: "Home Cleaning Tools Built for Tidy, Hygienic Spaces",
     icon: "shieldCheck",
+    image: "assets/images/broom-dustpan-set.jpg",
+    imageAlt: "Slate grey and orange upright broom and standing swivel dustpan home cleaning set",
     pagePath: "categories/cleaning-supplies",
-    description: "Practical brushes, microfiber cloths, and home upkeep staples."
+    description: "Home cleaning essentials including upright broom dustpan combos and enclosed bathroom plunger brush sets."
   },
   {
     id: "garden-outdoor",
@@ -1962,6 +1977,546 @@ window.PRODUCTS = [
       "Households, families with battery-powered kids toys or timer decor lights, and home offices keeping emergency flashlights and remotes stocked.",
     buyingConsiderations:
       "Store spare cells inside their tray away from loose keys or metal coins, and replace all batteries in a multi-cell device together rather than mixing old and new."
+  },
+  {
+    slug: "instant-pot-duo",
+    name: "Instant Pot Duo",
+    category: "Home Appliances",
+    categoryId: "home-appliances",
+    badge: "7-in-1 Multi-Cooker",
+    highlightTag: "Digital Pressure & Slow Cooker",
+    bestFor: "Fast weeknight stews, rice, shredded meats, steamed veggies, and yogurt",
+    layoutVariant: "classic-editorial",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/instant-pot-duo.jpg",
+    imageAlt: "Brushed stainless steel Instant Pot Duo electric pressure cooker with digital front panel and locking lid on a bright kitchen counter",
+    affiliateUrl: "https://link.amazon/B0guUGska",
+    shortIntro:
+      "A brushed stainless steel Instant Pot Duo multi-cooker combining programmable pressure cooking, slow cooking, rice, steaming, and sauté presets in one pot.",
+    verdict:
+      "Consolidates multiple stovetop pots and countertop slow cookers into one sealed digital cooking vessel with consistent timing.",
+    detailedDescription: [
+      "Cooking beans from dry, tender braised roasts, or fluffy grains on busy weeknights usually demands constant burner supervision. This Instant Pot Duo automates temperature and pressure levels behind a locking safety lid while giving you clear front-panel button presets for soups, stews, rice, poultry, steam, sauté, and warm cycles.",
+      "Once the pressure timer counts down, the stainless steel inner pot lifts right out for streamlined serving and sink cleanup—keeping stovetop mess and cooking steam neatly contained."
+    ],
+    keyFeatures: [
+      "Multi-use digital control panel with dedicated preset buttons and countdown screen",
+      "Brushed stainless steel exterior wrap with side cool-touch carry handles",
+      "Top locking safety lid featuring quick steam-release handle",
+      "Sauté mode lets you brown aromatics and proteins right inside the pot before pressure cooking"
+    ],
+    mainBenefits: [
+      "Replaces separate slow cookers, rice steamers, and stockpots on busy counters",
+      "Sealed pressure environment locks in broth moisture and cuts tough-cut cook times",
+      "Automatic keep-warm cycle holds dinner at serving temperature until everyone sits down"
+    ],
+    pros: [
+      "Versatile presets cover both quick pressure meals and low-and-slow cooking",
+      "Brown and simmer inside one inner pot for minimal dishes",
+      "Clear front LCD timer displays exact cook and warm countdowns"
+    ],
+    cons: [
+      "Lid gasket retains savory aromas if not aired out or washed thoroughly after stews",
+      "Requires overhead clearance to vent steam safely away from upper wooden cabinets"
+    ],
+    specifications: [
+      { label: "Category", value: "Home Appliances" },
+      { label: "Appliance Style", value: "Electric programmable multi-use pressure cooker" },
+      { label: "Controls", value: "Digital push-button preset panel & LCD timer" },
+      { label: "Exterior Finish", value: "Brushed stainless steel with black top lid" }
+    ],
+    whoShouldConsider:
+      "Busy families, batch meal-preppers, and small-kitchen cooks looking for one programmable pot that handles soups, rice, grains, and slow-cooked meals.",
+    buyingConsiderations:
+      "Position the cooker away from wooden cabinet undersides before opening the steam release valve, and inspect the silicone sealing ring regularly."
+  },
+  {
+    slug: "eureka-vacuum",
+    name: "Eureka Vacuum",
+    category: "Home Appliances",
+    categoryId: "home-appliances",
+    badge: "Bagless Upright",
+    highlightTag: "AirSpeed Suction & Onboard Tools",
+    bestFor: "Area rugs, carpeted bedrooms, hardwood floors, and stair edges",
+    layoutVariant: "specs-audience-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/eureka-vacuum.jpg",
+    imageAlt: "Lightweight black and green Eureka AirSpeed upright bagless vacuum cleaner with clear dust canister and onboard attachments on a woven rug",
+    affiliateUrl: "https://link.amazon/B00U1WPOZ",
+    shortIntro:
+      "A lightweight bagless upright Eureka Vacuum built with direct AirSpeed suction, a transparent easy-empty dust cup, and onboard crevice and brush attachments.",
+    verdict:
+      "Delivers agile upright maneuverability for quick daily carpet and hard-floor pickups without bulky canisters or disposable bags.",
+    detailedDescription: [
+      "Heavy full-size vacuums make carrying equipment upstairs or pulling out for five-minute crumb cleanups feel like a chore. This Eureka AirSpeed upright pairs a slim lightweight frame with a straightforward bagless dust canister so you can see fill levels at a glance and empty dirt with one quick release.",
+      "Integrated clips store both the crevice nozzle and dusting brush directly on the upright spine—putting sofa cushions, baseboards, and curtain edges within easy reach."
+    ],
+    keyFeatures: [
+      "Bagless clear dirt canister eliminates ongoing replacement vacuum bag purchases",
+      "Wide floor nozzle tackles rugs, low-pile carpet, and hard floors smoothly",
+      "Onboard crevice tool and dusting brush dock neatly on the upright frame",
+      "Compact narrow footprint parks cleanly inside hall closets"
+    ],
+    mainBenefits: [
+      "Lightweight upright handling makes quick daily room sweeps less tiring",
+      "Always-attached onboard accessories switch cleanly from floors to sofa seams",
+      "Clear canister lets you spot accidental small pickups before emptying"
+    ],
+    pros: [
+      "No replacement dust bags required thanks to bagless bin design",
+      "Includes onboard crevice wand and dusting brush right on the handle",
+      "Slim profile fits narrow utility closets effortlessly"
+    ],
+    cons: [
+      "Corded operation requires switching wall outlets across larger floor plans",
+      "Foam filter insert needs periodic rinsing and full air drying to keep suction crisp"
+    ],
+    specifications: [
+      { label: "Category", value: "Home Appliances" },
+      { label: "Vacuum Format", value: "Bagless upright corded vacuum" },
+      { label: "Included Tools", value: "Onboard crevice nozzle & dusting brush" },
+      { label: "Dirt Collection", value: "Transparent quick-empty dust cup" }
+    ],
+    whoShouldConsider:
+      "Apartments, dorm rooms, and busy households seeking a lightweight upright cleaner with bagless convenience and handy onboard tools.",
+    buyingConsiderations:
+      "Empty the clear canister outside or deep inside a lined trash bag, and rinse the washable cup filter monthly before letting it dry completely for 24 hours."
+  },
+  {
+    slug: "vacuum-sealer",
+    name: "Vacuum Sealer",
+    category: "Home Appliances",
+    categoryId: "home-appliances",
+    badge: "Starter Kit Included",
+    highlightTag: "Bag Rolls, Seal Hose & Dry/Moist Modes",
+    bestFor: "Bulk meat freezing, marinated meal prep, pantry grains, and sous vide",
+    layoutVariant: "feature-spotlight",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/vacuum-sealer.jpg",
+    imageAlt: "Stainless steel and black Vacuum Sealer countertop machine shown with two sealer bag rolls, pre-cut bags, gasket seal, and accessory vacuum hose",
+    affiliateUrl: "https://link.amazon/B02iqlAXK",
+    shortIntro:
+      "A brushed stainless steel countertop Vacuum Sealer equipped with digital touch modes, locking lid handle, two starter bag rolls, pre-cut pouches, and canister hose.",
+    verdict:
+      "Protects bulk groceries from freezer burn and simplifies portioned weekly meal prep with rolls, pre-cut bags, and accessory hose in one box.",
+    detailedDescription: [
+      "Air pockets inside standard zipper bags quickly dry out chicken breasts, fish fillets, and leftovers in the deep freezer. This stainless steel Vacuum Sealer draws air tightly out around foods before laying down a crisp heat seal along custom-cut rolls or starter pouches.",
+      "Digital touch buttons adjust sealing behavior for dry pantry items or moist marinades, while the included accessory hose connects straight to compatible vacuum canisters and jars."
+    ],
+    keyFeatures: [
+      "Brushed stainless and matte black housing with front locking handle lever",
+      "Backlit top control panel with dedicated Dry, Moist, Vacuum, and Seal functions",
+      "Starter accessories include two bag rolls, pre-cut pouches, spare gasket, and external hose",
+      "Flat wide heating bar forms clean airtight closures across food bags"
+    ],
+    mainBenefits: [
+      "Helps frozen meats, berries, and prepped ingredients avoid icy freezer burn",
+      "Lets bulk-shoppers divide family warehouse packs into flat space-saving freezer portions",
+      "Accessory hose expands use to vacuum-marinating containers and dry coffee canisters"
+    ],
+    pros: [
+      "Generous starter bundle includes both bag rolls and pre-cut pouches",
+      "Dedicated handle lock removes the need to press down with both hands while sealing",
+      "External vacuum hose supports jar and canister attachments"
+    ],
+    cons: [
+      "Requires textured embossed vacuum sealer rolls/bags rather than smooth sandwich bags",
+      "Very wet soups or sauces should be partially frozen briefly before vacuuming"
+    ],
+    specifications: [
+      { label: "Category", value: "Home Appliances" },
+      { label: "Housing Finish", value: "Brushed stainless steel & black polymer" },
+      { label: "Starter Extras", value: "2 bag rolls, pre-cut bags, seal gasket & jar hose" },
+      { label: "Operating Modes", value: "Automated vacuum & heat-seal presets" }
+    ],
+    whoShouldConsider:
+      "Warehouse-club shoppers, sous-vide home cooks, hunters, and gardeners freezing seasonal produce or bulk protein portions.",
+    buyingConsiderations:
+      "Leave 2–3 inches of clean empty bag headroom above food items so grease or liquid stays clear of the heating strip during sealing."
+  },
+  {
+    slug: "kasa-light-switch",
+    name: "Kasa Light Switch",
+    category: "Smart Home",
+    categoryId: "smart-home",
+    badge: "Single-Pole Wi-Fi",
+    highlightTag: "App Schedules & Voice Control",
+    bestFor: "Porch sconces, living room ceiling lights, hallways, and away-mode timers",
+    layoutVariant: "tradeoffs-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/kasa-light-switch.jpg",
+    imageAlt: "White TP-Link Kasa Smart Wi-Fi single-pole wall light switch and snap-on faceplate next to its retail packaging on a wood table",
+    affiliateUrl: "https://link.amazon/B0hoT4bRD",
+    shortIntro:
+      "A single-pole TP-Link Kasa Smart Wi-Fi Light Switch featuring clean paddle styling, mobile app scheduling, group scenes, and Alexa or Google voice compatibility.",
+    verdict:
+      "Upgrades standard single-pole ceiling and porch fixtures to sunset schedules and remote phone control without replacing existing bulbs.",
+    detailedDescription: [
+      "Smart bulbs stop responding the instant someone flips a traditional wall switch off. Installing a Kasa Smart Wi-Fi Light Switch keeps regular wall paddle familiarity for guests and family while connecting directly to your home 2.4GHz Wi-Fi network without a separate bridge hub.",
+      "Once wired, you can automate porch lights to switch on at dusk, toggle forgotten bedroom lamps remotely from bed, or group multiple switches under a single voice command."
+    ],
+    keyFeatures: [
+      "Direct 2.4GHz Wi-Fi connectivity—no separate smart home bridge hub needed",
+      "Works with Alexa, Google Home, SmartThings, and the Kasa mobile app",
+      "Custom schedules, sunset/sunrise timers, and Away Mode randomized switching",
+      "Clean matte white single-pole rocker switch with snap-on wall plate"
+    ],
+    mainBenefits: [
+      "Controls full multi-bulb ceiling fixtures or porch sconces from one wall unit",
+      "Automated dusk-to-dawn schedules keep exterior entryways lit without daily toggling",
+      "Familiar physical wall paddle still operates seamlessly when phones aren't handy"
+    ],
+    pros: [
+      "No extra smart hub required—connects directly via home Wi-Fi",
+      "Supports sunrise/sunset schedules and room grouping in the Kasa app",
+      "Works cleanly with standard existing LED, incandescent, or halogen fixtures"
+    ],
+    cons: [
+      "Requires a neutral wire in the wall switch box and single-pole wiring setup",
+      "Not designed for 3-way hallway setups controlled by two separate switches"
+    ],
+    specifications: [
+      { label: "Category", value: "Smart Home" },
+      { label: "Wiring Type", value: "Single-pole (Neutral wire required)" },
+      { label: "Connectivity", value: "Wi-Fi direct (app & voice assistant compatible)" },
+      { label: "Switch Style", value: "Smart rocker paddle with white wall plate" }
+    ],
+    whoShouldConsider:
+      "Homeowners and DIYers comfortable turning off breaker power to replace basic single-pole wall switches for porch, kitchen, or ceiling lights.",
+    buyingConsiderations:
+      "Switch off the circuit breaker first and verify your wall box contains a white neutral wire before purchasing single-pole smart switches."
+  },
+  {
+    slug: "kasa-power-strip",
+    name: "Kasa Power Strip",
+    category: "Smart Home",
+    categoryId: "smart-home",
+    badge: "6 Outlets + 3 USB",
+    highlightTag: "6 Individual Smart Outlets & Surge Protection",
+    bestFor: "Home office desks, media consoles, aquarium timers, and holiday plugs",
+    layoutVariant: "benefits-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/kasa-power-strip.jpg",
+    imageAlt: "Slim white Kasa Smart Wi-Fi power strip showing 6 individually switched AC outlets, 3 USB ports, LED indicators, and long grounded cord",
+    affiliateUrl: "https://link.amazon/B09uub8Fd",
+    shortIntro:
+      "A smart Wi-Fi surge-protecting Kasa Power Strip combining 6 individually controlled AC outlets, 3 integrated USB charging ports, and app scheduling.",
+    verdict:
+      "Replaces a tangle of separate smart plugs behind desks or TV stands with six independent Wi-Fi outlets and handy USB ports in one strip.",
+    detailedDescription: [
+      "Stacking chunky smart plugs side by side quickly blocks neighboring outlets on standard power bars. This slim Kasa Smart Power Strip spaces out 6 grounded AC sockets—each paired with its own physical micro-button, green status indicator, and dedicated slot inside the Kasa app.",
+      "Schedule a desk monitor to stay off overnight while keeping router power continuous, automate accent lighting on custom timers, and charge phones or tablets straight from the 3 top USB ports."
+    ],
+    keyFeatures: [
+      "6 grounded AC outlets controllable individually via app schedules or voice",
+      "3 built-in top-mounted USB charging ports free up outlet adapters",
+      "Dedicated tactile button and status LED next to each AC socket plus master switch",
+      "Long heavy-duty power cord reaches cleanly behind desks or entertainment units"
+    ],
+    mainBenefits: [
+      "Controls six separate lamps, chargers, fans, or media boxes independently",
+      "Cleans up crowded desk cables by combining surge bar, USB charger, and smart plugs",
+      "Eliminates standby vampire draw by putting peripheral devices on overnight schedules"
+    ],
+    pros: [
+      "Six individual smart-controlled outlets in one tidy strip",
+      "Three USB ports handle everyday phones and accessories cleanly",
+      "Direct 2.4GHz Wi-Fi app control with no extra hub needed"
+    ],
+    cons: [
+      "USB ports group together for charging rather than individual per-port schedules",
+      "Indoor dry use only; not rated for wet outdoor patios"
+    ],
+    specifications: [
+      { label: "Category", value: "Smart Home" },
+      { label: "Smart Outlets", value: "6 individually controlled grounded AC sockets" },
+      { label: "USB Charging", value: "3 built-in USB-A ports" },
+      { label: "Control Options", value: "Physical buttons, Kasa app, Alexa & Google Assistant" }
+    ],
+    whoShouldConsider:
+      "Work-from-home desk setups, media stands, and indoor lighting corners where multiple devices need independent timers or remote power toggling.",
+    buyingConsiderations:
+      "Label each outlet inside the Kasa app immediately after plugging devices in so voice commands turn off the exact lamp or speaker you intend."
+  },
+  {
+    slug: "toilet-paper",
+    name: "Toilet Paper",
+    category: "Everyday Essentials",
+    categoryId: "everyday-essentials",
+    badge: "12 Triple Rolls",
+    highlightTag: "Equals 36 Regular Rolls • Septic-Safe",
+    bestFor: "Family bathrooms, guest powder rooms, and bulk household pantry stockups",
+    layoutVariant: "classic-editorial",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/toilet-paper.jpg",
+    imageAlt: "Scott ComfortPlus 12 Triple Rolls package equal to 36 regular rolls sitting on a bright white bathroom counter",
+    affiliateUrl: "https://link.amazon/B07G50cHP",
+    shortIntro:
+      "Scott ComfortPlus Toilet Paper packaged as 12 Triple Rolls (equivalent to 36 regular rolls), engineered for soft everyday texture and fast clog-free dissolving.",
+    verdict:
+      "Balances comfortable quilted softness with septic-safe fast breakdown, cutting down both cardboard tubes and cabinet refill trips.",
+    detailedDescription: [
+      "Super-thick bath tissues sometimes linger in older home plumbing or septic lines, while overly thin rolls feel rough and vanish overnight. This 12 Triple Rolls pack balances cushioned ComfortPlus texture with fast-dissolving fibers tested for clog-free, septic-safe performance.",
+      "Because each triple roll packs three times the sheets of a regular single roll, households swap tubes far less frequently while keeping compact under-sink storage neat."
+    ],
+    keyFeatures: [
+      "12 Triple Rolls pack equals 36 standard single rolls of bath tissue",
+      "Fast-dissolving 1-ply ComfortPlus weave helps keep household drains clear",
+      "Cushioned soft surface designed for comfortable daily bathroom use",
+      "Compact square bundle stacks easily under vanities or inside linen closets"
+    ],
+    mainBenefits: [
+      "Reduces frequent roll changes and excess cardboard core waste",
+      "Designed for septic systems, RV tanks, and sensitive home plumbing",
+      "Convenient bulk multi-roll bundle keeps household bathrooms stocked longer"
+    ],
+    pros: [
+      "Triple-roll sizing equals 36 regular rolls in one compact pack",
+      "Dissolves quickly to reduce plumbing clogs and septic buildup",
+      "Soft embossed feel for a single-ply bath tissue"
+    ],
+    cons: [
+      "1-ply texture is lighter than heavy ultra-plush multi-ply sheets",
+      "Larger triple-roll diameter may fit snugly inside recessed vintage wall holders initially"
+    ],
+    specifications: [
+      { label: "Category", value: "Everyday Essentials" },
+      { label: "Pack Count", value: "12 Triple Rolls (equal to 36 regular rolls)" },
+      { label: "Plumbing Compatibility", value: "Septic-safe & fast-dissolving" },
+      { label: "Ply Style", value: "1-ply soft ComfortPlus weave" }
+    ],
+    whoShouldConsider:
+      "Busy family homes, older residences with sensitive plumbing, and septic-system households stocking up on practical everyday essentials.",
+    buyingConsiderations:
+      "Check wall-mounted dispenser bar clearance if your holder sits flush against tile—triple rolls start thick before trimming down over the first day."
+  },
+  {
+    slug: "native-shampoo",
+    name: "Native Shampoo",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "Sulfate & Silicone Free",
+    highlightTag: "Coconut & Vanilla Duo • Simple Ingredients",
+    bestFor: "Daily hair hydration, sensitive scalps, and clean sulfate-free routines",
+    layoutVariant: "specs-audience-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/native-shampoo.jpg",
+    imageAlt: "Matched Native Coconut and Vanilla Moisturizing Shampoo and Conditioner 16.5 fl oz white pump bottles beside fresh coconut and vanilla beans",
+    affiliateUrl: "https://link.amazon/B0epdjliS",
+    shortIntro:
+      "Native Moisturizing Shampoo and Conditioner in Coconut & Vanilla (16.5 fl oz pump bottles), thoughtfully formulated without sulfates, silicones, or parabens.",
+    verdict:
+      "Offers a gentle minimalist-ingredient hair routine with warm coconut-vanilla fragrance and mess-free pump dispensers.",
+    detailedDescription: [
+      "Harsh surfactant cleansers and heavy coating silicones often leave hair weighed down or dry between washes. Native Moisturizing Shampoo & Conditioner pair a focused 10-ingredients-or-less formula with pump bottles sized cleanly for daily shower ledges.",
+      "Warm Coconut & Vanilla delivers a creamy coastal scent without sulfates, parabens, or dye overload—making it easy to cleanse gently and soften strands in one matched set."
+    ],
+    keyFeatures: [
+      "Sulfate-free, silicone-free, and paraben-free moisturizing hair care formulas",
+      "Matched Coconut & Vanilla scent across clean minimal-ingredient bottles",
+      "Sturdy top pump dispensers make one-handed shower dosing effortless",
+      "16.5 fl oz (487 mL) size bottles stand securely on tub corners or shower caddies"
+    ],
+    mainBenefits: [
+      "Gently cleanses hair without harsh stripping sulfates or heavy silicone buildup",
+      "Pump bottles eliminate slippery flipped-cap juggling inside the shower",
+      "Pleasant warm coconut and vanilla aroma lingers subtly after towel drying"
+    ],
+    pros: [
+      "Simple short ingredient list free of sulfates, parabens, and silicones",
+      "Matching shampoo and conditioner pump bottles streamline shower routines",
+      "Generous 16.5 fl oz capacity lasts well through regular daily washing"
+    ],
+    cons: [
+      "Sulfate-free lather feels gentler and creamier rather than overly foamy",
+      "Sweet coconut-vanilla fragrance may feel rich for fragrance-free preferences"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care" },
+      { label: "Bottle Volume", value: "16.5 fl oz (487 mL) each" },
+      { label: "Formula Free From", value: "Sulfates, silicones & parabens" },
+      { label: "Scent Profile", value: "Coconut & Vanilla" }
+    ],
+    whoShouldConsider:
+      "Adults and teens seeking sulfate-free, silicone-free hair care with a cozy coconut scent and easy-pump shower bottles.",
+    buyingConsiderations:
+      "Thoroughly wet hair for 30 seconds before pumping sulfate-free shampoo into palms so it spreads evenly across the scalp."
+  },
+  {
+    slug: "pura-dor-shampoo",
+    name: "PURA D'OR Shampoo",
+    category: "Beauty & Personal Care",
+    categoryId: "beauty-personal-care",
+    badge: "Botanical Pump Duo",
+    highlightTag: "Amber Bottles with Black Pump Dispensers",
+    bestFor: "Daily scalp care, botanical cleansing, and thinning-hair routines",
+    layoutVariant: "feature-spotlight",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/pura-dor-shampoo.jpg",
+    imageAlt: "Pair of amber-tinted PURA D'OR Shampoo and Conditioner bottles with gold-tone wraps and black pump dispensers",
+    affiliateUrl: "https://link.amazon/B0aRwhbVY",
+    shortIntro:
+      "A botanical PURA D'OR Shampoo and Conditioner duo housed in UV-shielding amber pump bottles formulated to support scalp comfort and fuller-looking strands.",
+    verdict:
+      "Blends plant-inspired gentle cleansing with convenient high-output pumps tailored for everyday hair strength routines.",
+    detailedDescription: [
+      "Fragile, overworked hair benefits from consistent, gentle cleansing paired with targeted botanical moisture rather than abrasive detergents. PURA D'OR packages its signature plant-based routine inside tinted amber bottles with smooth black pumps designed for daily shower convenience.",
+      "Regular gentle scalp massage with botanical cleansers helps lift excess surface buildup while conditioning keeps lengths smooth and easier to detangle cleanly."
+    ],
+    keyFeatures: [
+      "Dark amber-tinted bottles help protect botanical formula ingredients from light",
+      "Smooth-action black pump tops dispense controlled amounts in the shower",
+      "Dual-bottle regimen pairs thorough scalp cleansing with conditioning care",
+      "Gentle everyday formula suited for color-treated or delicate hair types"
+    ],
+    mainBenefits: [
+      "Supports healthy-looking hair body and scalp comfort with consistent use",
+      "Tall upright pump bottles stay steady on wet shower shelves",
+      "Botanical blend cleans without leaving greasy waxiness at the roots"
+    ],
+    pros: [
+      "Convenient pump bottles prevent wasting product when hands are wet",
+      "UV-protecting amber bottles preserve formula freshness longer",
+      "Suited for daily routines across men and women"
+    ],
+    cons: [
+      "Botanical scalp-care shampoos require consistent multi-week routines to gauge fullness",
+      "Tall vertical pump silhouettes need sufficient shelf height in narrow shower caddies"
+    ],
+    specifications: [
+      { label: "Category", value: "Beauty & Personal Care" },
+      { label: "Packaging", value: "UV-tinted amber bottles with locking black pumps" },
+      { label: "Routine Type", value: "Botanical scalp & hair-care cleanser duo" },
+      { label: "Hair Compatibility", value: "Fine, thinning, dry & color-treated hair" }
+    ],
+    whoShouldConsider:
+      "Men and women seeking a botanical shampoo and conditioner pair focused on scalp wellness, gentle cleansing, and fuller-looking volume.",
+    buyingConsiderations:
+      "Leave lathered shampoo on the scalp for 1–2 minutes before rinsing cleanly, and measure shower rack shelf height for the upright pump bottles."
+  },
+  {
+    slug: "plunger-brush-combo",
+    name: "Plunger Brush Combo",
+    category: "Cleaning Supplies",
+    categoryId: "cleaning-supplies",
+    badge: "2-in-1 Matte Caddy",
+    highlightTag: "Enclosed Drip Base • Brush & Flanged Plunger",
+    bestFor: "Compact powder rooms, guest baths, and sleek matte-black decor",
+    layoutVariant: "tradeoffs-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/plunger-brush-combo.jpg",
+    imageAlt: "Matte black 2-in-1 Plunger Brush Combo featuring an extended toilet plunger and bristle bowl brush stored side by side in a shared caddy",
+    affiliateUrl: "https://link.amazon/B0aASmg7T",
+    shortIntro:
+      "A space-saving matte black 2-in-1 toilet Plunger Brush Combo uniting a flanged heavy-seal plunger and full-bristle bowl brush in one freestanding drip caddy.",
+    verdict:
+      "Replaces mismatched plastic bathroom tools with one discreet matte-black caddy that tucks cleanly beside the toilet tank.",
+    detailedDescription: [
+      "Storing a wet toilet brush and bulky rubber plunger separately clutters tight bathroom floor space around the toilet base. This matte-black Plunger Brush Combo docks both essentials side by side inside a ventilated dual-slot caddy that catches drips neatly off tile floors.",
+      "Tall ergonomic black handles keep hands clean above waterlines during use, while the flange-cup plunger forms a firm seal across modern toilet drains."
+    ],
+    keyFeatures: [
+      "Matched dual-compartment drip caddy holds both plunger and bowl brush vertically",
+      "Matte black minimalist finish blends smoothly into modern bathroom hardware",
+      "Flanged rubber plunger cup builds strong suction inside modern curved bowls",
+      "Dense 360-degree scrub bristles reach beneath rims cleanly"
+    ],
+    mainBenefits: [
+      "Saves floor space in narrow half-baths and small apartment bathrooms",
+      "Keeps wet brush heads concealed inside a dedicated open-back ventilation slot",
+      "Tall smooth handles clean easily with disinfectant wipes after chores"
+    ],
+    pros: [
+      "Combines two bathroom essentials inside one compact caddy",
+      "Uniform matte-black aesthetic looks far tidier than exposed rubber cups",
+      "Tall non-slip handles keep hands well away from splash zones"
+    ],
+    cons: [
+      "Drip tray base should be emptied and rinsed periodically to keep odors away",
+      "Open-slot ventilation relies on positioning behind or beside the tank rather than tight cabinetry"
+    ],
+    specifications: [
+      { label: "Category", value: "Cleaning Supplies (Home Cleaning)" },
+      { label: "Included Pieces", value: "Toilet plunger, bowl brush & 2-slot drip caddy" },
+      { label: "Finish", value: "Matte black handles & base with gloss accents" },
+      { label: "Footprint", value: "Compact freestanding side-by-side tray" }
+    ],
+    whoShouldConsider:
+      "Renters, guest bathrooms, and homeowners matching matte-black fixtures while saving bathroom floor space.",
+    buyingConsiderations:
+      "Check clearance between your toilet bowl and side wall or vanity before placing the two-slot caddy, and allow the brush to drain briefly before sliding it back in."
+  },
+  {
+    slug: "broom-dustpan-set",
+    name: "Broom Dustpan Set",
+    category: "Cleaning Supplies",
+    categoryId: "cleaning-supplies",
+    badge: "Stand-Up Storage",
+    highlightTag: "Self-Cleaning Comb Teeth & Snap Clip",
+    bestFor: "Kitchen crumbs, entryway dirt, pet hair on tile, and hardwood floors",
+    layoutVariant: "benefits-first",
+    datePublished: "2026-12-15",
+    featured: false,
+    latest: false,
+    image: "assets/images/broom-dustpan-set.jpg",
+    imageAlt: "Long-handled grey and orange Broom Dustpan Set clipped upright together with built-in bristle comb teeth on the dustpan rim",
+    affiliateUrl: "https://link.amazon/B0hdd75vU",
+    shortIntro:
+      "An upright long-handle Broom Dustpan Set featuring a pivoting stand-up pan, flush rubber floor lip, snap-together poles, and built-in bristle-cleaning teeth.",
+    verdict:
+      "Makes quick daily floor sweeps upright and back-friendly while stripping pet hair and lint off broom bristles without touching dirt.",
+    detailedDescription: [
+      "Bending down repeatedly with a short hand pan turns fast kitchen crumb cleanups into a back-straining chore, and tangled dust bunnies stubbornly cling to broom bristles afterward. This stand-up Broom Dustpan Set pairs full-length segmented poles with an articulated pan that rests flat during sweeps and pivots upright for compact corner parking.",
+      "Built-in orange comb teeth along the dustpan lip rake trapped pet fur, flour, and lint cleanly from the bristles with one pull—while the integrated pole clip snaps both tools together neatly."
+    ],
+    keyFeatures: [
+      "Long upright handles on both broom and dustpan eliminate awkward stooping",
+      "Built-in toothed comb edge strips hair and lint cleanly off broom bristles",
+      "Flexible rubber front edge hugs tile and hardwood to prevent dust lines sliding under",
+      "Integrated pole clip locks broom and pan upright inside narrow pantry gaps"
+    ],
+    mainBenefits: [
+      "Speeds up quick post-meal kitchen and entryway sweeps cleanly",
+      "Pivoting dustpan closes upright so collected crumbs stay contained on the walk to the bin",
+      "Hands-free bristle comb keeps pet hair from building up between sweeping sessions"
+    ],
+    pros: [
+      "Full standing dustpan saves back bending on daily cleanups",
+      "Bristle comb teeth make clearing pet hair effortless",
+      "Clips cleanly together to stand upright beside fridges or inside closets"
+    ],
+    cons: [
+      "Segmented twist poles feel best when tightened securely right out of the box",
+      "Designed for hard floors and smooth patios rather than plush carpet brushing"
+    ],
+    specifications: [
+      { label: "Category", value: "Cleaning Supplies (Home Cleaning)" },
+      { label: "Set Design", value: "Long-handle upright broom + pivoting stand-up dustpan" },
+      { label: "Special Feature", value: "Built-in bristle-cleaning comb & pole clip" },
+      { label: "Floor Surfaces", value: "Hardwood, tile, laminate, vinyl & garage concrete" }
+    ],
+    whoShouldConsider:
+      "Pet owners, busy kitchens, and households wanting fast upright sweeping and hands-free bristle cleaning between vacuum days.",
+    buyingConsiderations:
+      "Tighten every pole joint firmly before first use and store the snap-locked set upright on a flat corner floor so bristles keep their crisp angle."
   }
 ];
 

@@ -459,19 +459,55 @@
     const homeSearchResults = document.getElementById("home-search-results");
     const homeDefaultCatalog = document.getElementById("home-default-catalog");
 
+    const HOME_CATEGORY_IDS = [
+      "beauty-personal-care",
+      "home-kitchen",
+      "christmas-decor",
+      "christmas-lights",
+      "everyday-essentials",
+      "home-appliances",
+      "kids-gifts",
+      "fashion-accessories",
+      "toys-games",
+      "smart-home"
+    ];
+
+    const HOME_FEATURED_SLUGS = [
+      "instant-pot-duo",
+      "mixing-bowls-set",
+      "biodance-mask",
+      "womens-watch",
+      "monobeach-princess-tent-for-girls"
+    ];
+
+    const HOME_FAVORITES_SLUGS = [
+      "native-shampoo",
+      "makeup-brush-set",
+      "zip-hoodie",
+      "fuzzy-slippers",
+      "sd-card-reader"
+    ];
+
     if (visualCatMount) {
       const nonEmptyCategories = getNonEmptyCategories();
-      visualCatMount.innerHTML = nonEmptyCategories.map((cat) => renderVisualCategoryCard(cat)).join("");
+      const homeCats = HOME_CATEGORY_IDS
+        .map((id) => nonEmptyCategories.find((cat) => cat.id === id))
+        .filter(Boolean);
+      visualCatMount.innerHTML = homeCats.map((cat) => renderVisualCategoryCard(cat)).join("");
     }
 
     if (featuredMount) {
-      const featured = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+      const featured = HOME_FEATURED_SLUGS
+        .map((slug) => PRODUCTS.find((p) => p.slug === slug))
+        .filter(Boolean);
       featuredMount.innerHTML = featured.map((p) => renderProductCard(p)).join("");
     }
 
     if (latestMount) {
-      const latest = PRODUCTS.filter((p) => p.latest).slice(0, 4);
-      latestMount.innerHTML = latest.map((p) => renderProductCard(p, { showHighlights: false })).join("");
+      const latest = HOME_FAVORITES_SLUGS
+        .map((slug) => PRODUCTS.find((p) => p.slug === slug))
+        .filter(Boolean);
+      latestMount.innerHTML = latest.map((p) => renderProductCard(p)).join("");
     }
 
     // Home Hero Smart Search Bar
